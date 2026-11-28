@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Come funziona</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+.cf{--head:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;--body:'Figtree',system-ui,sans-serif;--num:'Big Shoulders Display','Arial Narrow',sans-serif}
+.wrap{max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box}
+.eye{font:700 13px/18px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.topnav a{color:#f7f6f2;font:600 15px var(--body);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.topnav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.step{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:32px;position:relative}
+.step-body{padding:8px 0 40px;border-top:1px solid #dcdad2}
+@media (max-width:700px){.topnav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}.step{grid-template-columns:56px minmax(0,1fr);column-gap:16px}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+.lw{white-space:nowrap}
+</style>
+</helmet>
+<div class="cf" style="background:#f7f6f2;color:#16202e;font-family:'Figtree',system-ui,sans-serif">
+
+  <header style="background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div class="wrap" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="topnav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html">Studenti</a>
+        <a href="Autoscuole.dc.html">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" aria-current="page">Come funziona</a>
+        <a href="Contatti.dc.html">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="cf-h" style="background:#0e1726;color:#f7f6f2;padding-block:clamp(64px,9vw,112px) clamp(48px,6vw,72px)">
+    <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px">
+      <span class="eye" style="color:#c8f03c">Come funziona</span>
+      <h1 id="v-h1" style="margin:0;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(48px,7vw,104px);line-height:1;letter-spacing:-.035em"><span class="bw">Un</span> <span class="bw">passo</span> <span class="bw">alla</span> <span class="bw">volta</span></h1>
+      <p style="margin:0;max-width:600px;font:400 20px/30px 'Figtree',sans-serif">Cosa fare per prendere la patente, in ordine. Con l'autoscuola o da privatista. Scegli la tua.</p>
+      <div role="radiogroup" aria-label="Scegli la patente" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px">
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="{{k.style}}"><span style="{{k.bullet}}">{{k.code}}</span>{{k.name}}</button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="passi-h" style="padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap" style="max-width:960px;display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="display:block;width:40px;height:8px;border-radius:999px;background:#16202e"></span>
+        <h2 id="passi-h" style="margin:0;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em">{{cur.label}}</h2>
+        <p style="margin:0;font:400 18px/28px 'Figtree',sans-serif;color:#5a6474;max-width:640px">{{cur.intro}}</p>
+      </div>
+
+      <sc-if value="{{hasSteps}}" hint-placeholder-val="{{true}}">
+        <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column">
+          <sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+            <li class="step">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <span style="{{s.num}}">{{s.n}}</span>
+                <span style="{{s.line}}"></span>
+              </div>
+              <div class="step-body">
+                <h3 style="margin:14px 0 8px;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.02em">{{s.title}}</h3>
+                <p style="margin:0;font:400 17px/27px 'Figtree',sans-serif;max-width:640px">{{s.body}}</p>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </sc-if>
+      <sc-if value="{{noSteps}}" hint-placeholder-val="{{false}}">
+        <div style="padding:24px 0;border-top:1px solid #dcdad2;font:400 18px/28px 'Figtree',sans-serif">Il percorso passo per passo per C, D e CQC arriva presto. Nel frattempo trovi un'autoscuola che le insegna nella pagina <a href="Studenti.dc.html" style="font-weight:700">Studenti</a>.</div>
+      </sc-if>
+      <span style="font:500 13px/18px 'Figtree',sans-serif;color:#5a6474">Regole aggiornate al [DATA] · fonti: Codice della strada, DM MIT 294/2025, circolari della Motorizzazione.</span>
+    </div>
+  </section>
+
+  <section id="scarica" aria-labelledby="app-h" style="background:#0e1726;color:#f7f6f2;padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:28px">
+      <h2 id="app-h" style="margin:0;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.03em;text-wrap:balance"><span aria-hidden="true"><span class="lw"><span class="lt">N</span><span class="lt">e</span><span class="lt">l</span><span class="lt">l</span><span class="lt">'</span><span class="lt">a</span><span class="lt">p</span><span class="lt">p</span></span> <span class="lw"><span class="lt">o</span><span class="lt">g</span><span class="lt">n</span><span class="lt">i</span></span> <span class="lw"><span class="lt">p</span><span class="lt">a</span><span class="lt">s</span><span class="lt">s</span><span class="lt">o</span></span> <span class="lw"><span class="lt">h</span><span class="lt">a</span></span> <span class="lw"><span class="lt">l</span><span class="lt">a</span></span> <span class="lw"><span class="lt">s</span><span class="lt">u</span><span class="lt">a</span></span> <span class="lw"><span class="lt">s</span><span class="lt">c</span><span class="lt">a</span><span class="lt">d</span><span class="lt">e</span><span class="lt">n</span><span class="lt">z</span><span class="lt">a</span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nell'app ogni passo ha la sua scadenza</span></h2>
+      <p style="margin:0;max-width:560px;font:400 18px/28px 'Figtree',sans-serif;color:#9aa6b8">Ti avvisiamo prima che scadano certificato medico e foglio rosa, e ti diciamo cosa portare a ogni appuntamento.</p>
+      <a href="#scarica" style="display:inline-flex;align-items:center;height:56px;padding:0 24px;border-radius:14px;background:#c8f03c;border:1px solid #c8f03c;color:#16202e;font:700 16px 'Figtree',sans-serif;text-decoration:none">Scarica l'app gratis</a>
+    </div>
+  </section>
+
+  <footer style="background:#0e1726;color:#f7f6f2;overflow:hidden">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:48px 24px">
+      <span style="font:500 14px/20px 'Figtree',sans-serif;color:#9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL]</span>
+      <nav aria-label="Link legali" style="display:flex;flex-wrap:wrap;gap:4px 24px">
+        <a href="Legale.dc.html" style="color:#f7f6f2;font:600 14px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center">Privacy</a>
+        <a href="Legale.dc.html" style="color:#f7f6f2;font:600 14px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center">Termini d'uso</a>
+        <a href="RegoleRecensioni.dc.html" style="color:#f7f6f2;font:600 14px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center">Regole delle recensioni</a>
+        <a href="Contatti.dc.html" style="color:#c8f03c;font:700 14px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px)">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  this._onWheelBrake = (e) => {
+    if (e.deltaY >= 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.getElementById('v-h1');
+    if (!h) return;
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || h.getBoundingClientRect().top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  window.addEventListener('wheel', this._onWheelBrake, { passive: true });
+}
+componentWillUnmount() { window.removeEventListener('wheel', this._onWheelBrake); }
+renderVals() {
+  const st = this.state || {};
+  const kind = st.kind || 'B';
+  const defs = {
+    B: { code: 'B', name: 'Auto', color: '#c8f03c', txt: '#16202e', label: 'Patente B', intro: 'Dal 2026 servono 8 ore di guida in autoscuola prima di esercitarti con un familiare.', steps: [
+      ['Certificato medico', 'Visita da un medico abilitato: vista, udito e salute generale. Vale 3 mesi: fai la domanda entro quel tempo.'],
+      ['Domanda alla Motorizzazione', 'Modulo TT2112, marca da bollo e versamenti con PagoPA, foto e documenti. Da qui hai 6 mesi e 2 tentativi per la teoria.'],
+      ['Esame di teoria', '30 domande vero/falso in 20 minuti, massimo 3 errori. Arrivaci con 5 simulazioni promosse di fila.'],
+      ['Foglio rosa', 'Arriva dopo la teoria e vale 12 mesi. Dentro questo tempo hai 3 tentativi per l’esame di guida.'],
+      ['8 ore di guida in autoscuola', 'Obbligatorie anche da privatista, in 4 moduli: veicolo ed emergenze 2 ore, città 3 ore, extraurbana e autostrada 2 ore, notte 1 ora. Massimo 2 ore al giorno.'],
+      ['Certificato delle 8 ore', 'L’autoscuola registra le ore fatte. Vale 18 mesi. Solo da qui puoi guidare con un accompagnatore.'],
+      ['Esercitati con un accompagnatore', 'Patente B da almeno 10 anni, massimo 65 anni, nessuna sospensione negli ultimi 5 anni. Cartello “P” davanti e dietro.'],
+      ['Esame di guida', 'Non prima di 30 giorni dal foglio rosa. Ti serve un’auto adatta all’esame: molte autoscuole la noleggiano.']
+    ] },
+    AM: { code: 'AM', name: 'Motorino', color: '#ef7d1a', txt: '#16202e', label: 'Patente AM', intro: 'Il cinquantino e le minicar, da 14 anni. Niente guide obbligatorie.', steps: [
+      ['Certificato medico', 'Visita da un medico abilitato. Vale 3 mesi. Se hai meno di 18 anni serve la firma di un genitore sulla domanda.'],
+      ['Domanda alla Motorizzazione', 'Modulo TT2112, marca da bollo e versamenti con PagoPA, foto e documenti.'],
+      ['Esame di teoria', 'Quiz sulle regole della strada. Allenati con le simulazioni AM.'],
+      ['Foglio rosa ed esercitazioni', 'Cinquantino: da solo, senza passeggero e solo in zone con poco traffico. Minicar: con un accompagnatore abilitato.'],
+      ['Esame di guida', 'Manovre in area chiusa, poi un tratto nel traffico. Casco omologato e ciclomotore in regola con assicurazione e revisione.']
+    ] },
+    A: { code: 'A', name: 'Moto', color: '#d6322f', txt: '#ffffff', label: 'Patente A1, A2, A', intro: 'Cambiano l’età e la moto. Niente guide obbligatorie.', steps: [
+      ['Scegli la patente giusta', 'A1: da 16 anni, fino a 125 cc. A2: da 18 anni, fino a 35 kW. A: da 24 anni, oppure da 20 se hai l’A2 da 2 anni.'],
+      ['Certificato medico', 'Visita da un medico abilitato. Vale 3 mesi.'],
+      ['Domanda alla Motorizzazione', 'Modulo TT2112, marca da bollo e versamenti con PagoPA. Se hai già la B, il foglio rosa arriva subito.'],
+      ['Esame di teoria', 'Solo se non hai già un’altra patente: con la B si salta.'],
+      ['Foglio rosa ed esercitazioni', 'Vale 12 mesi. Ti eserciti da solo, senza passeggero.'],
+      ['Prepara moto, abbigliamento e auto', 'Moto adatta alla categoria, in regola. Casco integrale, guanti, giacca con protezioni, paraschiena, protezioni alle ginocchia, scarpe chiuse. E un’auto con conducente per l’esaminatore.'],
+      ['Esame di guida', 'In 3 fasi: domande sulla moto, due percorsi tra i coni (slalom, frenata, ostacolo), poi circa 25 minuti nel traffico.']
+    ] },
+    CD: { code: 'C·D', name: 'Camion e bus', color: '#2f62d0', txt: '#ffffff', label: 'Patenti C e D', intro: 'Per guidare camion e autobus. Serve già la patente B.', steps: [] }
+  };
+  const cur = defs[kind];
+  const kinds = ['B', 'AM', 'A', 'CD'].map((k) => ({
+    code: defs[k].code, name: defs[k].name, checked: k === kind ? 'true' : 'false',
+    pick: () => this.setState({ kind: k }),
+    bullet: 'display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;font:800 13px \'Inter Tight\',sans-serif;flex-shrink:0;background:' + defs[k].color + ';color:' + defs[k].txt,
+    style: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;cursor:pointer;font:700 15px Figtree,sans-serif;' + (k === kind ? 'background:#f7f6f2;color:#16202e;border:2px solid #f7f6f2' : 'background:transparent;color:#f7f6f2;border:1px solid #9aa6b8')
+  }));
+  const n = cur.steps.length;
+  const steps = cur.steps.map(([title, body], i) => ({
+    n: i + 1, title: title, body: body,
+    num: 'display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;box-sizing:border-box;font-family:\'Big Shoulders Display\',\'Arial Narrow\',sans-serif;font-weight:800;font-size:30px;line-height:1;background:' + cur.color + ';color:' + cur.txt + ';border:3px solid #16202e',
+    line: i < n - 1 ? 'flex-grow:1;width:6px;border-radius:999px;margin:6px 0;background:' + (kind === 'B' ? '#16202e' : cur.color) : 'display:none'
+  }));
+  return { kinds: kinds, cur: cur, steps: steps, hasSteps: n > 0, noSteps: n === 0 };
+}
+}
+</script>
+</body>
+</html>

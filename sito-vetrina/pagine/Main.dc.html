@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · La strada è tua</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+.bv{--night:#0e1726;--ink:#16202e;--muted:#5a6474;--surface:#f7f6f2;--raised:#ffffff;--line:#dcdad2;--lime:#c8f03c;--soft:#eef9c8;--nm:#9aa6b8;--nl:#2b3850;
+  --head:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;--body:'Figtree',system-ui,sans-serif;--num:'Big Shoulders Display','Arial Narrow',sans-serif}
+.wrap{max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+.h1{font-family:var(--head);font-weight:700;font-size:clamp(48px,7.4vw,112px);line-height:.98;letter-spacing:-.035em;margin:0}
+.h2{font-family:var(--head);font-weight:700;font-size:clamp(32px,4vw,48px);line-height:1.1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.eye{font:700 13px/18px var(--body);letter-spacing:.08em;text-transform:uppercase;text-wrap:balance}
+.dash{display:block;width:40px;height:8px;border-radius:999px}
+.bullet{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;font:800 13px var(--head);flex-shrink:0}
+.slot{position:relative;display:inline-block;width:.8em;height:.8em;vertical-align:-.06em;margin:0 .14em;perspective:400px}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;transition:opacity .35s ease,transform .45s ease;backface-visibility:hidden}
+.bw{display:inline-block;transform-origin:50% 100%;white-space:nowrap}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}
+.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.seg button{height:48px;padding:0 22px;border:0;font:700 15px var(--body);cursor:pointer}
+.frame{background:#ecebe6;border-radius:14px;position:relative;padding:28px;box-sizing:border-box}
+.badge-sign{position:absolute;top:-18px;left:-12px;width:56px;height:56px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px var(--line)}
+.step{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font:600 15px/20px var(--body);color:var(--ink)}
+.tick{width:24px;height:24px;border-radius:999px;border:2px solid var(--muted);box-sizing:border-box;display:flex;align-items:center;justify-content:center;transition:background .25s ease,border-color .25s ease}
+.tick svg{opacity:0;transition:opacity .2s ease}
+.fr-bussola:hover .tick{background:var(--lime);border-color:var(--ink)}
+.fr-bussola:hover .tick svg{opacity:1}
+.fr-bussola .step:nth-child(2) .tick,.fr-bussola .step:nth-child(2) .tick svg{transition-delay:.1s}
+.fr-bussola .step:nth-child(3) .tick,.fr-bussola .step:nth-child(3) .tick svg{transition-delay:.3s}
+.fr-bussola .step:nth-child(4) .tick,.fr-bussola .step:nth-child(4) .tick svg{transition-delay:.5s}
+.fr-bussola .step:nth-child(5) .tick,.fr-bussola .step:nth-child(5) .tick svg{transition-delay:.7s}
+.fr-bussola .step:nth-child(6) .tick,.fr-bussola .step:nth-child(6) .tick svg{transition-delay:.9s}
+.tessere{position:relative;width:340px;height:210px}
+.tessera{position:absolute;left:40px;top:20px;width:260px;height:166px;border-radius:12px;background:#f2c4cc;border:2px solid var(--ink);box-sizing:border-box;padding:12px 14px;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-origin:20% 120%}
+.t1{transform:rotate(-5deg) translate(-8px,2px)}.t3{transform:rotate(5deg) translate(8px,2px)}
+.tessere:hover .t1{transform:rotate(-16deg) translate(-44px,8px)}
+.tessere:hover .t3{transform:rotate(14deg) translate(44px,8px)}
+.tessere:hover .t2{transform:translateY(-10px)}
+.station{cursor:default}
+.station .tip{opacity:0;transform:translateY(6px);transition:opacity .2s ease,transform .2s ease}
+.station:hover .tip,.station:focus-within .tip{opacity:1;transform:none}
+.odo{display:inline-flex;overflow:hidden;height:1em;line-height:1em}
+.odo-col{display:flex;flex-direction:column;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+.lw{white-space:nowrap}
+.g-scr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.g-odo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid #16202e}
+@media (max-width:860px){.g-scr{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.g-odo{grid-template-columns:minmax(0,1fr)}.hero{min-height:560px!important}.hero-in{padding-top:72px!important}}
+@media (max-width:520px){.frame{padding:24px 16px 16px}.badge-sign{left:-6px}}
+.cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px;border-radius:14px;background:#c8f03c;border:1px solid #16202e;color:#16202e;font:700 16px var(--body);text-decoration:none}
+.cta2{display:inline-flex;align-items:center;height:56px;padding:0 20px;border-radius:14px;border:1px solid currentColor;font:700 16px var(--body);text-decoration:none}
+.blurline{display:block}
+@media (prefers-reduced-motion: no-preference){.door{transition:transform .2s ease}.door:hover{transform:translateY(-4px)}}
+.vbtn{width:100%;height:52px;border-radius:14px;font:800 20px var(--head);cursor:pointer;border:1px solid #5a6474;background:#fff;color:#16202e}
+.vbtn:hover{border:2px solid #16202e}
+.caret{display:inline-block;width:2px;height:1.1em;background:#16202e;vertical-align:-.2em;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: no-preference){
+  .moving .caret{animation:blink 1s steps(1) infinite}
+}
+@media (prefers-reduced-motion: reduce){
+  .slot svg,.odo-col,.tessera,.tick{transition:none!important}
+  .brake .bw{animation:none}
+}
+@media (max-width:700px){.vidcap{display:none}.metro-track{display:none}.metro-ol{grid-template-columns:minmax(0,1fr)!important;gap:0!important;border-left:6px solid #dcdad2;margin-left:15px!important;padding-left:0!important}.metro-st{flex-direction:row!important;text-align:left!important;margin:0 0 0 -21px!important;padding:8px 0;flex-wrap:wrap}.metro-st .tip{opacity:1;transform:none;flex-basis:100%;max-width:none!important;padding-left:46px}}
+@media (max-width:700px){.topnav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+@media (max-width:860px){.doors-text,.doors-frame{grid-column:1/-1!important}.doors-frame{margin-top:32px}}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+</style>
+</helmet>
+<div class="{{rootClass}}" style="background:#f7f6f2;color:#16202e;font-family:'Figtree',system-ui,sans-serif">
+
+  <!-- 1 · Fascia segnaletica in alto, come la metro di New York -->
+  <header class="v-head" style="background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+
+  <!-- 2 · Hero: video di sfondo + titolo con i cartelli che cambiano -->
+  <section aria-label="Presentazione" class="hero" style="position:relative;overflow:hidden;background:#0e1726;color:#f7f6f2;min-height:720px;display:flex">
+    <div role="img" aria-label="Video di sfondo in loop" style="position:absolute;inset:0;background:#2b3850">
+      <span class="vidcap" style="position:absolute;right:24px;top:20px;max-width:380px;text-align:right;font:700 13px/18px var(--body);color:#9aa6b8">[VIDEO IN LOOP · 15 s, senza audio] Corso Italia in motorino · partenza in salita · la patente in mano · primo giro sulla Sopraelevata</span>
+    </div>
+    <div aria-hidden="true" style="position:absolute;inset:0;background:rgba(14,23,38,.66)"></div>
+    <div class="wrap hero-in" style="position:relative;width:100%;padding-block:120px 72px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:32px">
+      <span class="eye" style="color:#c8f03c">Teoria, quiz, esame · patenti AM, A, B, C, D</span>
+      <h1 id="bv-title" class="h1" style="max-width:1120px;margin:0 auto">
+        <span class="bw">Dalla</span> <span class="bw">teoria<span class="slot" aria-hidden="true"><sc-for list="{{slotA}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span></span> <span class="bw">all'esame,</span>
+        <span class="bw">la</span> <span class="bw">strada<span class="slot" aria-hidden="true"><sc-for list="{{slotB}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span></span> <span class="bw">è tua<span class="slot" aria-hidden="true"><sc-for list="{{slotC}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span></span>
+      </h1>
+      <p style="margin:0 auto;font:400 20px/30px var(--body);max-width:620px">Studi davvero, ripassi pochi minuti al giorno e arrivi all'esame sapendo di essere pronto. Con l'autoscuola o da privatista.</p>
+    </div>
+  </section>
+
+
+  <!-- 2b · Le due porte: scegli da dove entrare -->
+  <section aria-label="Scegli da dove entrare" style="background:#0e1726;padding-bottom:clamp(48px,6vw,72px)">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px">
+      <a href="Studenti.dc.html" class="door" style="display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,36px);border-radius:14px;background:#c8f03c;color:#16202e;text-decoration:none">
+        <span aria-hidden="true" style="display:flex;gap:10px;flex-wrap:wrap"><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M33 31 Q37 21 33.5 12 H37 Q41.5 21 38.5 31 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 31 Q5 21.5 14 21 H24 Q27.5 21 27.5 25 V31 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 18 H23" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round"></path><path d="M27 31 H34" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M35 12 V8.5 M31 8.5 H39.5" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="37.5" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M11 33 L19 27" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 15 L37 33" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29 10.5 H35 M32 10.5 V15" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 22 H19 L23 15 H30 Q33.5 15 33 19 L31 25 H18 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="18" y="25" width="11" height="6.5" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><circle cx="11" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="37" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="11" cy="33" r="1.8" fill="#16202e"></circle><circle cx="37" cy="33" r="1.8" fill="#16202e"></circle></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M4 32 V26 Q4 22 8 22 H14 L19 14 H31 L37 22 H40 Q44 22 44 26 V32 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.5 22 L21.5 17 H29 L32.5 22 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="13" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="35" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="24" height="21" rx="2" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M28 17 H36 L43 25 V32 H28 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M31 20 H35 L39 25 H31 Z" fill="#16202e" stroke="none"></path><circle cx="11" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="40" height="21" rx="4" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="8" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="18" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="28" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M39 15 V28" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg></span>
+        <span class="eye">Studenti e genitori</span>
+        <span style="font:700 clamp(36px,4vw,56px)/1 var(--head);letter-spacing:-.03em">Prendo la patente</span>
+        <span style="display:flex;flex-direction:column;gap:6px;font:400 17px/25px var(--body)"><span>Teoria, quiz e simulazioni d'esame</span><span>Anche da privatista, passo passo</span><span>Gratis con ISEE basso</span></span>
+        <span style="display:flex;align-items:center;gap:8px;font:800 17px var(--body);margin-top:auto">Entra come studente <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="Autoscuole.dc.html" class="door" style="display:flex;flex-direction:column;gap:16px;padding:clamp(24px,3vw,36px);border-radius:14px;background:#f7f6f2;color:#16202e;text-decoration:none">
+        <span style="display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;min-height:44px;gap:0 10px"><span style="font:800 22px var(--head);letter-spacing:-.02em">Cruscotto</span><span style="font:600 14px var(--body);color:#5a6474">il gestionale per le autoscuole</span></span>
+        <span class="eye" style="color:#5a6474">Autoscuole</span>
+        <span style="font:700 clamp(36px,4vw,56px)/1 var(--head);letter-spacing:-.03em">Gestisco una scuola</span>
+        <span style="display:flex;flex-direction:column;gap:6px;font:400 17px/25px var(--body)"><span>Allievi, scadenze e guide in un posto solo</span><span>Verbali di guida e report alle famiglie</span><span>Nuovi allievi dalle recensioni vere</span></span>
+        <span style="display:flex;align-items:center;gap:8px;font:800 17px var(--body);margin-top:auto">Entra come autoscuola <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3 · Cosa trovi dentro: interruttore Studenti / Autoscuole -->
+  <section aria-labelledby="porte-h" style="padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+          <span class="dash" style="background:#16202e"></span>
+          <h2 id="porte-h" class="h2">Guarda cosa trovi dentro</h2>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="Scegli chi sei">
+          <sc-for list="{{doors}}" as="d" hint-placeholder-count="2">
+            <button type="button" role="radio" aria-checked="{{d.checked}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <sc-if value="{{isStu}}" hint-placeholder-val="{{true}}">
+        <div class="grid" style="align-items:center">
+          <div class="doors-text" style="grid-column:1 / span 5;display:flex;flex-direction:column;gap:20px">
+            <span class="eye" style="color:#5a6474">Per studenti e genitori</span>
+            <p style="margin:0;font:700 28px/34px var(--head);letter-spacing:-.02em">Il percorso verso la patente, un passo alla volta.</p>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#c8f03c;color:#16202e;width:28px;height:28px;font-size:12px">1</span><span style="font:400 16px/24px var(--body)">Teoria spiegata semplice, con l'audio e lo schema di ogni regola.</span></div>
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#c8f03c;color:#16202e;width:28px;height:28px;font-size:12px">2</span><span style="font:400 16px/24px var(--body)">Quiz ministeriali sempre gratis, e ogni errore spiegato.</span></div>
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#c8f03c;color:#16202e;width:28px;height:28px;font-size:12px">3</span><span style="font:400 16px/24px var(--body)">Da privatista, la bussola ti dice cosa fare, cosa portare e dove andare.</span></div>
+            </div>
+            <a href="Studenti.dc.html" style="font:700 16px var(--body);min-height:44px;display:inline-flex;align-items:center;gap:8px">Scopri l'app per studenti <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="doors-frame" style="grid-column:7 / -1">
+            <div class="frame" style="display:flex;justify-content:center;padding:40px 28px 0;min-height:440px;overflow:hidden">
+              <div style="width:300px;background:#ffffff;border:1px solid #dcdad2;border-radius:32px 32px 0 0;padding:22px 20px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:14px">
+                <span style="font:600 13px var(--body);color:#5a6474">Patente B</span>
+                <span style="font:700 24px/28px var(--head);letter-spacing:-.02em">Il tuo percorso</span>
+                <div style="position:relative;display:flex;flex-direction:column;gap:0;padding-left:6px">
+                  <span aria-hidden="true" style="position:absolute;left:19px;top:14px;bottom:14px;width:6px;border-radius:999px;background:#dcdad2"></span>
+                  <span aria-hidden="true" style="position:absolute;left:19px;top:14px;height:46%;width:6px;border-radius:999px;background:#16202e"></span>
+                  <sc-for list="{{chapters}}" as="c" hint-placeholder-count="6">
+                    <div class="station" tabindex="0" style="position:relative;display:flex;align-items:center;gap:14px;min-height:48px">
+                      <span style="{{c.dot}}"></span>
+                      <span style="display:flex;flex-direction:column">
+                        <span style="font:700 15px/20px var(--body)">{{c.name}}</span>
+                        <span class="tip" style="font:500 12px/16px var(--body);color:#5a6474">{{c.tip}}</span>
+                      </span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isSch}}" hint-placeholder-val="{{false}}">
+        <div class="grid" style="align-items:center">
+          <div class="doors-text" style="grid-column:1 / span 5;display:flex;flex-direction:column;gap:20px">
+            <span class="eye" style="color:#5a6474">Per le autoscuole</span>
+            <p style="margin:0;font:700 28px/34px var(--head);letter-spacing:-.02em">Allievi, guide e scadenze in un posto solo.</p>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#16202e;color:#f7f6f2;width:28px;height:28px;font-size:12px">1</span><span style="font:400 16px/24px var(--body)">Vedi a che punto è ogni allievo con la teoria, prima ancora della prima guida.</span></div>
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#16202e;color:#f7f6f2;width:28px;height:28px;font-size:12px">2</span><span style="font:400 16px/24px var(--body)">Scadenze di foglio rosa e visite mediche sotto controllo, con gli avvisi.</span></div>
+              <div style="display:flex;gap:14px;align-items:flex-start"><span class="bullet" style="background:#16202e;color:#f7f6f2;width:28px;height:28px;font-size:12px">3</span><span style="font:400 16px/24px var(--body)">Nuovi allievi dalle recensioni vere, non dalla pubblicità.</span></div>
+            </div>
+            <a href="Autoscuole.dc.html" style="font:700 16px var(--body);min-height:44px;display:inline-flex;align-items:center;gap:8px">Scopri il Cruscotto <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="doors-frame" style="grid-column:7 / -1">
+            <div class="frame" style="min-height:440px;display:flex;align-items:center">
+              <div style="width:100%;background:#ffffff;border:1px solid #dcdad2;border-radius:14px;overflow:hidden">
+                <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#0e1726;color:#f7f6f2">
+                  <span style="font:800 15px var(--head)">Cruscotto</span><span style="font:500 13px var(--body);color:#9aa6b8">· Scadenze di questa settimana</span>
+                </div>
+                <div style="padding:8px 16px 16px">
+                  <sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+                    <div class="row" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;border-top:1px solid #dcdad2">
+                      <span style="font:700 15px var(--body)">{{r.name}}</span>
+                      <span style="font:500 14px var(--body);color:#5a6474">{{r.what}}</span>
+                      <button type="button" onClick="{{r.fix}}" style="{{r.badge}}">{{r.label}}</button>
+                    </div>
+                  </sc-for>
+                  <span style="display:block;margin-top:10px;font:500 12px var(--body);color:#5a6474">Prova: clicca su una scadenza per segnarla come gestita.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  <!-- 4 · Il percorso come una linea della metro -->
+  <section id="percorso" aria-labelledby="metro-h" style="background:#ffffff;border-block:1px solid #dcdad2;padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:14px;max-width:700px">
+          <span class="dash" style="background:#16202e"></span>
+          <span class="eye" style="color:#5a6474">Il percorso</span>
+          <h2 id="metro-h" class="h2">Ogni patente ha il suo percorso. Un passo alla volta.</h2>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:flex-end;align-self:center">
+          <div class="tessere" aria-hidden="true">
+            <div class="tessera t1" style="background:#f6d3d9"><span style="font:800 30px var(--head)">AM</span></div>
+            <div class="tessera t3" style="background:#f6d3d9"><span style="font:800 30px var(--head)">C</span></div>
+            <div class="tessera t2"><div style="display:flex;justify-content:space-between"><span style="font:800 30px var(--head)">B</span><span style="width:46px;height:58px;border-radius:4px;background:#e8a6b2"></span></div><div style="margin-top:10px;display:flex;flex-direction:column;gap:6px"><span style="height:6px;width:70%;border-radius:999px;background:#e8a6b2"></span><span style="height:6px;width:52%;border-radius:999px;background:#e8a6b2"></span><span style="height:6px;width:60%;border-radius:999px;background:#e8a6b2"></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px" role="radiogroup" aria-label="Scegli la patente">
+        <sc-for list="{{lines}}" as="l" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{l.checked}}" onClick="{{l.pick}}" style="{{l.style}}"><span class="bullet" style="{{l.bullet}}">{{l.code}}</span>{{l.name}}</button>
+        </sc-for>
+      </div>
+
+      <div id="bv-metro" style="position:relative;padding-top:8px">
+        <div class="metro-track" style="{{metroTrack}}">
+          <span aria-hidden="true" style="position:absolute;left:0;right:0;top:9px;height:10px;border-radius:999px;background:#dcdad2"></span>
+          <span id="bv-metro-fill" aria-hidden="true" style="{{metroFill}}"></span>
+        </div>
+        <ol class="metro-ol" style="{{stationGrid}}">
+          <sc-for list="{{stations}}" as="s" hint-placeholder-count="7">
+            <li class="station metro-st" tabindex="0" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-top:-30px;min-width:0">
+              <span style="{{s.dot}}"></span>
+              <span style="font:700 15px/20px var(--body)">{{s.name}}</span>
+              <span class="tip" style="font:500 13px/18px var(--body);color:#5a6474;max-width:170px">{{s.tip}}</span>
+            </li>
+          </sc-for>
+        </ol>
+      </div>
+      <span style="font:500 13px/18px var(--body);color:#5a6474">Regole aggiornate al [DATA]. Passa con il mouse su un passo per vedere cosa fare.</span>
+    </div>
+  </section>
+
+  <!-- 5 · Le schermate dell'app, vive -->
+  <section aria-labelledby="schermi-h" style="padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+      <div style="display:flex;flex-direction:column;gap:14px;max-width:760px">
+        <span class="dash" style="background:#16202e"></span>
+        <span class="eye" style="color:#5a6474">Guarda come funziona</span>
+        <h2 id="schermi-h" class="h2">Provala qui, prima di scaricarla</h2>
+      </div>
+      <div class="g-scr">
+
+        <div class="frame fr-bussola" style="min-height:420px">
+          <span class="badge-sign" aria-hidden="true"><svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#1f4fa8"/><circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="3"/><g stroke="#ffffff" stroke-width="3" stroke-linecap="round"><path d="M50 13v7M50 80v7M13 50h7M80 50h7"/><path d="M23.8 23.8l3.5 3.5M72.7 72.7l3.5 3.5M23.8 76.2l3.5-3.5M72.7 27.3l3.5-3.5" stroke-width="2"/></g><g transform="rotate(35 50 50)"><path d="M50 18 L59 50 L41 50 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 82 L59 50 L41 50 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="50" cy="50" r="5" fill="#16202e"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:6px;margin:22px 0 12px">
+            <span style="font:700 13px var(--body);color:#5a6474">La Bussola del privatista</span>
+            <span style="font:700 22px/26px var(--head);letter-spacing:-.02em">Cosa fare, in ordine</span>
+          </div>
+          <div style="background:#ffffff;border-radius:14px;padding:4px 16px">
+            <div class="step" style="border-top:0"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Certificato medico</div>
+            <div class="step"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Domanda alla Motorizzazione</div>
+            <div class="step"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Esame di teoria</div>
+            <div class="step"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Foglio rosa</div>
+            <div class="step"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>8 ore di guida in autoscuola</div>
+          </div>
+          <span style="display:block;margin-top:14px;font:500 13px var(--body);color:#5a6474">Passaci sopra: i passi si spuntano uno alla volta.</span>
+        </div>
+
+        <div class="frame" style="min-height:420px">
+          <span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:6px;margin:22px 0 12px">
+            <span style="font:700 13px var(--body);color:#5a6474">Quiz · domanda 4 di 30</span>
+            <span style="font:700 22px/26px var(--head);letter-spacing:-.02em">Vero o falso?</span>
+          </div>
+          <div style="background:#ffffff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;gap:14px;align-items:center">
+              <svg width="72" height="72" viewBox="0 0 100 100" role="img" aria-label="Segnale: altri pericoli" style="flex-shrink:0"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg>
+              <span style="font:600 16px/23px var(--body)">Il segnale raffigurato preannuncia un pericolo diverso da quelli indicati dagli altri segnali.</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              <button type="button" class="vbtn" aria-label="Vero" onClick="{{answerV}}">V</button>
+              <button type="button" class="vbtn" aria-label="Falso" onClick="{{answerF}}">F</button>
+            </div>
+            <sc-if value="{{quizOk}}" hint-placeholder-val="{{false}}">
+              <div role="status" style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:2px solid #1e7b45;border-radius:8px">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+                <span style="font:500 14px/20px var(--body)"><strong style="color:#1e7b45">Corretta.</strong> È il segnale "altri pericoli": il pannello sotto dice quale.</span>
+              </div>
+            </sc-if>
+            <sc-if value="{{quizKo}}" hint-placeholder-val="{{false}}">
+              <div role="status" style="display:flex;gap:10px;align-items:flex-start;padding:12px;border:2px solid #c2410c;border-radius:8px">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+                <span style="font:500 14px/20px var(--body)"><strong style="color:#c2410c">Sbagliata.</strong> Trucchetto: il punto esclamativo vuol dire "pericolo non previsto dagli altri segnali".</span>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+
+        <div class="frame" style="min-height:420px">
+          <span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:6px;margin:22px 0 12px">
+            <span style="font:700 13px var(--body);color:#5a6474">Cerca nella teoria</span>
+            <span style="font:700 22px/26px var(--head);letter-spacing:-.02em">Trovi tutto in un secondo</span>
+          </div>
+          <div style="background:#ffffff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border:1px solid #5a6474;border-radius:8px">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <span style="font:500 16px var(--body)">{{typed}}<span class="caret" aria-hidden="true"></span></span>
+            </div>
+            <div style="{{resultStyle}}">
+              <span style="font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:#5a6474">Capitolo · Norme sulla precedenza</span>
+              <span style="font:700 16px/22px var(--body)">Incrocio senza segnali: dai la precedenza a chi arriva da destra.</span>
+              <svg viewBox="0 0 240 120" role="img" aria-label="Incrocio visto dall'alto: l'auto TU dà precedenza all'auto A che arriva da destra" style="width:100%;height:auto;display:block;border-radius:8px">
+                <rect width="240" height="120" fill="#e4e2da"/>
+                <rect x="0" y="40" width="240" height="40" fill="#3a4556"/><rect x="100" y="0" width="40" height="120" fill="#3a4556"/>
+                <rect x="108" y="86" width="22" height="30" rx="6" fill="#c8f03c" stroke="#16202e" stroke-width="2"/><text x="119" y="106" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="10" fill="#16202e">TU</text>
+                <rect x="160" y="46" width="30" height="22" rx="6" fill="#7fbcf5" stroke="#16202e" stroke-width="2"/>
+                <circle cx="204" cy="30" r="10" fill="#ffffff" stroke="#16202e" stroke-width="2"/><text x="204" y="34" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" fill="#16202e">A</text>
+                <path d="M158 57 H 104" fill="none" stroke="#c8f03c" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Il messaggio che si mette a fuoco + pannello a messaggio variabile -->
+  <section aria-labelledby="perche-h" style="background:#0e1726;color:#f7f6f2;padding-block:clamp(72px,10vw,128px)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="dash" style="background:#c8f03c"></span>
+        <span class="eye" style="color:#9aa6b8">Perché lo facciamo</span>
+        <h2 id="perche-h" class="h2" style="font-size:clamp(36px,5.4vw,80px);max-width:1100px">
+          <span class="blurline" data-blur="1">Nel 2025 quasi 4 esami di teoria</span>
+          <span class="blurline" data-blur="1">su 10 sono andati male.</span>
+          <span class="blurline" data-blur="1" style="color:#c8f03c">Non è colpa dei ragazzi.</span>
+          <span class="blurline" data-blur="1">È il metodo.</span>
+        </h2>
+        <span style="font:500 13px var(--body);color:#9aa6b8">Fonte: Ministero delle Infrastrutture e dei Trasporti, esami di teoria patente B 2025 (39,7% non superati).</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · Contachilometri -->
+  <section id="bv-odo" aria-labelledby="numeri-h" style="padding-block:clamp(56px,8vw,96px)">
+    <div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span class="dash" style="background:#16202e"></span>
+        <h2 id="numeri-h" class="h2">I numeri dell'esame, senza sorprese</h2>
+      </div>
+      <div class="g-odo">
+        <sc-for list="{{odos}}" as="o" hint-placeholder-count="3">
+          <div style="display:flex;flex-direction:column;gap:8px;padding:24px 24px 24px 0;border-bottom:1px solid #dcdad2">
+            <span style="display:flex;font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:clamp(72px,9vw,128px);line-height:1">
+              <sc-for list="{{o.digits}}" as="g" hint-placeholder-count="2"><span class="odo"><span class="odo-col" style="{{g.style}}"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></sc-for>
+            </span>
+            <span style="font:700 17px/24px var(--body)">{{o.label}}</span>
+            <span style="font:500 14px/20px var(--body);color:#5a6474">{{o.sub}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Storie vere (spazio pronto) -->
+  <section aria-labelledby="storie-h" style="background:#ffffff;border-block:1px solid #dcdad2;padding-block:clamp(48px,6vw,72px)">
+    <div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span class="dash" style="background:#16202e"></span>
+        <h2 id="storie-h" class="h2" style="font-size:clamp(28px,3vw,40px)">Storie di chi ce l'ha fatta</h2>
+        <p style="margin:0;font:400 16px/24px var(--body);color:#5a6474;max-width:440px">Arrivano con i primi promossi e le prime autoscuole: solo storie vere, raccontate da loro.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px" aria-hidden="true">
+        <span style="aspect-ratio:3/4;border-radius:14px;border:1px dashed #9aa6b8;display:flex;align-items:flex-end;padding:12px;font:600 12px var(--body);color:#5a6474">[VIDEO VERO]</span>
+        <span style="aspect-ratio:3/4;border-radius:14px;border:1px dashed #9aa6b8;display:flex;align-items:flex-end;padding:12px;font:600 12px var(--body);color:#5a6474">[VIDEO VERO]</span>
+        <span style="aspect-ratio:3/4;border-radius:14px;border:1px dashed #9aa6b8;display:flex;align-items:flex-end;padding:12px;font:600 12px var(--body);color:#5a6474">[VIDEO VERO]</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Chiusura: la frase che si dipinge -->
+  <section id="scarica" aria-labelledby="fine-h" style="background:#0e1726;color:#f7f6f2;padding-block:clamp(72px,10vw,128px) clamp(24px,4vw,48px)">
+    <div class="wrap" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:32px">
+      <h2 id="fine-h" class="h1" style="font-size:clamp(56px,9vw,144px)"><span aria-hidden="true"><span class="lw"><span class="lt">L</span><span class="lt">a</span></span> <span class="lw"><span class="lt">s</span><span class="lt">t</span><span class="lt">r</span><span class="lt">a</span><span class="lt">d</span><span class="lt">a</span></span> <span class="lw"><span class="lt">è</span></span> <span class="lw"><span class="lt">t</span><span class="lt">u</span><span class="lt">a</span><span class="lt">.</span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">La strada è tua.</span></h2>
+    </div>
+  </section>
+
+  <!-- 10 · Piè di pagina col nome dipinto sull'asfalto -->
+  <footer style="background:#0e1726;color:#f7f6f2;overflow:hidden">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding-block:48px 24px">
+      <span style="font:500 14px/20px var(--body);color:#9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL]</span>
+      <nav aria-label="Link legali" style="display:flex;flex-wrap:wrap;gap:4px 24px">
+        <a href="Legale.dc.html" style="color:#f7f6f2;font:600 14px var(--body);min-height:44px;display:flex;align-items:center">Privacy</a>
+        <a href="Legale.dc.html" style="color:#f7f6f2;font:600 14px var(--body);min-height:44px;display:flex;align-items:center">Termini d'uso</a>
+        <a href="RegoleRecensioni.dc.html" style="color:#f7f6f2;font:600 14px var(--body);min-height:44px;display:flex;align-items:center">Regole delle recensioni</a>
+        <a href="Contatti.dc.html" style="color:#c8f03c;font:700 14px var(--body);min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+    </div>
+    <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px)">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6100},"movimento":{"editor":"boolean","default":true,"label":"Animazioni attive"}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  this._reduce = reduce;
+  const off = () => reduce || this.props.movimento === false;
+  this._tSigns = setInterval(() => { if (!off()) this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }); }, 2600);
+  const word = 'precedenza a destra';
+  this._tType = setInterval(() => {
+    if (off()) { if ((this.state && this.state.typed) !== word.length) this.setState({ typed: word.length }); return; }
+    const t = (this.state && this.state.typed) || 0;
+    this.setState({ typed: t >= word.length + 14 ? 0 : t + 1 });
+  }, 140);
+  this._onWheel = (e) => {
+    if (off() || e.deltaY >= 0) return;
+    const h = document.getElementById('bv-title');
+    if (!h) return;
+    const r = h.getBoundingClientRect();
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || r.top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  this._onScroll = () => {
+    const vh = window.innerHeight || 900;
+    const m = document.getElementById('bv-metro');
+    if (m) {
+      const r = m.getBoundingClientRect();
+      let p = (vh * 0.85 - r.top) / (vh * 0.55);
+      p = Math.max(0, Math.min(1, p));
+      if (off()) p = 1;
+      const fill = document.getElementById('bv-metro-fill');
+      if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+      const n = this._nStations || 7;
+      const lit = Math.round(p * (n - 1)) + 1;
+      if (lit !== (this.state && this.state.lit)) this.setState({ lit: lit });
+    }
+    const o = document.getElementById('bv-odo');
+    if (o && !(this.state && this.state.odoOn)) {
+      const r = o.getBoundingClientRect();
+      if (r.top < vh * 0.85 || off()) this.setState({ odoOn: true });
+    }
+    const lines = document.querySelectorAll('[data-blur]');
+    for (let i = 0; i < lines.length; i++) {
+      const el = lines[i];
+      if (off()) { el.style.filter = 'none'; el.style.opacity = '1'; continue; }
+      const r = el.getBoundingClientRect();
+      let q = (vh * 0.9 - r.top) / (vh * 0.35);
+      q = Math.max(0, Math.min(1, q));
+      el.style.filter = 'blur(' + ((1 - q) * 8).toFixed(1) + 'px)';
+      el.style.opacity = (0.15 + q * 0.85).toFixed(2);
+    }
+  };
+  window.addEventListener('wheel', this._onWheel, { passive: true });
+  window.addEventListener('scroll', this._onScroll, { passive: true, capture: true });
+  window.addEventListener('resize', this._onScroll);
+  setTimeout(this._onScroll, 60);
+}
+componentWillUnmount() {
+  clearInterval(this._tSigns); clearInterval(this._tType);
+  window.removeEventListener('wheel', this._onWheel);
+  window.removeEventListener('scroll', this._onScroll, { capture: true });
+  window.removeEventListener('resize', this._onScroll);
+}
+renderVals() {
+  const st = this.state || {};
+  const moving = this.props.movimento !== false;
+  const tick = st.tick || 0;
+  const order = [['peric', 'stop', 'avanti'], ['prec', 'limite', 'vietato'], ['avanti', 'peric', 'stop']];
+  const kinds = ['stop', 'peric', 'prec', 'vietato', 'avanti', 'limite'];
+  const slots = order.map((seq, si) => seq.map((k, i) => {
+    const on = ((tick + si) % seq.length) === i;
+    const g = { style: 'position:absolute;inset:0;display:block;transition:opacity .35s ease,transform .45s ease;' + (on ? 'opacity:1;transform:rotateY(0deg)' : 'opacity:0;transform:rotateY(90deg)') };
+    kinds.forEach((kk) => { g[kk] = kk === k; });
+    return g;
+  }));
+
+  const door = st.door || 'stu';
+  const doors = [['stu', 'Studenti e genitori'], ['sch', 'Autoscuole']].map(([id, label]) => ({
+    label: label, checked: id === door ? 'true' : 'false',
+    pick: () => this.setState({ door: id }),
+    style: 'height:48px;padding:0 22px;border:0;font:700 15px Figtree,sans-serif;cursor:pointer;' + (id === door ? 'background:#16202e;color:#f7f6f2' : 'background:#ffffff;color:#16202e')
+  }));
+  const chapters = [
+    ['Segnali di pericolo', 'Fatto · 30 su 30', 'done'], ['Segnali di divieto', 'Fatto · 29 su 30', 'done'], ['Segnali di obbligo', 'Fatto · 30 su 30', 'done'],
+    ['Precedenze', 'Sei qui · Prova il quiz', 'now'], ['Velocità e distanze', 'Prossimo passo', 'next'], ['Sorpasso', 'Prossimo passo', 'next']
+  ].map(([name, tip, s]) => ({
+    name: name, tip: tip,
+    dot: 'position:relative;z-index:1;width:30px;height:30px;border-radius:999px;box-sizing:border-box;flex-shrink:0;' + (s === 'done' ? 'background:#16202e;border:3px solid #16202e' : s === 'now' ? 'background:#c8f03c;border:3px solid #16202e;box-shadow:0 0 0 5px #eef9c8' : 'background:#ffffff;border:3px solid #dcdad2')
+  }));
+  const fixed = st.fixed || {};
+  const rows = [['Marco B.', 'Foglio rosa · scade il 02/11'], ['Chiara L.', 'Visita medica · scade il 05/11'], ['Ahmed K.', 'Esame di teoria · 07/11'], ['Sara P.', 'Certificato 8 ore · da firmare']].map(([name, what], i) => {
+    const ok = !!fixed[i];
+    return {
+      name: name, what: what, label: ok ? '✓ Gestita' : 'Da fare',
+      fix: () => this.setState({ fixed: Object.assign({}, fixed, { [i]: !ok }) }),
+      badge: 'min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;font:700 13px Figtree,sans-serif;background:#ffffff;' + (ok ? 'color:#1e7b45;border:1px solid #1e7b45' : 'color:#16202e;border:1px solid #5a6474')
+    };
+  });
+
+  const lineDefs = {
+    AM: { name: 'Motorino', color: '#ef7d1a', txt: '#16202e', st: [['Certificato medico', 'Dal medico abilitato. Vale 3 mesi.'], ['Domanda', 'Alla Motorizzazione, con i versamenti PagoPA.'], ['Esame di teoria', 'Quiz alla Motorizzazione.'], ['Foglio rosa', 'Ti eserciti per la prova pratica.'], ['Patente AM', 'Dai 14 anni.']] },
+    A: { name: 'Moto', color: '#d6322f', txt: '#ffffff', st: [['Certificato medico', 'Dal medico abilitato. Vale 3 mesi.'], ['Domanda', 'Alla Motorizzazione.'], ['Esame di teoria', 'Lo stesso quiz della B.'], ['Foglio rosa', 'Ti eserciti con la moto.'], ['Esame in 3 fasi', 'Con l’esaminatore in auto dietro di te.'], ['Patente A', 'A1, A2 o A, secondo l’età.']] },
+    B: { name: 'Auto', color: '#c8f03c', txt: '#16202e', st: [['Certificato medico', 'Dal medico abilitato. Vale 3 mesi.'], ['Domanda', 'Alla Motorizzazione, con i versamenti PagoPA.'], ['Esame di teoria', '30 domande, 20 minuti, massimo 3 errori.'], ['Foglio rosa', 'Vale 12 mesi: ora puoi esercitarti.'], ['8 ore in autoscuola', 'Obbligatorie, al massimo 2 al giorno.'], ['Esame di guida', 'Con l’esaminatore della Motorizzazione.'], ['Patente B', 'La strada è tua.']] },
+    CD: { name: 'Camion e bus', color: '#2f62d0', txt: '#ffffff', st: [['Patente B', 'Serve averla già.'], ['Certificato medico', 'Visita più completa.'], ['Esame di teoria', 'Quiz specifici C o D.'], ['Guide e prova', 'In autoscuola.'], ['Patente C o D', 'Per il lavoro serve anche la CQC.']] }
+  };
+  const line = st.line || 'B';
+  const L = lineDefs[line];
+  this._nStations = L.st.length;
+  const lit = st.lit || L.st.length;
+  const lines = Object.keys(lineDefs).map((k) => ({
+    code: k === 'CD' ? 'C·D' : k, name: lineDefs[k].name, checked: k === line ? 'true' : 'false',
+    pick: () => this.setState({ line: k }),
+    bullet: 'display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;font:800 13px \'Inter Tight\',sans-serif;flex-shrink:0;background:' + lineDefs[k].color + ';color:' + lineDefs[k].txt,
+    style: 'display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;cursor:pointer;font:700 15px Figtree,sans-serif;color:#16202e;' + (k === line ? 'background:#eef9c8;border:2px solid #16202e' : 'background:#ffffff;border:1px solid #5a6474')
+  }));
+  const stations = L.st.map(([name, tip], i) => ({
+    name: name, tip: tip,
+    dot: 'width:36px;height:36px;border-radius:999px;box-sizing:border-box;position:relative;z-index:1;transition:background .3s ease,transform .3s ease;' + (i < lit ? 'background:' + L.color + ';border:6px solid #16202e;transform:scale(1.05)' : 'background:#ffffff;border:6px solid #dcdad2')
+  }));
+  const metroFill = 'position:absolute;left:0;top:9px;height:10px;border-radius:999px;transition:width .2s linear;width:100%;background:' + (line === 'B' ? '#16202e' : L.color);
+  const stationGrid = 'list-style:none;margin:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(' + L.st.length + ',minmax(0,1fr))';
+
+  const quiz = st.quiz || '';
+  const word = 'precedenza a destra';
+  const t = Math.min(st.typed || 0, word.length);
+  const done = t >= word.length;
+  const resultStyle = 'display:flex;flex-direction:column;gap:10px;transition:opacity .3s ease,transform .3s ease;' + (done ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(8px)');
+
+  const on = !!st.odoOn;
+  const mk = (num) => String(num).split('').map((ch) => {
+    const d = parseInt(ch, 10);
+    return { style: 'transform:translateY(' + (on ? -d : 0) + 'em)' };
+  });
+  const odos = [
+    { digits: mk(30), label: 'domande all’esame di teoria', sub: 'Vero o falso, in 20 minuti.' },
+    { digits: mk(3), label: 'errori al massimo', sub: 'Dal quarto si ripete l’esame.' },
+    { digits: mk(25), label: 'argomenti di teoria', sub: 'Uno alla volta, con il ripasso giusto.' }
+  ];
+
+  return {
+    rootClass: 'bv' + (moving && !this._reduce ? ' moving' : ''),
+    slotA: slots[0], slotB: slots[1], slotC: slots[2],
+    metroTrack: 'position:relative;height:28px;margin:0 calc(100% / ' + (2 * L.st.length) + ')',
+    doors: doors, isStu: door === 'stu', isSch: door === 'sch',
+    chapters: chapters, rows: rows,
+    lines: lines, stations: stations, metroFill: metroFill, stationGrid: stationGrid,
+    answerV: () => this.setState({ quiz: 'V' }), answerF: () => this.setState({ quiz: 'F' }),
+    quizOk: quiz === 'V', quizKo: quiz === 'F',
+    typed: word.slice(0, t), resultStyle: resultStyle,
+    odos: odos
+  };
+}
+}
+</script>
+</body>
+</html>

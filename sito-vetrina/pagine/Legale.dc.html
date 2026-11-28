@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Informativa privacy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+/* Sito: pezzi comuni (design-system/README.md, "Componenti del sito") */
+h1,h2,h3{text-wrap:balance}
+.s-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.s-head::before{content:"";display:block;width:40px;height:8px;border-radius:999px;background:#16202e;margin-bottom:4px}
+.s-head.s-night::before{background:#c8f03c}
+.s-g2,.s-g3,.s-g4,.s-g6{display:grid;gap:16px}
+.s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-g3,.s-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.s-faq-list{display:flex;flex-direction:column;gap:12px}
+header a,footer nav a,.s-toc a{display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
+@media (max-width: 960px){.s-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s-faq{grid-template-columns:1fr}}
+@media (max-width: 860px){.s-g3{grid-template-columns:1fr}.s-g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 700px){
+  .s-g2{grid-template-columns:1fr}
+  .s-lane{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:8px!important;border-radius:0!important;background-image:repeating-linear-gradient(to right,#c8f03c 0 40px,transparent 40px 64px)!important;animation:none!important}
+  .s-cap{left:16px!important;right:16px!important;bottom:28px!important;max-width:none!important;text-align:left!important}
+  .s-hero{padding-bottom:136px!important}
+}
+@media (max-width: 520px){.s-g4,.s-g6{grid-template-columns:1fr}}
+
+/* Nuovo stile (Vignelli): titoli in Inter Tight, numeri in Big Shoulders */
+h1,h2,h3{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;text-transform:none!important}
+h1,h2{font-weight:700!important}
+h1{line-height:1!important}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+</style>
+</helmet>
+<div style="background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <header class="v-head" style="background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+  <div style="background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 32px clamp(16px, 5vw, 24px) 48px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center">
+      <nav aria-label="Documenti legali" style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; justify-content: center" role="radiogroup">
+        <sc-for list="{{docs}}" as="d" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{d.checked}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.label}}</button>
+        </sc-for>
+      </nav>
+      <h1 style="margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.05; font-weight: 800">{{cur.title}}</h1>
+      <span style="font-size: 14px; color: #9aa6b8">Versione [N] · in vigore dal [DATA]</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 32px clamp(16px, 5vw, 24px) 0">
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: #ffffff; border: 2px solid #c2410c">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 4l9 16H3z"></path><path d="M12 10v4M12 17v.5"></path></svg>
+      <span style="font-size: 15px; line-height: 22px"><strong>Modello di impaginazione.</strong> I titoli indicano cosa deve coprire il documento, in base a come funziona l'app. Il testo va scritto o verificato da un professionista prima della pubblicazione.</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 32px clamp(16px, 5vw, 24px) 88px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+    <div style="flex: 1 1 220px; max-width: 100%; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+        <span style="font-size: 13px; font-weight: 700; color: #c8f03c; text-transform: uppercase; letter-spacing: .08em">In breve</span>
+        <span style="font-size: 15px; line-height: 22px">{{cur.summary}}</span>
+      </div>
+      <nav aria-label="Sezioni del documento" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <sc-for list="{{cur.sections}}" as="s" hint-placeholder-count="8">
+          <a href="{{s.href}}" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none">{{s.n}}. {{s.t}}</a>
+        </sc-for>
+      </nav>
+    </div>
+
+    <main style="flex: 999 1 560px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 28px">
+      <sc-for list="{{cur.sections}}" as="s" hint-placeholder-count="8">
+        <section id="{{s.id}}" style="display: flex; flex-direction: column; gap: 8px">
+          <h2 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800">{{s.n}}. {{s.t}}</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">Da coprire: {{s.hint}}</p>
+          <p style="margin: 0; font-size: 17px; line-height: 27px">[TESTO DA REDIGERE]</p>
+        </section>
+      </sc-for>
+    </main>
+  </div>
+
+  <footer style="background: #0e1726; color: #f7f6f2; padding: 48px clamp(16px, 5vw, 24px) 40px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+      <span style="font-size: 14px; line-height: 20px; color: #9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL PRIVACY]</span>
+      <nav aria-label="Altri link" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+        <a href="RegoleRecensioni.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Regole delle recensioni</a>
+        <a href="Contatti.dc.html" style="color: #c8f03c; font-size: 14px; font-weight: 700">Contatti</a>
+      </nav>
+    </div>
+      <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px);margin:24px calc(-1 * clamp(16px, 5vw, 24px)) -40px;overflow:hidden">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+  const doc = (this.state && this.state.doc) || 'priv';
+  const mk = (arr) => arr.map(([t, hint], i) => ({ id: doc + '-' + (i + 1), href: '#' + doc + '-' + (i + 1), n: i + 1, t: t, hint: hint }));
+  const all = {
+    priv: {
+      title: 'Informativa privacy per studenti e famiglie',
+      summary: 'Usiamo i tuoi dati per farti studiare e per collegarti alla tua autoscuola, se vuoi. Non li vendiamo. Dei dati sanitari teniamo solo l’esito della visita.',
+      sections: mk([
+        ['Chi tratta i tuoi dati', 'chi è il titolare del trattamento e quando lo è l’autoscuola; contatti del responsabile della protezione dei dati, se previsto'],
+        ['Quali dati raccogliamo', 'account, progressi di studio, quiz e simulazioni, documenti caricati, chat con l’istruttore'],
+        ['Perché li usiamo', 'finalità e base giuridica di ciascun uso: servizio, abbonamento, comunicazioni, statistiche'],
+        ['Allievi minorenni', 'età minima per l’account, ruolo dei referenti autorizzati, passaggio del controllo a 18 anni'],
+        ['Visita medica', 'si conserva solo l’esito (idoneo, con eventuali prescrizioni sulla patente), mai referti o diagnosi; chi lo vede'],
+        ['Posizione durante le guide', 'registrata solo tra inizio e fine guida, se attivata dalla scuola; chi la vede; dopo quanto si cancella'],
+        ['Attestazione ISEE', 'usata solo per verificare la gratuità, cancellata dopo la verifica, mai condivisa con l’autoscuola'],
+        ['Con chi condividiamo i dati', 'l’autoscuola a cui ti colleghi (e cosa vede), fornitori tecnici, pagamenti; eventuali trasferimenti fuori dall’UE'],
+        ['Per quanto tempo', 'durata di conservazione per ogni tipo di dato, compresi verbali di guida e recensioni'],
+        ['I tuoi diritti', 'accesso, correzione, cancellazione, portabilità, opposizione, reclamo al Garante; come esercitarli dall’app']
+      ])
+    },
+    cookie: {
+      title: 'Cookie e tecnologie simili',
+      summary: 'Sul sito usiamo solo i cookie che servono a farlo funzionare, più quelli che accetti tu.',
+      sections: mk([
+        ['Cosa sono', 'spiegazione semplice di cookie e strumenti simili'],
+        ['Cookie necessari', 'elenco di quelli tecnici, senza consenso'],
+        ['Cookie di statistica e marketing', 'quali, di chi, a cosa servono; solo con consenso'],
+        ['Come cambiare scelta', 'il pannello delle preferenze, sempre raggiungibile']
+      ])
+    },
+    terms: {
+      title: 'Termini d’uso per studenti',
+      summary: 'Cosa offre l’app, cosa ti chiediamo e cosa succede se qualcosa va storto.',
+      sections: mk([
+        ['Il servizio', 'cosa comprende la parte gratuita e cosa Premium; nessuna garanzia di superare l’esame'],
+        ['Account', 'età, dati veri, sicurezza della password'],
+        ['Abbonamento e pagamenti', 'prezzi, rinnovo, disdetta, recesso entro 14 giorni dove previsto'],
+        ['Gratuità con ISEE', 'requisiti, durata, revoca in caso di dati falsi'],
+        ['Recensioni e contenuti', 'rimando alle regole delle recensioni; cosa non è ammesso'],
+        ['Rapporto con l’autoscuola', 'il contratto per le guide è con la scuola; ruolo della piattaforma come custode neutrale di verbali e storico'],
+        ['Responsabilità e modifiche', 'limiti di responsabilità, modifiche ai termini, legge applicabile']
+      ])
+    },
+    school: {
+      title: 'Termini e trattamento dei dati per le autoscuole',
+      summary: 'Le regole del gestionale e chi è responsabile di cosa sui dati degli allievi.',
+      sections: mk([
+        ['Il servizio', 'funzioni del gestionale, disponibilità, assistenza'],
+        ['Abbonamento e fatturazione', 'prezzi, durata, disdetta'],
+        ['Ruoli sui dati', 'scuola e piattaforma: chi è titolare e chi responsabile del trattamento, accordo sul trattamento dei dati'],
+        ['Personale e accessi', 'ruoli, codice di verifica, responsabilità della scuola su chi invita'],
+        ['Posizione e verbali', 'uso del GPS durante le guide, informativa ai dipendenti, controlli a distanza'],
+        ['Recensioni e segnalazioni', 'divieto di incentivi, nessuna rimozione a pagamento, buoni solo per problemi gravi'],
+        ['Fine del rapporto', 'esportazione dei dati, cancellazione, tempi']
+      ])
+    }
+  };
+  const cur = all[doc];
+  const docs = [['priv', 'Privacy'], ['cookie', 'Cookie'], ['terms', 'Termini studenti'], ['school', 'Termini scuole']].map(([id, label]) => ({
+    label: label,
+    checked: id === doc ? 'true' : 'false',
+    pick: () => this.setState({ doc: id }),
+    style: 'height: 44px; padding: 0 14px; border-radius: 999px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; cursor: pointer; font: 700 13px Figtree, sans-serif; ' + (id === doc ? 'background-color: #c8f03c; color: #16202e; box-shadow: inset 0 0 0 1px #c8f03c;' : 'background-color: transparent; color: #f7f6f2; box-shadow: inset 0 0 0 1px #9aa6b8;')
+  }));
+  return { cur: cur, docs: docs };
+}
+}
+</script>
+</body>
+</html>

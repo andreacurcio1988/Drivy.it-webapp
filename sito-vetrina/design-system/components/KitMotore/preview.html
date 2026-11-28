@@ -1,0 +1,45 @@
+<!-- @dsCard group="Illustrazioni" height=360 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:var(--surface);font-family:var(--font-sans);color:var(--ink)}
+  .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;padding:16px}
+  .ph{background:var(--surface-raised);border:1px solid var(--line);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:6px}
+  .ph.on{border:2px solid var(--ink)}
+  .top{display:flex;align-items:center;gap:8px}
+  .n{font-family:var(--font-display);font-weight:800;font-size:28px;line-height:28px}
+  .chip{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+  .on .chip{background:var(--brand);border-color:var(--brand);color:#16202e}
+  .st{font-size:12px;font-weight:700;color:var(--muted)}
+  svg{display:block;width:100%;height:auto}
+</style>
+<div class="row" id="row"></div>
+<script>
+(function(){
+  var P=[
+    {n:1,t:'Aspirazione',gas:'var(--illu-fresh)',top:118,vin:1,vex:0,sp:0,s:'● aspirazione aperta · ○ scarico chiuso'},
+    {n:2,t:'Compressione',gas:'var(--illu-fresh)',top:62,vin:0,vex:0,sp:0,s:'○ tutte e due chiuse'},
+    {n:3,t:'Scoppio',gas:'var(--illu-hot)',top:80,vin:0,vex:0,sp:1,s:'○ tutte e due chiuse · scintilla'},
+    {n:4,t:'Scarico',gas:'var(--illu-exhaust)',top:90,vin:0,vex:1,sp:0,s:'○ aspirazione chiusa · ● scarico aperto'}
+  ];
+  var row=document.getElementById('row');
+  P.forEach(function(p){
+    var d=document.createElement('div');d.className='ph'+(p.n===3?' on':'');
+    var vi=p.vin?10:0, ve=p.vex?10:0;
+    d.innerHTML='<div class="top"><span class="n">'+p.n+'</span><span class="chip">'+p.t+'</span></div>'+
+    '<svg viewBox="0 0 160 190" role="img" aria-label="Fase '+p.n+': '+p.t+'">'+
+    '<rect x="30" y="30" width="100" height="22" rx="3" fill="var(--illu-block)" stroke="var(--ink)" stroke-width="2"/>'+
+    '<rect x="36" y="52" width="88" height="'+(p.top-52)+'" fill="'+p.gas+'" opacity=".85"/>'+
+    '<rect x="30" y="52" width="6" height="120" fill="var(--illu-metal)" stroke="var(--ink)" stroke-width="2"/>'+
+    '<rect x="124" y="52" width="6" height="120" fill="var(--illu-metal)" stroke="var(--ink)" stroke-width="2"/>'+
+    '<g transform="translate(0 '+vi+')"><rect x="55" y="14" width="3" height="36" fill="var(--illu-metal-dark)"/><path d="M46 52 L67 52 L62 47 L51 47 Z" fill="var(--illu-metal)" stroke="var(--ink)" stroke-width="2"/></g>'+
+    '<g transform="translate(0 '+ve+')"><rect x="102" y="14" width="3" height="36" fill="var(--illu-metal-dark)"/><path d="M93 52 L114 52 L109 47 L98 47 Z" fill="var(--illu-metal)" stroke="var(--ink)" stroke-width="2"/></g>'+
+    '<rect x="76" y="16" width="8" height="20" rx="2" fill="#ffffff" stroke="var(--ink)" stroke-width="2"/>'+
+    (p.sp?'<path d="M80 52 l-5 6 l6 1 l-4 7 l9 -9 l-6 -1 l4 -4 z" fill="var(--illu-spark)" stroke="var(--ink)" stroke-width="1"/>':'')+
+    '<rect x="37" y="'+p.top+'" width="86" height="32" rx="3" fill="var(--illu-metal)" stroke="var(--ink)" stroke-width="2"/>'+
+    '<line x1="80" y1="'+(p.top+26)+'" x2="80" y2="176" stroke="var(--illu-metal-dark)" stroke-width="8" stroke-linecap="round"/>'+
+    '</svg><span class="st">'+p.s+'</span>';
+    row.appendChild(d);
+  });
+})();
+</script>

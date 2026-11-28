@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Contatti e assistenza</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+input::placeholder,textarea::placeholder{color:#5a6474}
+/* Sito: pezzi comuni (design-system/README.md, "Componenti del sito") */
+h1,h2,h3{text-wrap:balance}
+.s-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.s-head::before{content:"";display:block;width:40px;height:8px;border-radius:999px;background:#16202e;margin-bottom:4px}
+.s-head.s-night::before{background:#c8f03c}
+.s-g2,.s-g3,.s-g4,.s-g6{display:grid;gap:16px}
+.s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-g3,.s-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.s-faq-list{display:flex;flex-direction:column;gap:12px}
+header a,footer nav a,.s-toc a{display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
+@media (max-width: 960px){.s-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s-faq{grid-template-columns:1fr}}
+@media (max-width: 860px){.s-g3{grid-template-columns:1fr}.s-g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 700px){
+  .s-g2{grid-template-columns:1fr}
+}
+@media (max-width: 520px){.s-g4,.s-g6{grid-template-columns:1fr}}
+
+/* Nuovo stile (Vignelli): titoli in Inter Tight, numeri in Big Shoulders */
+h1,h2,h3{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;text-transform:none!important}
+h1,h2{font-weight:700!important}
+h1{line-height:1!important}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+</style>
+</helmet>
+<div style="background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <header class="v-head" style="background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" aria-current="page" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+  <div style="background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 32px clamp(16px, 5vw, 24px) 56px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+      <h1 id="v-h1" style="margin: 0; font-weight: 800; font-size: clamp(44px, 6vw, 80px); line-height: 1; "><span class="bw">Come</span> <span class="bw">possiamo</span><br><span class="bw">aiutarti?</span></h1>
+      <p style="margin: 0 auto; max-width: 600px; font-size: 18px; line-height: 28px">Rispondiamo entro [TEMPO DI RISPOSTA], dal lunedì al venerdì. Prima, dai un'occhiata alle risposte più veloci qui sotto.</p>
+    </div>
+  </div>
+
+  <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 48px clamp(16px, 5vw, 24px) 80px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+
+    <section aria-labelledby="fast-h" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+      <h2 id="fast-h" style="margin: 0 0 4px; font-size: 22px; line-height: 28px; font-weight: 800">Risposte veloci</h2>
+      <sc-for list="{{quick}}" as="q" hint-placeholder-count="5">
+        <a href="{{q.href}}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; text-decoration: none">
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 700">{{q.t}}</span>
+            <span style="font-size: 13px; color: #5a6474">{{q.d}}</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </sc-for>
+      <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #eef9c8; border: 1px solid #16202e; margin-top: 6px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+        <span style="font-size: 14px; line-height: 21px">Un problema con una guida o con la tua autoscuola? Usa <strong>"Segnala un problema"</strong> nell'app: arriva direttamente alla scuola e resta tracciato.</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="form-h" style="flex: 1.3 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 4vw, 28px); background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <h2 id="form-h" style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 800">Scrivici</h2>
+      <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+        <form style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 13px; font-weight: 700">Chi sei?</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px" role="radiogroup" aria-label="Chi sei">
+              <sc-for list="{{who}}" as="w" hint-placeholder-count="3">
+                <button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="c-tema" style="font-size: 13px; font-weight: 700">Argomento</label>
+            <select id="c-tema" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 400 15px 'Figtree', sans-serif; color: #16202e">
+              <sc-for list="{{topics}}" as="t" hint-placeholder-count="4"><option>{{t}}</option></sc-for>
+            </select>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="c-email" style="font-size: 13px; font-weight: 700">La tua email</label>
+            <input id="c-email" type="email" placeholder="nome@email.it" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px 'Figtree', sans-serif; box-sizing: border-box">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px">
+            <label for="c-msg" style="font-size: 13px; font-weight: 700">Messaggio</label>
+            <textarea id="c-msg" rows="5" placeholder="Raccontaci cosa succede. Se riguarda l'app, dicci anche il modello del telefono." style="padding: 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px/22px 'Figtree', sans-serif; color: #16202e; resize: vertical; box-sizing: border-box"></textarea>
+          </div>
+          <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 13px; line-height: 18px; cursor: pointer">
+            <input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #16202e">
+            <span>Ho letto l'<a href="Legale.dc.html">informativa privacy</a>.</span>
+          </label>
+          <button type="button" onClick="{{send}}" style="height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Invia</button>
+        </form>
+      </sc-if>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+        <div role="status" style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-size: 20px; font-weight: 800">Messaggio inviato</span>
+          <span style="font-size: 16px; line-height: 24px">Ti rispondiamo entro [TEMPO DI RISPOSTA] all'indirizzo che ci hai lasciato.</span>
+        </div>
+      </sc-if>
+      <span style="font-size: 13px; line-height: 19px; color: #5a6474">Oppure scrivi a <strong style="color: #16202e">[EMAIL ASSISTENZA]</strong>. Per i dati personali e la privacy: <strong style="color: #16202e">[EMAIL PRIVACY]</strong>.</span>
+    </section>
+  </div>
+
+  <footer style="background: #0e1726; color: #f7f6f2; padding: 48px clamp(16px, 5vw, 24px) 40px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+      <span style="font-size: 14px; line-height: 20px; color: #9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO]</span>
+      <nav aria-label="Link legali" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Privacy</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Cookie</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Termini d'uso</a>
+        <a href="RegoleRecensioni.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Regole delle recensioni</a>
+      </nav>
+    </div>
+      <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px);margin:24px calc(-1 * clamp(16px, 5vw, 24px)) -40px;overflow:hidden">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1700}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  this._onWheelBrake = (e) => {
+    if (e.deltaY >= 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.getElementById('v-h1');
+    if (!h) return;
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || h.getBoundingClientRect().top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  window.addEventListener('wheel', this._onWheelBrake, { passive: true });
+}
+componentWillUnmount() { window.removeEventListener('wheel', this._onWheelBrake); }
+renderVals() {
+  const st = this.state || {};
+  const w = st.w || 'stu';
+  const sent = !!st.sent;
+  const topicsBy = {
+    stu: ['Account e accesso', 'Abbonamento e pagamenti', 'Richiesta gratuità ISEE', 'Problema con l’app', 'Altro'],
+    par: ['Report sui progressi', 'Referenti e deleghe', 'Pagamenti', 'Altro'],
+    sch: ['Richiesta di demo', 'Uso del gestionale', 'Fatturazione', 'Dati e privacy', 'Altro']
+  };
+  const who = [['stu', 'Studente'], ['par', 'Genitore'], ['sch', 'Autoscuola']].map(([id, label]) => ({
+    label: label,
+    checked: id === w ? 'true' : 'false',
+    pick: () => this.setState({ w: id }),
+    style: 'height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer; font: 700 14px Figtree, sans-serif; ' + (id === w ? 'background: #16202e; color: #f7f6f2; border: 1px solid #16202e;' : 'background: #ffffff; color: #16202e; border: 1px solid #5a6474;')
+  }));
+  return {
+    who: who, topics: topicsBy[w],
+    sent: sent, notSent: !sent,
+    send: () => this.setState({ sent: true }),
+    quick: [
+      { t: 'Ho dimenticato la password', d: 'Recuperala dalla schermata di accesso dell’app', href: '#password' },
+      { t: 'Come richiedo la gratuità con ISEE', d: 'Documenti, soglia e tempi di verifica', href: 'Studenti.dc.html' },
+      { t: 'Come collego la mia autoscuola', d: 'Ti serve il codice o il QR della segreteria', href: 'Studenti.dc.html' },
+      { t: 'Voglio cancellare il mio account', d: 'Da Impostazioni › Elimina account, nell’app', href: '#cancella' },
+      { t: 'Come funzionano le recensioni', d: 'Chi può scriverle e cosa possono fare le scuole', href: 'RegoleRecensioni.dc.html' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Autoscuole.dc.html": {
+      "expand": "fill",
+      "h": 6750,
+      "is_interactive": true,
+      "title": "Pagina autoscuole",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Contatti.dc.html": {
+      "expand": "fill",
+      "h": 1650,
+      "is_interactive": true,
+      "title": "Contatti e assistenza",
+      "w": 1440,
+      "x": 1520,
+      "y": 7000
+    },
+    "Legale.dc.html": {
+      "expand": "fill",
+      "h": 2200,
+      "is_interactive": true,
+      "title": "Modello pagine legali · Privacy",
+      "w": 1440,
+      "x": 3040,
+      "y": 7000
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 6100,
+      "is_interactive": true,
+      "title": "Home · la porta d'ingresso (stile Vignelli)",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "RegoleRecensioni.dc.html": {
+      "expand": "fill",
+      "h": 2950,
+      "is_interactive": true,
+      "title": "Regole delle recensioni",
+      "w": 1440,
+      "x": 0,
+      "y": 7000
+    },
+    "Studenti.dc.html": {
+      "expand": "fill",
+      "h": 6400,
+      "is_interactive": true,
+      "title": "Pagina studenti e genitori",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "ComeFunziona.dc.html": {
+      "expand": "fill",
+      "h": 3100,
+      "is_interactive": true,
+      "title": "Come funziona · un passo alla volta",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-11T05:05:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/3D2zEiz7J22EbVGG9zHzne",
+      "copiedAt": "2026-10-11T05:05:00Z",
+      "namespace": "patenteapp",
+      "title": "Patente App",
+      "version": "1791629344-bf92"
+    }
+  ],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {
+    "riga2": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Pagine di servizio — regole, contatti, legale",
+      "w": 240,
+      "x": 0,
+      "y": 6700
+    },
+    "titolo": {
+      "kind": "title1",
+      "maxW": 6000,
+      "text": "Sito — home, studenti, autoscuole, come funziona",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Studenti.dc.html",
+    "Autoscuole.dc.html",
+    "ComeFunziona.dc.html",
+    "RegoleRecensioni.dc.html",
+    "Contatti.dc.html",
+    "Legale.dc.html"
+  ],
+  "pages": [],
+  "title": "Sito di presentazione"
+}

@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-10T10:50:00Z",
+    "v": 1
+  },
+  "docs": {
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-10-23T20:00:00Z",
+    "by": "Andrea Curcio",
+    "via": "Claude",
+    "note": "Versione 4: componenti di app, gestionale e sito con misure fisse, colore night-line, spazi 4/20/32, stili badge, eyebrow, headline, area di tocco 44."
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "PatenteApp",
+  "sections": {},
+  "title": "Patente App"
+}

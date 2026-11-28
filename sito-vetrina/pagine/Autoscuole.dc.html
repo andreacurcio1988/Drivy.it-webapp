@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Per le autoscuole</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+input::placeholder{color:#5a6474}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+.faq-plus{transition:transform .2s ease}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes lane{from{background-position:0 0}to{background-position:0 112px}}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .lane{animation:lane 1.6s linear infinite}
+  @supports (animation-timeline: view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  }
+}
+/* Sito: pezzi comuni (design-system/README.md, "Componenti del sito") */
+h1,h2,h3{text-wrap:balance}
+.s-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.s-head::before{content:"";display:block;width:40px;height:8px;border-radius:999px;background:#16202e;margin-bottom:4px}
+.s-head.s-night::before{background:#c8f03c}
+.s-g2,.s-g3,.s-g4,.s-g6{display:grid;gap:16px}
+.s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-g3,.s-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.s-faq-list{display:flex;flex-direction:column;gap:12px}
+header a,footer nav a,.s-toc a{display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
+@media (max-width: 960px){.s-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s-faq{grid-template-columns:1fr}}
+@media (max-width: 860px){.s-g3{grid-template-columns:1fr}.s-g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width: 701px){.s-cap{right:calc(max(16px, 50% - 680px) + 32px)!important}}
+@media (max-width: 900px){
+  .s-nav{order:3;flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto;gap:0 20px!important}
+  .s-nav a{white-space:nowrap}
+}
+@media (max-width: 700px){
+  .s-g2{grid-template-columns:1fr}
+  .s-lane{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:8px!important;border-radius:0!important;background-image:repeating-linear-gradient(to right,#c8f03c 0 40px,transparent 40px 64px)!important;animation:none!important}
+  .s-cap{top:auto!important;left:16px!important;right:16px!important;bottom:28px!important;max-width:none!important;text-align:left!important}
+  .s-hero{padding-bottom:136px!important}
+}
+@media (max-width: 520px){.s-g4,.s-g6{grid-template-columns:1fr}}
+
+/* Nuovo stile (Vignelli): titoli in Inter Tight, numeri in Big Shoulders */
+h1,h2,h3{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;text-transform:none!important}
+h1,h2{font-weight:700!important}
+h1{line-height:1!important}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+.frame{background:#ecebe6;border-radius:14px;position:relative;padding:28px;box-sizing:border-box;min-height:400px}
+.badge-sign{position:absolute;top:-18px;left:-12px;width:56px;height:56px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #dcdad2}
+.fr-h{display:flex;flex-direction:column;gap:6px;margin:22px 0 12px}
+.fr-h b{font:700 13px 'Figtree',sans-serif;color:#5a6474}
+.fr-h strong{font:700 22px/26px 'Inter Tight','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+.fr-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tstep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #dcdad2;font:600 15px/20px 'Figtree',sans-serif}
+.tstep:first-child{border-top:0}
+.tick{width:24px;height:24px;border-radius:999px;border:2px solid #5a6474;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s ease,border-color .25s ease}
+.tick svg{opacity:0;transition:opacity .2s ease}
+.fr-anim:hover .tick{background:#c8f03c;border-color:#16202e}.fr-anim:hover .tick svg{opacity:1}
+.fr-anim .tstep:nth-child(2) .tick,.fr-anim .tstep:nth-child(2) .tick svg{transition-delay:.12s}
+.fr-anim .tstep:nth-child(3) .tick,.fr-anim .tstep:nth-child(3) .tick svg{transition-delay:.24s}
+.fr-anim .tstep:nth-child(4) .tick,.fr-anim .tstep:nth-child(4) .tick svg{transition-delay:.36s}
+.fr-anim .tstep:nth-child(5) .tick,.fr-anim .tstep:nth-child(5) .tick svg{transition-delay:.48s}
+.fr-anim .tstep:nth-child(6) .tick,.fr-anim .tstep:nth-child(6) .tick svg{transition-delay:.6s}
+.fr-anim .tstep:nth-child(7) .tick,.fr-anim .tstep:nth-child(7) .tick svg{transition-delay:.72s}
+.fr-anim .tstep:nth-child(8) .tick,.fr-anim .tstep:nth-child(8) .tick svg{transition-delay:.84s}
+.rip .st{font:700 12px 'Figtree',sans-serif;padding:4px 8px;border-radius:8px;border:1px solid #c2410c;color:#c2410c;background:#fff;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
+.fr-anim:hover .rip .st{color:#1e7b45;border-color:#1e7b45}
+.rip .st .ok{display:none}.fr-anim:hover .rip .st .ok{display:inline}.fr-anim:hover .rip .st .ko{display:none}
+.vbtn{width:100%;height:52px;border-radius:14px;font:800 20px 'Inter Tight',sans-serif;cursor:pointer;border:1px solid #5a6474;background:#fff;color:#16202e}
+.vbtn:hover{border:2px solid #16202e}
+.caret{display:inline-block;width:2px;height:1.1em;background:#16202e;vertical-align:-.2em;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: no-preference){.caret{animation:blink 1s steps(1) infinite}}
+@media (prefers-reduced-motion: reduce){.tick,.tick svg{transition:none!important}}
+.chap{position:relative;display:flex;align-items:center;gap:14px;min-height:46px}
+.chap .tip{opacity:0;transition:opacity .2s ease;font:500 12px/16px 'Figtree',sans-serif;color:#5a6474}
+.chap:hover .tip{opacity:1}
+.lw{white-space:nowrap}
+@media (max-width:520px){.frame{padding:24px 16px 16px}.badge-sign{left:-6px}.stu-row{grid-template-columns:auto minmax(0,1fr) 88px!important}}
+.ag-slot{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;border-top:1px solid #dcdad2}
+.ag-slot:first-child{border-top:0}
+.ag-note{max-height:0;overflow:hidden;opacity:0;transition:max-height .3s ease,opacity .3s ease;font:500 12px/16px 'Figtree',sans-serif;color:#c2410c}
+.ag-slot:hover .ag-note,.ag-slot:focus-within .ag-note{max-height:40px;opacity:1}
+.lic{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;padding:0 6px;box-sizing:border-box;border-radius:999px;font:800 11px 'Inter Tight',sans-serif;flex-shrink:0}
+</style>
+</helmet>
+<div style="background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <section aria-label="Presentazione" style="position: relative; overflow: hidden; background: #0e1726; color: #f7f6f2">
+    <div role="img" aria-label="Video di sfondo in loop: istruttore e allievo in auto, segreteria serena davanti allo schermo, un allievo che si iscrive dal telefono" style="position: absolute; inset: 0; background: #2b3850">
+      <span class="s-cap" style="position: absolute; right: 24px; top: 88px; max-width: 360px; text-align: right; font-size: 13px; line-height: 18px; font-weight: 700; color: #9aa6b8">[VIDEO AUTOSCUOLE · 10–15 s, senza audio] Istruttore e allievo in auto · segreteria serena allo schermo · allievo che si iscrive dal telefono</span>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(14, 23, 38, 0.66)"></div>
+
+    <header class="v-head" style="position:relative;z-index:1;background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" aria-current="page" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+
+    <div class="s-hero" style="position: relative; max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: clamp(40px, 7vw, 72px) clamp(16px, 5vw, 24px) 104px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+      <h1 id="v-h1" style="margin: 0; font-weight: 800; font-size: clamp(48px, 6.6vw, 96px); line-height: 1; max-width: 960px; margin: 0 auto"><span class="bw">Meno</span> <span class="bw">carte,</span><br><span class="bw">più</span> <span class="bw">allievi</span></h1>
+      <p style="margin: 0 auto; max-width: 600px; font-size: 20px; line-height: 30px">Cruscotto è il gestionale che tiene in ordine allievi, scadenze e guide, e vi porta nuovi iscritti grazie a recensioni vere.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+        <a href="#demo" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; background: #c8f03c; color: #16202e; font-size: 16px; font-weight: 700; text-decoration: none">Richiedi una demo</a>
+        <a href="#funzioni" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; border: 1px solid #9aa6b8; color: #f7f6f2; font-size: 16px; font-weight: 700; text-decoration: none">Guarda cosa fa</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pb-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <h2 id="pb-h" class="reveal s-head" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800; max-width: 760px">Quello che oggi vi fa perdere tempo</h2>
+      <div class="s-g3">
+        <sc-for list="{{pains}}" as="p" hint-placeholder-count="3">
+          <article class="reveal" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+            <span style="font-size: 15px; line-height: 22px; color: #5a6474; text-decoration: line-through">{{p.before}}</span>
+            <span style="font-size: 18px; line-height: 26px; font-weight: 700">{{p.after}}</span>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="funzioni" aria-labelledby="fn-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #ffffff; border-top: 1px solid #dcdad2; border-bottom: 1px solid #dcdad2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div class="reveal s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Funzioni</span>
+        <h2 id="fn-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Tutta la scuola in un posto solo</h2>
+      </div>
+      <div class="s-g6">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+          <article class="reveal" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; background: #f7f6f2; border: 1px solid #dcdad2; border-radius: 14px">
+            <span style="width: 12px; height: 12px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e" aria-hidden="true"></span>
+            <h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 700">{{f.t}}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">{{f.d}}</p>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="cruscotto" aria-labelledby="cr-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+      <div class="s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Il Cruscotto al lavoro</span>
+        <h2 id="cr-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Provatelo qui, come se fosse la vostra scuola</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 24px">
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></span><div class="fr-h"><b>Segreteria · Allievi</b><strong>Ogni allievo, a che punto è</strong></div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" role="radiogroup" aria-label="Filtra per patente">
+              <sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" role="radio" aria-checked="{{f.checked}}" onClick="{{f.pick}}" style="{{f.style}}"><span style="{{f.dot}}"></span>{{f.label}}</button></sc-for>
+            </div>
+            <div class="fr-card" style="gap:0">
+              <sc-for list="{{students}}" as="r" hint-placeholder-count="5">
+                <div class="tstep stu-row" style="display:grid;grid-template-columns:auto minmax(0,1fr) 110px;gap:12px">
+                  <span class="lic" style="{{r.lic}}">{{r.code}}</span>
+                  <span style="display:flex;flex-direction:column"><span style="font:700 15px 'Figtree',sans-serif">{{r.name}}</span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">{{r.phase}}</span></span>
+                  <span style="display:flex;flex-direction:column;gap:4px"><span style="font:700 12px 'Figtree',sans-serif;text-align:right">Teoria {{r.pct}}%</span><span style="display:block;height:6px;border-radius:999px;background:#dcdad2;overflow:hidden"><span style="{{r.bar}}"></span></span></span>
+                </div>
+              </sc-for>
+            </div></div>
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></span><div class="fr-h"><b>Segreteria · Scadenze</b><strong>Niente più fogli Excel</strong></div><div class="fr-card" style="gap:0">
+              <sc-for list="{{deadlines}}" as="d" hint-placeholder-count="4">
+                <div class="tstep" style="justify-content:space-between;gap:12px">
+                  <span style="display:flex;align-items:center;gap:10px"><span class="lic" style="{{d.lic}}">{{d.code}}</span><span style="display:flex;flex-direction:column"><span style="font:700 15px 'Figtree',sans-serif">{{d.name}}</span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">{{d.what}}</span></span></span>
+                  <button type="button" onClick="{{d.fix}}" style="{{d.badge}}">{{d.label}}</button>
+                </div>
+              </sc-for>
+            </div>
+            <span style="display:block;margin-top:12px;font:500 13px 'Figtree',sans-serif;color:#5a6474">Prova: clicca su una scadenza per segnarla come gestita.</span></div>
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></span><div class="fr-h"><b>Istruttore · Agenda di oggi</b><strong>Ogni guida con la sua nota</strong></div><div class="fr-card" style="gap:0"><div class="ag-slot" tabindex="0"><span style="font:800 22px/1 'Big Shoulders Display',sans-serif">09:00</span><span style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px"><span class="lic" style="background:#c8f03c;color:#16202e">B</span><span style="font:700 15px 'Figtree',sans-serif">Marco B.</span></span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">Extraurbana · modulo C</span><span class="ag-note">Errore ricorrente: specchietti prima di cambiare corsia</span></span></div><div class="ag-slot" tabindex="0"><span style="font:800 22px/1 'Big Shoulders Display',sans-serif">10:00</span><span style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px"><span class="lic" style="background:#d6322f;color:#ffffff">A</span><span style="font:700 15px 'Figtree',sans-serif">Giulia R.</span></span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">Moto · percorso tra i coni</span><span class="ag-note">Da migliorare: frenata d’emergenza</span></span></div><div class="ag-slot" tabindex="0"><span style="font:800 22px/1 'Big Shoulders Display',sans-serif">11:00</span><span style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px"><span class="lic" style="background:#ef7d1a;color:#16202e">AM</span><span style="font:700 15px 'Figtree',sans-serif">Luca T.</span></span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">Cinquantino · area chiusa</span><span class="ag-note">Sicuro: pronto per l’esame</span></span></div><div class="ag-slot" tabindex="0"><span style="font:800 22px/1 'Big Shoulders Display',sans-serif">15:00</span><span style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px"><span class="lic" style="background:#c8f03c;color:#16202e">B</span><span style="font:700 15px 'Figtree',sans-serif">Chiara L.</span></span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">Partenza in salita · città</span><span class="ag-note">Errore ricorrente: partenza in salita</span></span></div><div class="ag-slot" tabindex="0"><span style="font:800 22px/1 'Big Shoulders Display',sans-serif">17:00</span><span style="display:flex;flex-direction:column;gap:4px"><span style="display:flex;align-items:center;gap:8px"><span class="lic" style="background:#2f62d0;color:#ffffff">C·D</span><span style="font:700 15px 'Figtree',sans-serif">Ahmed K.</span></span><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">Camion · manovre</span><span class="ag-note">Da migliorare: retromarcia con rimorchio</span></span></div></div><span style="display:block;margin-top:12px;font:500 13px 'Figtree',sans-serif;color:#5a6474">Passa su una guida: l’istruttore vede su cosa lavorare.</span></div>
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></span><div class="fr-h"><b>Fine guida · Verbale</b><strong>Firmato, e non si tocca più</strong></div><div class="fr-card">
+              <div style="display:flex;align-items:center;gap:10px"><span class="lic" style="background:#c8f03c;color:#16202e">B</span><span style="font:700 16px 'Figtree',sans-serif">Marco B. · guida 5 di 8</span></div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font:500 14px/20px 'Figtree',sans-serif">
+                <span style="color:#5a6474">Modulo</span><span>C · extraurbana e autostrada</span>
+                <span style="color:#5a6474">Durata</span><span>60 minuti · 9:00–10:00</span>
+                <span style="color:#5a6474">Istruttore</span><span>Luca</span>
+                <span style="color:#5a6474">Percorso</span><span>registrato, 34 km</span>
+              </div>
+              <sc-if value="{{notSigned}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{sign}}" style="height:52px;border-radius:14px;background:#16202e;border:1px solid #16202e;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;cursor:pointer">Firma il verbale</button></sc-if>
+              <sc-if value="{{signed}}" hint-placeholder-val="{{false}}"><div role="status" style="padding:12px;border:2px solid #1e7b45;border-radius:8px;font:500 14px/20px 'Figtree',sans-serif"><strong style="color:#1e7b45">✓ Firmato da Luca e da Marco.</strong> Da adesso non si può modificare. Una copia va alla famiglia.</div></sc-if>
+            </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="allievi" aria-labelledby="al-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div class="reveal s-head s-night">
+        <span style="font-size: 13px; font-weight: 700; color: #9aa6b8; text-transform: uppercase; letter-spacing: .08em">Nuovi allievi</span>
+        <h2 id="al-h" style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1; ">Vi scelgono per<br>come lavorate</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px">Chi studia da privatista nell'app, finita la teoria, cerca un'autoscuola per le guide. Vi trova per vicinanza, prezzo e recensioni verificate. Nessuno può comprare visibilità.</p>
+      </div>
+      <ol class="reveal s-g4" style="margin: 0; padding: 0; list-style: none">
+        <sc-for list="{{funnel}}" as="s" hint-placeholder-count="4">
+          <li style="display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 14px; border: 1px solid #2b3850">
+            <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px; color: #c8f03c">{{s.n}}</span>
+            <span style="font-size: 16px; line-height: 23px; font-weight: 600">{{s.t}}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </section>
+
+  <section id="ruoli" aria-labelledby="ru-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div class="reveal s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Ruoli e privacy</span>
+        <h2 id="ru-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Ognuno vede solo quello che gli serve</h2>
+      </div>
+      <div class="s-g3">
+        <sc-for list="{{roles}}" as="r" hint-placeholder-count="3">
+          <article class="reveal" style="display: flex; flex-direction: column; gap: 10px; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+            <h3 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">{{r.t}}</h3>
+            <span style="font-size: 15px; line-height: 23px"><strong>Vede:</strong> {{r.sees}}</span>
+            <span style="font-size: 15px; line-height: 23px; color: #5a6474"><strong style="color: #16202e">Non vede:</strong> {{r.not}}</span>
+          </article>
+        </sc-for>
+      </div>
+      <div class="reveal" style="display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px; border-radius: 14px; background: #eef9c8; border: 1px solid #16202e">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        <span style="font-size: 16px; line-height: 24px">Verbali di guida firmati e non modificabili di nascosto: ogni correzione resta nello storico. Protegge l'allievo, l'istruttore e la scuola.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="prezzi" aria-labelledby="pre-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #ffffff; border-top: 1px solid #dcdad2; border-bottom: 1px solid #dcdad2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <h2 id="pre-h" class="reveal s-head" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Prezzi chiari</h2>
+      <div class="s-g2">
+        <article class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 14px; background: #0e1726; color: #f7f6f2">
+          <span style="font-size: 15px; font-weight: 700; color: #c8f03c">Gestionale</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 48px); line-height: 1">[PREZZO] €/mese</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px">
+            <li>Allievi, scadenze, esami e report alle famiglie</li>
+            <li>Agenda, verbali di guida e contestazioni</li>
+            <li>Qualità del servizio e segnalazioni</li>
+            <li>Accessi a ruoli separati per tutto il personale</li>
+          </ul>
+        </article>
+        <article class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 14px; background: #f7f6f2; border: 1px solid #dcdad2">
+          <span style="font-size: 15px; font-weight: 700; color: #5a6474">Per i vostri allievi</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 48px); line-height: 1">[PREZZO] €</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px">
+            <li>Premium a prezzo ridotto per i vostri iscritti</li>
+            <li>Lo potete includere nella quota di iscrizione</li>
+            <li>Collegamento all'app con codice o QR</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="domande" aria-labelledby="faq-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div class="s-faq" style="max-width: 1200px; margin: 0 auto">
+      <h2 id="faq-h" class="reveal s-head" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Domande frequenti</h2>
+      <div class="s-faq-list">
+        <sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+          <details style="background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; padding: 0 20px">
+            <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-size: 17px; font-weight: 700">
+              {{q.q}}
+              <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #5a6474">{{q.a}}</p>
+          </details>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" aria-labelledby="demo-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div class="reveal" style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px">
+        <h2 id="demo-h" style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1; "><span aria-hidden="true"><span class="lw"><span class="lt">P</span><span class="lt">r</span><span class="lt">o</span><span class="lt">v</span><span class="lt">a</span><span class="lt">t</span><span class="lt">e</span><span class="lt">l</span><span class="lt">o</span></span><br><span class="lw"><span class="lt">s</span><span class="lt">u</span><span class="lt">l</span><span class="lt">l</span><span class="lt">a</span></span> <span class="lw"><span class="lt">v</span><span class="lt">o</span><span class="lt">s</span><span class="lt">t</span><span class="lt">r</span><span class="lt">a</span></span> <span class="lw"><span class="lt">s</span><span class="lt">c</span><span class="lt">u</span><span class="lt">o</span><span class="lt">l</span><span class="lt">a</span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Provatelo sulla vostra scuola</span></h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px">Vi mostriamo il Cruscotto in 30 minuti, con i vostri casi reali. Nessun impegno.</p>
+      </div>
+      <form class="reveal" style="color: #16202e; flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 14px; background: #ffffff; border: 1px solid #16202e">
+        <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="d-nome" style="font-size: 13px; font-weight: 600">Nome e cognome</label><input id="d-nome" type="text" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px 'Figtree', sans-serif; box-sizing: border-box"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="d-scuola" style="font-size: 13px; font-weight: 600">Autoscuola</label><input id="d-scuola" type="text" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px 'Figtree', sans-serif; box-sizing: border-box"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="d-citta" style="font-size: 13px; font-weight: 600">Città</label><input id="d-citta" type="text" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px 'Figtree', sans-serif; box-sizing: border-box"></div>
+              <div style="display: flex; flex-direction: column; gap: 6px"><label for="d-email" style="font-size: 13px; font-weight: 600">Email</label><input id="d-email" type="email" style="height: 46px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 15px 'Figtree', sans-serif; box-sizing: border-box"></div>
+            </div>
+            <label style="display: flex; gap: 10px; align-items: center; min-height: 44px; font-size: 13px; line-height: 18px; cursor: pointer">
+              <input type="checkbox" style="width: 20px; height: 20px; margin: 0; flex-shrink: 0; accent-color: #16202e">
+              <span>Accetto di essere ricontattato. <a href="Legale.dc.html">Informativa privacy</a></span>
+            </label>
+            <button type="button" onClick="{{send}}" style="height: 52px; border-radius: 14px; background: #16202e; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #f7f6f2; cursor: pointer">Richiedi la demo</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+          <div role="status" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0">
+            <span style="font-size: 22px; font-weight: 800">Richiesta inviata</span>
+            <span style="font-size: 16px; line-height: 24px">Vi ricontattiamo entro [TEMPO DI RISPOSTA] per fissare la demo.</span>
+          </div>
+        </sc-if>
+      </form>
+    </div>
+  </section>
+
+  <footer style="background: #0e1726; color: #f7f6f2; padding: 48px clamp(16px, 5vw, 24px) 40px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+      <span style="font-size: 14px; line-height: 20px; color: #9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL]</span>
+      <nav aria-label="Link legali" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Privacy</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Cookie</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Termini per le scuole</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Trattamento dei dati</a>
+        <a href="RegoleRecensioni.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Regole delle recensioni</a>
+        <a href="Contatti.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Contatti</a>
+        <a href="Studenti.dc.html" style="color: #c8f03c; font-size: 14px; font-weight: 700">Per gli studenti</a>
+      </nav>
+    </div>
+      <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px);margin:24px calc(-1 * clamp(16px, 5vw, 24px)) -40px;overflow:hidden">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  this._onWheelBrake = (e) => {
+    if (e.deltaY >= 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.getElementById('v-h1');
+    if (!h) return;
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || h.getBoundingClientRect().top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  window.addEventListener('wheel', this._onWheelBrake, { passive: true });
+}
+componentWillUnmount() { window.removeEventListener('wheel', this._onWheelBrake); }
+renderVals() {
+  const sent = !!(this.state && this.state.sent);
+  const st = this.state || {};
+  const LC = { AM: ['#ef7d1a', '#16202e', 'AM'], A: ['#d6322f', '#ffffff', 'A'], B: ['#c8f03c', '#16202e', 'B'], CD: ['#2f62d0', '#ffffff', 'C·D'] };
+  const lic = (k) => 'background:' + LC[k][0] + ';color:' + LC[k][1];
+  const filt = st.filt || 'all';
+  const filters = [['all', 'Tutte'], ['AM', 'AM'], ['A', 'A'], ['B', 'B'], ['CD', 'C·D']].map(([id, label]) => ({
+    label: label, checked: id === filt ? 'true' : 'false',
+    pick: () => this.setState({ filt: id }),
+    dot: id === 'all' ? 'display:none' : 'width:10px;height:10px;border-radius:999px;background:' + LC[id][0],
+    style: 'display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 12px;border-radius:999px;border-style:solid;border-color:transparent;border-width:4px 0;background-clip:padding-box;box-sizing:border-box;cursor:pointer;font:700 13px Figtree,sans-serif;' + (id === filt ? 'background-color:#16202e;color:#f7f6f2;box-shadow:inset 0 0 0 1px #16202e' : 'background-color:#ffffff;color:#16202e;box-shadow:inset 0 0 0 1px #5a6474')
+  }));
+  const all = [['Marco B.', 'B', 'Foglio rosa · guide 5 di 8', 92], ['Giulia R.', 'A', 'Foglio rosa · esame il 14/11', 81], ['Luca T.', 'AM', 'Teoria · 14 anni, firma del genitore', 64], ['Chiara L.', 'B', 'Teoria · capitolo 8 di 25', 38], ['Ahmed K.', 'CD', 'Teoria C · esame il 21/11', 75], ['Sara P.', 'B', 'Esame di guida il 09/11', 97]];
+  const students = all.filter((r) => filt === 'all' || r[1] === filt).map(([name, k, phase, pct]) => ({
+    name: name, code: LC[k][2], lic: lic(k), phase: phase, pct: pct,
+    bar: 'display:block;height:100%;width:' + pct + '%;background:' + (pct >= 90 ? '#1e7b45' : '#16202e')
+  }));
+  const fixed = st.fixed || {};
+  const deadlines = [['Marco B.', 'B', 'Foglio rosa · scade il 02/11'], ['Luca T.', 'AM', 'Certificato medico · scade il 05/11'], ['Ahmed K.', 'CD', 'Esame di teoria · 21/11'], ['Sara P.', 'B', 'Certificato 8 ore · da firmare']].map(([name, k, what], i) => {
+    const ok = !!fixed[i];
+    return {
+      name: name, code: LC[k][2], lic: lic(k), what: what, label: ok ? '✓ Gestita' : 'Da fare',
+      fix: () => this.setState({ fixed: Object.assign({}, fixed, { [i]: !ok }) }),
+      badge: 'min-height:44px;padding:0 12px;border-radius:8px;cursor:pointer;font:700 13px Figtree,sans-serif;background:#ffffff;flex-shrink:0;' + (ok ? 'color:#1e7b45;border:1px solid #1e7b45' : 'color:#16202e;border:1px solid #5a6474')
+    };
+  });
+  return {
+    filters: filters, students: students, deadlines: deadlines,
+    signed: !!st.signed, notSigned: !st.signed, sign: () => this.setState({ signed: true }),
+    sent: sent, notSent: !sent,
+    send: () => this.setState({ sent: true }),
+    pains: [
+      { before: 'Scadenze del foglio rosa su un foglio Excel', after: 'Vi avvisiamo noi, prima che scadano' },
+      { before: 'Telefonate per sapere a che punto è un allievo', after: 'Preparazione in teoria visibile in tempo reale' },
+      { before: 'Discussioni su una guida "fatta solo sulla carta"', after: 'Verbale firmato e confermato dall’allievo' }
+    ],
+    features: [
+      { t: 'Allievi e scadenze', d: 'Anagrafica, foglio rosa, esito della visita medica, documenti ed esami.' },
+      { t: 'Agenda e verbali', d: 'Prenotazioni dall’app, verbale a fine guida, contestazioni gestite con i dati.' },
+      { t: 'Preparazione teoria', d: 'Chi è pronto per l’esame, chi è indietro e su quali argomenti sbaglia.' },
+      { t: 'Report alle famiglie', d: 'Solo ai referenti autorizzati, con delega e firma. Mai dati sanitari.' },
+      { t: 'Qualità del servizio', d: 'Andamento dei voti, temi delle lamentele, confronto anonimo con la zona.' },
+      { t: 'Segnalazioni e crediti', d: 'Problemi gravi risolti in privato, credito guida restituito quando serve.' }
+    ],
+    funnel: [
+      { n: '01', t: 'Lo studente fa la teoria da privatista nell’app' },
+      { n: '02', t: 'Supera l’esame e cerca una scuola per le guide' },
+      { n: '03', t: 'Vi trova per vicinanza, prezzo e recensioni verificate' },
+      { n: '04', t: 'Si iscrive, e i suoi progressi arrivano con lui' }
+    ],
+    roles: [
+      { t: 'Titolare', sees: 'andamento della scuola, istruttori, recensioni, accessi e delegati.', not: 'le chat tra allievi e istruttori.' },
+      { t: 'Segreteria', sees: 'anagrafica, scadenze, esito della visita medica, esami, report.', not: 'le chat, i dettagli sanitari.' },
+      { t: 'Istruttore', sees: 'agenda, preparazione dei suoi allievi, valutazioni, verbali.', not: 'telefoni, dati personali e sanitari degli allievi.' }
+    ],
+    faq: [
+      { q: 'Dobbiamo lasciare il gestionale che usiamo oggi?', a: '[DA DEFINIRE: importazione dei dati da altri gestionali]' },
+      { q: 'Gli allievi devono pagare l’app?', a: 'L’app ha una parte gratuita. Per i vostri iscritti Premium costa meno, e potete includerlo nella quota di iscrizione.' },
+      { q: 'Possiamo togliere una recensione negativa?', a: 'No, ed è proprio questo che le rende credibili. Potete rispondere pubblicamente o segnalarla se viola le regole.' },
+      { q: 'Chi è responsabile dei dati degli allievi?', a: '[DA DEFINIRE CON IL CONSULENTE PRIVACY: ruoli di titolare e responsabile del trattamento]' },
+      { q: 'Funziona anche per una scuola piccola?', a: 'Sì. Una persona può avere più ruoli e sceglie con quale entrare: vede solo i dati di quel ruolo.' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

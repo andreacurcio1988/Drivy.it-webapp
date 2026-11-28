@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Per studenti e genitori</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+.faq-plus{transition:transform .2s ease}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes lane{from{background-position:0 0}to{background-position:0 112px}}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-behavior:smooth}
+  .lane{animation:lane 1.6s linear infinite}
+  @supports (animation-timeline: view()){
+    .reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+  }
+}
+/* Sito: pezzi comuni (design-system/README.md, "Componenti del sito") */
+h1,h2,h3{text-wrap:balance}
+.s-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.s-head::before{content:"";display:block;width:40px;height:8px;border-radius:999px;background:#16202e;margin-bottom:4px}
+.s-head.s-night::before{background:#c8f03c}
+.s-g2,.s-g3,.s-g4,.s-g6{display:grid;gap:16px}
+.s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-g3,.s-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.s-faq-list{display:flex;flex-direction:column;gap:12px}
+header a,footer nav a,.s-toc a{display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
+@media (max-width: 960px){.s-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s-faq{grid-template-columns:1fr}}
+@media (max-width: 860px){.s-g3{grid-template-columns:1fr}.s-g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width: 701px){.s-cap{right:calc(max(16px, 50% - 680px) + 32px)!important}}
+@media (max-width: 900px){
+  .s-nav{order:3;flex:1 1 100%;flex-wrap:nowrap!important;overflow-x:auto;gap:0 20px!important}
+  .s-nav a{white-space:nowrap}
+}
+@media (max-width: 700px){
+  .s-g2{grid-template-columns:1fr}
+  .s-lane{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:8px!important;border-radius:0!important;background-image:repeating-linear-gradient(to right,#c8f03c 0 40px,transparent 40px 64px)!important;animation:none!important}
+  .s-cap{top:auto!important;left:16px!important;right:16px!important;bottom:28px!important;max-width:none!important;text-align:left!important}
+  .s-hero{padding-bottom:136px!important}
+}
+/* passi in colonna tra 521 e 860: numero a sinistra del testo */
+@media (min-width: 521px) and (max-width: 860px){.s-step{display:grid!important;grid-template-columns:72px minmax(0,1fr);column-gap:24px!important;row-gap:8px!important;align-items:start}.s-step>span{grid-row:1 / span 2}}
+@media (max-width: 520px){.s-g4,.s-g6{grid-template-columns:1fr}}
+
+/* Nuovo stile (Vignelli): titoli in Inter Tight, numeri in Big Shoulders */
+h1,h2,h3{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;text-transform:none!important}
+h1,h2{font-weight:700!important}
+h1{line-height:1!important}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+.frame{background:#ecebe6;border-radius:14px;position:relative;padding:28px;box-sizing:border-box;min-height:400px}
+.badge-sign{position:absolute;top:-18px;left:-12px;width:56px;height:56px;background:#fff;border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px #dcdad2}
+.fr-h{display:flex;flex-direction:column;gap:6px;margin:22px 0 12px}
+.fr-h b{font:700 13px 'Figtree',sans-serif;color:#5a6474}
+.fr-h strong{font:700 22px/26px 'Inter Tight','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em}
+.fr-card{background:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.tstep{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #dcdad2;font:600 15px/20px 'Figtree',sans-serif}
+.tstep:first-child{border-top:0}
+.tick{width:24px;height:24px;border-radius:999px;border:2px solid #5a6474;box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .25s ease,border-color .25s ease}
+.tick svg{opacity:0;transition:opacity .2s ease}
+.fr-anim:hover .tick{background:#c8f03c;border-color:#16202e}.fr-anim:hover .tick svg{opacity:1}
+.fr-anim .tstep:nth-child(2) .tick,.fr-anim .tstep:nth-child(2) .tick svg{transition-delay:.12s}
+.fr-anim .tstep:nth-child(3) .tick,.fr-anim .tstep:nth-child(3) .tick svg{transition-delay:.24s}
+.fr-anim .tstep:nth-child(4) .tick,.fr-anim .tstep:nth-child(4) .tick svg{transition-delay:.36s}
+.fr-anim .tstep:nth-child(5) .tick,.fr-anim .tstep:nth-child(5) .tick svg{transition-delay:.48s}
+.fr-anim .tstep:nth-child(6) .tick,.fr-anim .tstep:nth-child(6) .tick svg{transition-delay:.6s}
+.fr-anim .tstep:nth-child(7) .tick,.fr-anim .tstep:nth-child(7) .tick svg{transition-delay:.72s}
+.fr-anim .tstep:nth-child(8) .tick,.fr-anim .tstep:nth-child(8) .tick svg{transition-delay:.84s}
+.rip .st{font:700 12px 'Figtree',sans-serif;padding:4px 8px;border-radius:8px;border:1px solid #c2410c;color:#c2410c;background:#fff;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
+.fr-anim:hover .rip .st{color:#1e7b45;border-color:#1e7b45}
+.rip .st .ok{display:none}.fr-anim:hover .rip .st .ok{display:inline}.fr-anim:hover .rip .st .ko{display:none}
+.vbtn{width:100%;height:52px;border-radius:14px;font:800 20px 'Inter Tight',sans-serif;cursor:pointer;border:1px solid #5a6474;background:#fff;color:#16202e}
+.vbtn:hover{border:2px solid #16202e}
+.caret{display:inline-block;width:2px;height:1.1em;background:#16202e;vertical-align:-.2em;margin-left:2px}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion: no-preference){.caret{animation:blink 1s steps(1) infinite}}
+@media (prefers-reduced-motion: reduce){.tick,.tick svg{transition:none!important}}
+.chap{position:relative;display:flex;align-items:center;gap:14px;min-height:46px}
+.chap .tip{opacity:0;transition:opacity .2s ease;font:500 12px/16px 'Figtree',sans-serif;color:#5a6474}
+.chap:hover .tip{opacity:1}
+.lw{white-space:nowrap}
+@media (max-width:520px){.frame{padding:24px 16px 16px}.badge-sign{left:-6px}.stu-row{grid-template-columns:auto minmax(0,1fr) 88px!important}}
+</style>
+</helmet>
+<div style="background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <section aria-label="Presentazione" style="position: relative; overflow: hidden; background: #0e1726; color: #f7f6f2">
+    <div role="img" aria-label="Video di sfondo in loop: strada al tramonto, amici che partono per il primo viaggio, una ragazza con la patente appena presa" style="position: absolute; inset: 0; background: #2b3850">
+      <span class="s-cap" style="position: absolute; right: 24px; top: 88px; max-width: 360px; text-align: right; font-size: 13px; line-height: 18px; font-weight: 700; color: #9aa6b8">[VIDEO STUDENTI · 10–15 s, senza audio] Strada al tramonto · primo viaggio con gli amici · la patente appena presa in mano</span>
+    </div>
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(14, 23, 38, 0.62)"></div>
+
+    <header class="v-head" style="position:relative;z-index:1;background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" aria-current="page" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+
+    <div class="s-hero" style="position: relative; max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: clamp(40px, 7vw, 72px) clamp(16px, 5vw, 24px) 104px; display: flex; flex-direction: column; gap: 20px; align-items: center; text-align: center">
+      <h1 id="v-h1" style="margin: 0; font-weight: 800; font-size: clamp(48px, 7vw, 104px); line-height: 1; max-width: 900px; margin: 0 auto"><span class="bw">Dalla</span> <span class="bw">teoria</span><br><span class="bw">alla</span> <span class="bw">strada</span></h1>
+      <p style="margin: 0 auto; max-width: 560px; font-size: 20px; line-height: 30px">Studi davvero, ripassi pochi minuti al giorno e arrivi all'esame sapendo di essere pronto. Con l'autoscuola o da privatista.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+        <a href="#scarica" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; background: #c8f03c; color: #16202e; font-size: 16px; font-weight: 700; text-decoration: none">Inizia gratis</a>
+        <a href="#privatisti" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; border: 1px solid #9aa6b8; color: #f7f6f2; font-size: 16px; font-weight: 700; text-decoration: none">Faccio da privatista</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="come" aria-labelledby="come-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div class="reveal s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Come funziona</span>
+        <h2 id="come-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Studi davvero, non memorizzi e basta</h2>
+      </div>
+      <div class="s-g3">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+          <article class="reveal s-step" style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+            <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 56px; line-height: 52px">{{s.n}}</span>
+            <h3 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">{{s.title}}</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 24px; color: #5a6474">{{s.text}}</p>
+          </article>
+        </sc-for>
+      </div>
+      <div class="reveal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+        <span style="font-size: 15px; font-weight: 700; margin-right: 6px">Patenti:</span>
+          <span style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdad2; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width:12px;height:12px;border-radius:999px;flex-shrink:0;margin-left:6px;background:#ef7d1a"></span><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M33 31 Q37 21 33.5 12 H37 Q41.5 21 38.5 31 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M5 31 Q5 21.5 14 21 H24 Q27.5 21 27.5 25 V31 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 18 H23" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round"></path><path d="M27 31 H34" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M35 12 V8.5 M31 8.5 H39.5" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="11" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="37.5" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg>AM</span>
+          <span style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdad2; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width:12px;height:12px;border-radius:999px;flex-shrink:0;margin-left:6px;background:#d6322f"></span><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M11 33 L19 27" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M32 15 L37 33" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M29 10.5 H35 M32 10.5 V15" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M6 22 H19 L23 15 H30 Q33.5 15 33 19 L31 25 H18 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><rect x="18" y="25" width="11" height="6.5" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><circle cx="11" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="37" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="11" cy="33" r="1.8" fill="#16202e"></circle><circle cx="37" cy="33" r="1.8" fill="#16202e"></circle></svg>A1 · A2 · A</span>
+          <span style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdad2; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width:12px;height:12px;border-radius:999px;flex-shrink:0;margin-left:6px;background:#c8f03c"></span><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M4 32 V26 Q4 22 8 22 H14 L19 14 H31 L37 22 H40 Q44 22 44 26 V32 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.5 22 L21.5 17 H29 L32.5 22 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="13" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="35" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg>B</span>
+          <span style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdad2; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width:12px;height:12px;border-radius:999px;flex-shrink:0;margin-left:6px;background:#2f62d0"></span><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="24" height="21" rx="2" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M28 17 H36 L43 25 V32 H28 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M31 20 H35 L39 25 H31 Z" fill="#16202e" stroke="none"></path><circle cx="11" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="40" height="21" rx="4" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="8" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="18" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><rect x="28" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></rect><path d="M39 15 V28" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle></svg>C · D</span>
+          <span style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 8px; border-radius: 999px; background: #ffffff; border: 1px solid #dcdad2; font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width:12px;height:12px;border-radius:999px;flex-shrink:0;margin-left:6px;background:#2f62d0"></span><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><circle cx="24" cy="24" r="17" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><circle cx="24" cy="24" r="5" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></circle><path d="M7.5 21 Q24 14 40.5 21 M24 29 V41" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>CQC</span>
+      </div>
+    </div>
+  </section>
+
+    <section id="app" aria-labelledby="app-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #ffffff; border-top: 1px solid #dcdad2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+      <div class="s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Cosa sa fare l'app</span>
+        <h2 id="app-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Provala qui, prima di scaricarla</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:40px 24px">
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></span><div class="fr-h"><b>Quiz · domanda 4 di 30</b><strong>Ogni errore spiegato</strong></div><div class="fr-card">
+              <div style="display:flex;gap:14px;align-items:center">
+                <svg width="64" height="64" viewBox="0 0 100 100" role="img" aria-label="Segnale: altri pericoli" style="flex-shrink:0"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg>
+                <span style="font:600 15px/22px 'Figtree',sans-serif">Il segnale raffigurato preannuncia un pericolo diverso da quelli indicati dagli altri segnali.</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+                <button type="button" class="vbtn" aria-label="Vero" onClick="{{answerV}}">V</button>
+                <button type="button" class="vbtn" aria-label="Falso" onClick="{{answerF}}">F</button>
+              </div>
+              <sc-if value="{{quizOk}}" hint-placeholder-val="{{false}}"><div role="status" style="padding:12px;border:2px solid #1e7b45;border-radius:8px;font:500 14px/20px 'Figtree',sans-serif"><strong style="color:#1e7b45">✓ Corretta.</strong> È il segnale "altri pericoli": il pannello sotto dice quale.</div></sc-if>
+              <sc-if value="{{quizKo}}" hint-placeholder-val="{{false}}"><div role="status" style="padding:12px;border:2px solid #c2410c;border-radius:8px;font:500 14px/20px 'Figtree',sans-serif"><strong style="color:#c2410c">⚠ Sbagliata.</strong> Trucchetto: il punto esclamativo vuol dire "pericolo non previsto dagli altri segnali". Capitolo: segnali di pericolo.</div></sc-if>
+            </div></div>
+        <div class="frame fr-anim"><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></span><div class="fr-h"><b>Ripasso errori</b><strong>Ripassi solo quello che sbagli</strong></div><div class="fr-card rip"><div class="tstep" style="justify-content:space-between"><span>Distanza di sicurezza sul bagnato<br><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">2 errori</span></span><span class="st"><span class="ko">⚠ Da ripassare</span><span class="ok">✓ Ripassata</span></span></div><div class="tstep" style="justify-content:space-between"><span>Sorpasso vicino a un incrocio<br><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">3 errori</span></span><span class="st"><span class="ko">⚠ Da ripassare</span><span class="ok">✓ Ripassata</span></span></div><div class="tstep" style="justify-content:space-between"><span>Precedenza in rotatoria<br><span style="font:500 12px 'Figtree',sans-serif;color:#5a6474">1 errore</span></span><span class="st"><span class="ko">⚠ Da ripassare</span><span class="ok">✓ Ripassata</span></span></div></div><span style="display:block;margin-top:12px;font:500 13px 'Figtree',sans-serif;color:#5a6474">Passaci sopra: dopo 2 risposte giuste di fila esce dal ripasso.</span></div>
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></span><div class="fr-h"><b>Cerca nella teoria</b><strong>Trovi tutto in un secondo</strong></div><div class="fr-card">
+              <div style="display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;border:1px solid #5a6474;border-radius:8px">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+                <span style="font:500 16px 'Figtree',sans-serif">{{typed}}<span class="caret" aria-hidden="true"></span></span>
+              </div>
+              <div style="{{resultStyle}}">
+                <span style="font:700 12px 'Figtree',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5a6474">Capitolo · Norme sulla precedenza</span>
+                <span style="font:700 16px/22px 'Figtree',sans-serif">Incrocio senza segnali: dai la precedenza a chi arriva da destra.</span>
+                <svg viewBox="0 0 240 120" role="img" aria-label="Incrocio visto dall'alto: l'auto TU dà precedenza all'auto A che arriva da destra" style="width:100%;height:auto;display:block;border-radius:8px"><rect width="240" height="120" fill="#e4e2da"/><rect x="0" y="40" width="240" height="40" fill="#3a4556"/><rect x="100" y="0" width="40" height="120" fill="#3a4556"/><rect x="108" y="86" width="22" height="30" rx="6" fill="#c8f03c" stroke="#16202e" stroke-width="2"/><text x="119" y="106" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="10" fill="#16202e">TU</text><rect x="160" y="46" width="30" height="22" rx="6" fill="#7fbcf5" stroke="#16202e" stroke-width="2"/><circle cx="204" cy="30" r="10" fill="#ffffff" stroke="#16202e" stroke-width="2"/><text x="204" y="34" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="11" fill="#16202e">A</text><path d="M158 57 H 104" fill="none" stroke="#c8f03c" stroke-width="5" stroke-linecap="round"/></svg>
+              </div>
+            </div></div>
+        <div class="frame "><span class="badge-sign" aria-hidden="true"><svg width="38" height="38" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></span><div class="fr-h"><b>Il tuo percorso</b><strong>Un capitolo alla volta</strong></div><div class="fr-card" style="gap:0"><div class="chap" tabindex="0"><span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;flex-shrink:0;background:#16202e;border:3px solid #16202e"></span><span style="display:flex;flex-direction:column"><span style="font:700 15px/20px 'Figtree',sans-serif">Segnali di pericolo</span><span class="tip">Fatto · 30 su 30</span></span></div><div class="chap" tabindex="0"><span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;flex-shrink:0;background:#16202e;border:3px solid #16202e"></span><span style="display:flex;flex-direction:column"><span style="font:700 15px/20px 'Figtree',sans-serif">Segnali di divieto</span><span class="tip">Fatto · 29 su 30</span></span></div><div class="chap" tabindex="0"><span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;flex-shrink:0;background:#c8f03c;border:3px solid #16202e;box-shadow:0 0 0 5px #eef9c8"></span><span style="display:flex;flex-direction:column"><span style="font:700 15px/20px 'Figtree',sans-serif">Precedenze</span><span class="tip">Sei qui · prova il quiz</span></span></div><div class="chap" tabindex="0"><span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;flex-shrink:0;background:#fff;border:3px solid #dcdad2"></span><span style="display:flex;flex-direction:column"><span style="font:700 15px/20px 'Figtree',sans-serif">Velocità e distanze</span><span class="tip">Prossimo passo</span></span></div><div class="chap" tabindex="0"><span style="width:28px;height:28px;border-radius:999px;box-sizing:border-box;flex-shrink:0;background:#fff;border:3px solid #dcdad2"></span><span style="display:flex;flex-direction:column"><span style="font:700 15px/20px 'Figtree',sans-serif">Sorpasso</span><span class="tip">Prossimo passo</span></span></div></div><span style="display:block;margin-top:12px;font:500 13px 'Figtree',sans-serif;color:#5a6474">Passa sui capitoli per vedere a che punto sei.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privatisti" aria-labelledby="priv-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #ffffff; border-top: 1px solid #dcdad2; border-bottom: 1px solid #dcdad2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+      <div class="reveal s-head" style="flex: 1 1 380px">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Da privatista</span>
+        <h2 id="priv-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Il percorso da solo non è più un labirinto</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px; color: #5a6474">La Bussola ti dice cosa fare, cosa portare e dove andare. Quando arriva la pratica, scegli tu l'autoscuola con recensioni vere, e i punti che hai guadagnato studiando diventano uno sconto.</p>
+        <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: #0e1726; color: #f7f6f2">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c8f03c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"></path></svg>
+          <span style="font-size: 16px; line-height: 24px">Con un ISEE sotto <strong>[SOGLIA] €</strong> la teoria completa è gratis. La patente non deve essere un lusso.</span>
+        </div>
+      </div>
+      <div class="reveal frame fr-anim" style="flex: 1 1 420px; background: #f7f6f2; border: 1px solid #dcdad2">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><svg viewBox="0 0 100 100" width="56" height="56" role="img" aria-label="Bussola"><circle cx="50" cy="50" r="47" fill="#1f4fa8"/><circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff" stroke-width="3"/><g stroke="#ffffff" stroke-width="3" stroke-linecap="round"><path d="M50 13v7M50 80v7M13 50h7M80 50h7"/><path d="M23.8 23.8l3.5 3.5M72.7 72.7l3.5 3.5M23.8 76.2l3.5-3.5M72.7 27.3l3.5-3.5" stroke-width="2"/></g><g transform="rotate(35 50 50)"><path d="M50 18 L59 50 L41 50 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 82 L59 50 L41 50 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.5" stroke-linejoin="round"/></g><circle cx="50" cy="50" r="5" fill="#16202e"/></svg><span style="display:flex;flex-direction:column"><b style="font:700 13px 'Figtree',sans-serif;color:#5a6474">Patente B da privatista</b><strong style="font:700 26px/30px 'Inter Tight','Helvetica Neue',Arial,sans-serif;letter-spacing:-.02em">La Bussola</strong></span></div>
+        <div class="fr-card" style="gap:0"><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">1</span>Certificato medico</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">2</span>Domanda alla Motorizzazione</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">3</span>Esame di teoria</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">4</span>Foglio rosa</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">5</span>8 ore di guida in autoscuola</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">6</span>Certificato delle 8 ore</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">7</span>Esercitazioni con un accompagnatore</div><div class="tstep"><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span style="font:700 13px 'Big Shoulders Display',sans-serif;font-size:20px;width:22px;color:#5a6474">8</span>Esame di guida</div></div>
+        <span style="display:block;margin-top:12px;font:500 13px 'Figtree',sans-serif;color:#5a6474">Passaci sopra: i passi si spuntano uno alla volta. Patente B, regole 2026; per motorino e moto la Bussola ha i suoi passi, senza guide obbligatorie.</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="rec-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+      <div class="reveal s-head s-night" style="flex: 1 1 420px">
+        <span style="font-size: 13px; font-weight: 700; color: #9aa6b8; text-transform: uppercase; letter-spacing: .08em">Scegli l'autoscuola</span>
+        <h2 id="rec-h" style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1; ">Recensioni<br>vere</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 28px">Recensisce solo chi è iscritto davvero, e solo quello che ha vissuto: guide, teoria, segreteria. Nessuna scuola paga per stare in alto.</p>
+      </div>
+      <article class="reveal" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 14px; background: #f7f6f2; color: #16202e">
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: #5a6474">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>
+          Allievo verificato · percorso completo
+        </span>
+        <p style="margin: 0; font-size: 18px; line-height: 27px">"[RECENSIONE REALE DI UN ALLIEVO, DOPO IL LANCIO]"</p>
+        <span style="font-size: 13px; color: #5a6474">Voti separati per guide, teoria, segreteria e gentilezza.</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="genitori" aria-labelledby="gen-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <div class="reveal s-head">
+        <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em">Per i genitori</span>
+        <h2 id="gen-h" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Sapete come va, senza controllare il telefono</h2>
+      </div>
+      <div class="s-g3">
+        <sc-for list="{{parents}}" as="g" hint-placeholder-count="3">
+          <article class="reveal" style="display: flex; flex-direction: column; gap: 8px; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+            <h3 style="margin: 0; font-size: 19px; line-height: 26px; font-weight: 700">{{g.t}}</h3>
+            <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">{{g.d}}</p>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="prezzi" aria-labelledby="pre-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #ffffff; border-top: 1px solid #dcdad2; border-bottom: 1px solid #dcdad2">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <h2 id="pre-h" class="reveal s-head" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Prezzi chiari</h2>
+      <div class="s-g2">
+        <article class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 14px; background: #f7f6f2; border: 1px solid #dcdad2">
+          <span style="font-size: 15px; font-weight: 700; color: #5a6474">Gratis</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 48px); line-height: 1">0 €</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px">
+            <li>Tutti i quiz e le simulazioni d'esame</li>
+            <li>Primi capitoli di teoria</li>
+            <li>Bussola del privatista</li>
+          </ul>
+        </article>
+        <article class="reveal" style="display: flex; flex-direction: column; gap: 14px; padding: clamp(20px, 4vw, 28px); border-radius: 14px; background: #0e1726; color: #f7f6f2">
+          <span style="font-size: 15px; font-weight: 700; color: #c8f03c">Premium</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: clamp(36px, 4vw, 48px); line-height: 1">[PREZZO] €/mese</span>
+          <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 22px">
+            <li>Teoria completa con audio</li>
+            <li>Spiegazione di ogni errore e ripasso mirato</li>
+            <li>Gratis con ISEE sotto [SOGLIA] €</li>
+            <li>Prezzo ridotto se la tua autoscuola usa Patente App</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="domande" aria-labelledby="faq-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px)">
+    <div class="s-faq" style="max-width: 1200px; margin: 0 auto">
+      <h2 id="faq-h" class="reveal s-head" style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.1; font-weight: 800">Domande frequenti</h2>
+      <div class="s-faq-list">
+        <sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
+          <details style="background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; padding: 0 20px">
+            <summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; font-size: 17px; font-weight: 700">
+              {{q.q}}
+              <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 5v14M5 12h14"></path></svg>
+            </summary>
+            <p style="margin: 0 0 20px; font-size: 16px; line-height: 24px; color: #5a6474">{{q.a}}</p>
+          </details>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="scarica" aria-labelledby="dl-h" style="padding: clamp(56px, 8vw, 96px) clamp(16px, 5vw, 24px); background: #0e1726; color: #f7f6f2">
+    <div class="reveal" style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; flex-direction: column; text-align: center; gap: 28px">
+      <h2 id="dl-h" style="margin: 0; font-weight: 800; font-size: clamp(40px, 5vw, 64px); line-height: 1; "><span aria-hidden="true"><span class="lw"><span class="lt">I</span><span class="lt">n</span><span class="lt">i</span><span class="lt">z</span><span class="lt">i</span><span class="lt">a</span></span> <span class="lw"><span class="lt">g</span><span class="lt">r</span><span class="lt">a</span><span class="lt">t</span><span class="lt">i</span><span class="lt">s</span></span><br><span class="lw"><span class="lt">o</span><span class="lt">g</span><span class="lt">g</span><span class="lt">i</span></span></span><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Inizia gratis oggi</span></h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="#android" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; background: #c8f03c; color: #16202e; border: 1px solid #c8f03c; font-size: 16px; font-weight: 700; text-decoration: none">Scarica per Android</a>
+        <a href="#ios" style="display: flex; align-items: center; height: 56px; padding: 0 22px; border-radius: 14px; border: 1px solid #9aa6b8; color: #f7f6f2; font-size: 16px; font-weight: 700; text-decoration: none">iPhone: [IN ARRIVO]</a>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #0e1726; color: #f7f6f2; padding: 48px clamp(16px, 5vw, 24px) 40px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+      <span style="font-size: 14px; line-height: 20px; color: #9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL]</span>
+      <nav aria-label="Link legali" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Privacy</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Cookie</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Termini d'uso</a>
+        <a href="RegoleRecensioni.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Regole delle recensioni</a>
+        <a href="Contatti.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Contatti</a>
+        <a href="Autoscuole.dc.html" style="color: #c8f03c; font-size: 14px; font-weight: 700">Per le autoscuole</a>
+      </nav>
+    </div>
+      <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px);margin:24px calc(-1 * clamp(16px, 5vw, 24px)) -40px;overflow:hidden">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6000}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  this._onWheelBrake = (e) => {
+    if (e.deltaY >= 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.getElementById('v-h1');
+    if (!h) return;
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || h.getBoundingClientRect().top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  window.addEventListener('wheel', this._onWheelBrake, { passive: true });
+  const word = 'precedenza a destra';
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  this._tType = setInterval(() => {
+    if (reduce) { if ((this.state && this.state.typed) !== word.length) this.setState({ typed: word.length }); return; }
+    const t = (this.state && this.state.typed) || 0;
+    this.setState({ typed: t >= word.length + 14 ? 0 : t + 1 });
+  }, 140);
+}
+componentWillUnmount() { window.removeEventListener('wheel', this._onWheelBrake); clearInterval(this._tType); }
+renderVals() {
+  const st = this.state || {};
+  const word = 'precedenza a destra';
+  const t = Math.min(st.typed || 0, word.length);
+  const quiz = st.quiz || '';
+  return {
+    typed: word.slice(0, t),
+    resultStyle: 'display:flex;flex-direction:column;gap:10px;transition:opacity .3s ease,transform .3s ease;' + (t >= word.length ? 'opacity:1;transform:none' : 'opacity:0;transform:translateY(8px)'),
+    answerV: () => this.setState({ quiz: 'V' }), answerF: () => this.setState({ quiz: 'F' }),
+    quizOk: quiz === 'V', quizKo: quiz === 'F',
+    steps: [
+      { n: '01', title: 'Studia la teoria', text: 'Capitoli completi, con audio e segnali disegnati. Un percorso in ordine, senza buchi.' },
+      { n: '02', title: 'Ripassa 5 minuti al giorno', text: 'Le domande che sbagli tornano dopo 1, 3 e 7 giorni. Niente vite, niente blocchi.' },
+      { n: '03', title: 'Simula l’esame', text: '30 domande in 20 minuti, come il giorno vero. Ti diciamo noi quando sei pronto.' }
+    ],
+    chips: ['AM', 'A1 · A2 · A', 'B', 'C · D', 'CQC'],
+    compass: [
+      { n: 1, t: 'Certificato medico' }, { n: 2, t: 'Domanda alla Motorizzazione' }, { n: 3, t: 'Esame di teoria' },
+      { n: 4, t: 'Foglio rosa' }, { n: 5, t: '8 ore di guida in autoscuola' }, { n: 6, t: 'Certificato delle 8 ore' },
+      { n: 7, t: 'Esercitazioni con un accompagnatore' }, { n: 8, t: 'Esame di guida' }
+    ],
+    parents: [
+      { t: 'Report solo a chi è autorizzato', d: 'La segreteria registra i referenti con una delega firmata. Ricevete i progressi, mai i dati sanitari.' },
+      { t: 'Verbale di ogni guida', d: 'A fine guida l’istruttore firma un verbale che non si può modificare di nascosto. Ne ricevete copia.' },
+      { t: 'Dai 18 anni decide lui', d: 'Al compimento della maggiore età l’accesso ai dati passa al ragazzo, come è giusto.' }
+    ],
+    faq: [
+      { q: 'I quiz sono quelli dell’esame?', a: '[RISPOSTA DA DEFINIRE IN BASE ALL’ESITO DELLA RICHIESTA AL MINISTERO]' },
+      { q: 'Posso usare l’app senza autoscuola?', a: 'Sì. L’app funziona da sola, e per il percorso da privatista c’è la bussola che ti guida passo passo.' },
+      { q: 'Come funziona la teoria gratis con ISEE?', a: 'Carichi l’attestazione ISEE, la verifichiamo e, se sei sotto la soglia, Premium è gratis. Il documento viene cancellato dopo la verifica.' },
+      { q: 'Cosa vede la mia autoscuola?', a: 'I progressi di studio, le guide e i documenti che carichi. Non il tuo telefono, non l’abbonamento, non il tuo nome nelle recensioni.' },
+      { q: 'E se una guida salta o finiamo in coda?', a: 'Puoi contestare il verbale entro 48 ore o segnalare il problema. Se la guida non è stata effettiva, la scuola può restituirti il credito.' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

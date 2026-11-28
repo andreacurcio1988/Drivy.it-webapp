@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Patente App · Regole delle recensioni</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&amp;family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+header a[href="Main.dc.html"],.v-nav a,.topnav a{white-space:nowrap}.v-nav,.topnav{flex-wrap:wrap}
+@media (max-width:700px){header a[href="#accesso"]{grid-column:3}}
+@media (max-width:420px){header .v-nav,header .topnav{justify-content:space-between!important;gap:0 8px!important}}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+/* Sito: pezzi comuni (design-system/README.md, "Componenti del sito") */
+h1,h2,h3{text-wrap:balance}
+.s-head{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.s-head::before{content:"";display:block;width:40px;height:8px;border-radius:999px;background:#16202e;margin-bottom:4px}
+.s-head.s-night::before{background:#c8f03c}
+.s-g2,.s-g3,.s-g4,.s-g6{display:grid;gap:16px}
+.s-g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.s-g3,.s-g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.s-g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.s-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;align-items:start}
+.s-faq-list{display:flex;flex-direction:column;gap:12px}
+header a,footer nav a,.s-toc a{display:inline-flex;align-items:center;column-gap:.25em;min-height:44px}
+@media (max-width: 960px){.s-g4{grid-template-columns:repeat(2,minmax(0,1fr))}.s-faq{grid-template-columns:1fr}}
+@media (max-width: 860px){.s-g3{grid-template-columns:1fr}.s-g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width: 700px){
+  .s-g2{grid-template-columns:1fr}
+  .s-lane{top:auto!important;left:0!important;right:0!important;bottom:0!important;width:auto!important;height:8px!important;border-radius:0!important;background-image:repeating-linear-gradient(to right,#c8f03c 0 40px,transparent 40px 64px)!important;animation:none!important}
+  .s-cap{left:16px!important;right:16px!important;bottom:28px!important;max-width:none!important;text-align:left!important}
+  .s-hero{padding-bottom:136px!important}
+}
+@media (max-width: 520px){.s-g4,.s-g6{grid-template-columns:1fr}}
+
+/* Nuovo stile (Vignelli): titoli in Inter Tight, numeri in Big Shoulders */
+h1,h2,h3{font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif!important;letter-spacing:-.03em;text-transform:none!important}
+h1,h2{font-weight:700!important}
+h1{line-height:1!important}
+.v-nav a[aria-current="page"]{text-decoration:underline!important;text-underline-offset:6px;text-decoration-thickness:2px}
+@media (max-width:700px){.v-nav{grid-column:1/-1;grid-row:2;justify-content:center;gap:0 16px!important}}
+.bw{display:inline-block;transform-origin:50% 100%}
+@keyframes brake{0%{transform:none}30%{transform:translateY(16px) scaleY(.94)}60%{transform:translateY(-5px)}80%{transform:translateY(2px)}100%{transform:none}}
+@media (prefers-reduced-motion: no-preference){.brake .bw{animation:brake .55s cubic-bezier(.3,.7,.3,1) both}.brake .bw:nth-child(2){animation-delay:.03s}.brake .bw:nth-child(3){animation-delay:.06s}.brake .bw:nth-child(4){animation-delay:.09s}.brake .bw:nth-child(5){animation-delay:.12s}.brake .bw:nth-child(6){animation-delay:.15s}}
+.lt{display:inline-block;transition:color 1.4s ease .15s}
+.lt:hover{color:#c8f03c;transition:color 0s}
+</style>
+</helmet>
+<div style="background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <header class="v-head" style="background:#0e1726;color:#f7f6f2;border-bottom:1px solid #2b3850">
+    <div style="max-width:1248px;margin:0 auto;padding-inline:clamp(16px,5vw,24px);box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:68px">
+      <a href="Main.dc.html" style="justify-self:start;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em;color:#f7f6f2;text-decoration:none">Patente App</a>
+      <nav aria-label="Principale" class="v-nav" style="display:flex;align-items:center;gap:4px 32px">
+        <a href="Studenti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Studenti</a>
+        <a href="Autoscuole.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Autoscuole</a>
+        <a href="ComeFunziona.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Come funziona</a>
+        <a href="Contatti.dc.html" style="color:#f7f6f2;font:600 15px 'Figtree',sans-serif;text-decoration:none;min-height:44px;display:flex;align-items:center">Contatti</a>
+      </nav>
+      <a href="#accesso" style="justify-self:end;color:#f7f6f2;font:700 15px 'Figtree',sans-serif;min-height:44px;display:flex;align-items:center;padding:0 16px;border:1px solid #9aa6b8;border-radius:8px;text-decoration:none">Accedi</a>
+    </div>
+  </header>
+  <div style="background: #0e1726; color: #f7f6f2">
+    <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 40px clamp(16px, 5vw, 24px) 64px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+      <h1 id="v-h1" style="margin: 0; font-weight: 800; font-size: clamp(44px, 6vw, 84px); line-height: 1; "><span class="bw">Regole</span> <span class="bw">delle</span><br><span class="bw">recensioni</span></h1>
+      <p style="margin: 0 auto; max-width: 640px; font-size: 19px; line-height: 29px">Una recensione vale qualcosa solo se ci si può fidare. Queste sono le regole, uguali per tutti, che lo garantiscono.</p>
+      <span style="font-size: 13px; color: #9aa6b8">Ultimo aggiornamento: [DATA]</span>
+    </div>
+  </div>
+
+  <div style="max-width: 1248px; box-sizing: border-box; margin: 0 auto; padding: 56px clamp(16px, 5vw, 24px) 88px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+    <nav aria-label="In questa pagina" class="s-toc" style="flex: 1 1 220px; max-width: 100%; display: flex; flex-direction: column; gap: 0; padding: 18px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; box-sizing: border-box">
+      <span style="font-size: 13px; font-weight: 700; color: #5a6474; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px">In questa pagina</span>
+      <a href="#breve" style="font-size: 15px; font-weight: 600; text-decoration: none">In breve</a>
+      <a href="#chi" style="font-size: 15px; font-weight: 600; text-decoration: none">Chi può recensire</a>
+      <a href="#cosa" style="font-size: 15px; font-weight: 600; text-decoration: none">Cosa puoi valutare</a>
+      <a href="#anonimo" style="font-size: 15px; font-weight: 600; text-decoration: none">Il tuo nome</a>
+      <a href="#scuole" style="font-size: 15px; font-weight: 600; text-decoration: none">Cosa possono fare le scuole</a>
+      <a href="#vietato" style="font-size: 15px; font-weight: 600; text-decoration: none">Cosa non è ammesso</a>
+      <a href="#moderazione" style="font-size: 15px; font-weight: 600; text-decoration: none">Segnalazioni e moderazione</a>
+      <a href="#voto" style="font-size: 15px; font-weight: 600; text-decoration: none">Come calcoliamo il voto</a>
+    </nav>
+
+    <main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 40px; max-width: 760px">
+
+      <section id="breve" aria-labelledby="breve-h" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 id="breve-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">In breve</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: #0e1726; color: #f7f6f2">
+            <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 32px; line-height: 32px; color: #c8f03c">01</span>
+            <span style="font-size: 16px; line-height: 23px; font-weight: 600">Recensisce solo chi è iscritto davvero</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: #0e1726; color: #f7f6f2">
+            <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 32px; line-height: 32px; color: #c8f03c">02</span>
+            <span style="font-size: 16px; line-height: 23px; font-weight: 600">E solo quello che ha vissuto</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 14px; background: #0e1726; color: #f7f6f2">
+            <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 32px; line-height: 32px; color: #c8f03c">03</span>
+            <span style="font-size: 16px; line-height: 23px; font-weight: 600">Nessuno può comprare, cancellare o barattare una recensione</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="chi" aria-labelledby="chi-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="chi-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Chi può recensire</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 27px">Puoi recensire un'autoscuola solo se la scuola ti ha registrato come iscritto nel suo gestionale. Non basta avere l'app: serve un'iscrizione vera.</p>
+        <p style="margin: 0; font-size: 17px; line-height: 27px">Puoi lasciare la recensione dopo almeno <strong>[N] guide</strong> oppure a fine percorso. Ne lasci una per ogni iscrizione, e puoi aggiornarla quando vuoi: in quel caso mostriamo la data dell'aggiornamento.</p>
+      </section>
+
+      <section id="cosa" aria-labelledby="cosa-h" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 id="cosa-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Cosa puoi valutare</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 27px">Dipende da come ti sei iscritto. Valuti solo quello che hai fatto con quella scuola.</p>
+        <div style="overflow-x: auto; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px; line-height: 22px">
+            <thead>
+              <tr style="text-align: left; background: #f7f6f2">
+                <th scope="col" style="padding: 12px 16px; font-weight: 700">Categoria</th>
+                <th scope="col" style="padding: 12px 16px; font-weight: 700">Percorso completo</th>
+                <th scope="col" style="padding: 12px 16px; font-weight: 700">Solo guide (teoria da privatista)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
+                <tr style="border-top: 1px solid #dcdad2">
+                  <th scope="row" style="padding: 12px 16px; text-align: left; font-weight: 600">{{c.name}}</th>
+                  <td style="padding: 12px 16px"><span style="{{c.fullStyle}}">{{c.full}}</span></td>
+                  <td style="padding: 12px 16px"><span style="{{c.guideStyle}}">{{c.guide}}</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="anonimo" aria-labelledby="an-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="an-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Il tuo nome</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 27px">La recensione compare senza il tuo nome, sia per gli altri utenti sia per la scuola. Mostriamo solo "allievo verificato" e il tipo di iscrizione. Così puoi scrivere quello che pensi senza timore.</p>
+        <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">In una scuola piccola un dettaglio del testo può farti riconoscere: se non vuoi, non scrivere date o episodi troppo precisi.</p>
+      </section>
+
+      <section id="scuole" aria-labelledby="sc-h" style="display: flex; flex-direction: column; gap: 12px">
+        <h2 id="sc-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Cosa possono fare le scuole</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: #ffffff; border: 1px solid #dcdad2">
+            <span style="font-size: 15px; font-weight: 800; color: #1e7b45">Possono</span>
+            <span style="font-size: 15px; line-height: 23px">Rispondere pubblicamente a ogni recensione.</span>
+            <span style="font-size: 15px; line-height: 23px">Segnalarla se viola queste regole.</span>
+            <span style="font-size: 15px; line-height: 23px">Risolvere un problema in privato, con le segnalazioni.</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 18px; border-radius: 14px; background: #ffffff; border: 2px solid #c2410c">
+            <span style="font-size: 15px; font-weight: 800; color: #c2410c">Non possono</span>
+            <span style="font-size: 15px; line-height: 23px">Cancellare o modificare una recensione.</span>
+            <span style="font-size: 15px; line-height: 23px">Pagare per apparire più in alto.</span>
+            <span style="font-size: 15px; line-height: 23px">Offrire sconti, buoni o crediti in cambio di una recensione o di una modifica.</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">Se una scuola ti chiede di cambiare una recensione in cambio di qualcosa, segnalacelo: è una violazione grave.</p>
+      </section>
+
+      <section id="vietato" aria-labelledby="vi-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="vi-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Cosa non è ammesso</h2>
+        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 26px">
+          <li>Insulti, minacce o linguaggio offensivo verso persone.</li>
+          <li>Dati personali di altri: nomi completi, telefoni, indirizzi.</li>
+          <li>Fatti inventati o cose che non hai vissuto con quella scuola.</li>
+          <li>Pubblicità, link o recensioni scritte per conto di altri.</li>
+        </ul>
+        <p style="margin: 0; font-size: 15px; line-height: 23px; color: #5a6474">Le critiche, anche dure, sono ammesse se riguardano la tua esperienza. Una recensione negativa non viene mai rimossa perché è negativa.</p>
+      </section>
+
+      <section id="moderazione" aria-labelledby="mo-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="mo-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Segnalazioni e moderazione</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 27px">Chiunque può segnalare una recensione. Decidiamo noi, non la scuola, entro <strong>[N] giorni</strong>, e solo in base a queste regole. Se la togliamo, spieghiamo il motivo a chi l'ha scritta, che può correggerla e ripubblicarla.</p>
+        <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: #eef9c8; border: 1px solid #16202e">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 2px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>
+          <span style="font-size: 15px; line-height: 23px">Una recensione non è il posto per risolvere un problema: per quello c'è "Segnala un problema" nell'app, che arriva alla scuola in privato. Le due cose restano separate.</span>
+        </div>
+      </section>
+
+      <section id="voto" aria-labelledby="vo-h" style="display: flex; flex-direction: column; gap: 10px">
+        <h2 id="vo-h" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Come calcoliamo il voto</h2>
+        <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 26px">
+          <li>Il voto di ogni categoria è la media delle recensioni verificate di quella categoria, sempre con il numero dei voti accanto.</li>
+          <li>Nessuna scuola ha un peso diverso perché paga di più o di meno.</li>
+          <li>Il voto di un singolo istruttore compare solo dopo almeno <strong>[N] recensioni</strong>, per non essere ingiusti con pochi dati.</li>
+          <li>L'ordine nella ricerca dipende da distanza, prezzo e recensioni, come sceglie chi cerca.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer style="background: #0e1726; color: #f7f6f2; padding: 48px clamp(16px, 5vw, 24px) 40px; overflow: hidden">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px">
+      <span style="font-size: 14px; line-height: 20px; color: #9aa6b8">Patente App · [RAGIONE SOCIALE] · P.IVA [NUMERO] · [EMAIL]</span>
+      <nav aria-label="Link legali" style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Privacy</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Cookie</a>
+        <a href="Legale.dc.html" style="color: #f7f6f2; font-size: 14px; font-weight: 600">Termini d'uso</a>
+        <a href="Contatti.dc.html" style="color: #c8f03c; font-size: 14px; font-weight: 700">Contatti</a>
+      </nav>
+    </div>
+      <div aria-hidden="true" style="position:relative;height:clamp(110px,15vw,220px);margin:24px calc(-1 * clamp(16px, 5vw, 24px)) -40px;overflow:hidden">
+      <span style="position:absolute;left:50%;top:0;transform:translateX(-50%) scaleY(1.7);transform-origin:50% 0;white-space:nowrap;font-family:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:800;font-size:clamp(96px,17vw,260px);line-height:.8;letter-spacing:.02em;color:#1b2638">PATENTE APP</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3400}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  this._onWheelBrake = (e) => {
+    if (e.deltaY >= 0) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.getElementById('v-h1');
+    if (!h) return;
+    const top = (document.scrollingElement && document.scrollingElement.scrollTop) || window.scrollY || 0;
+    if (top > 2 || h.getBoundingClientRect().top < 0) return;
+    h.classList.remove('brake'); void h.offsetWidth; h.classList.add('brake');
+  };
+  window.addEventListener('wheel', this._onWheelBrake, { passive: true });
+}
+componentWillUnmount() { window.removeEventListener('wheel', this._onWheelBrake); }
+renderVals() {
+  const yes = 'font-weight: 700; color: #1e7b45';
+  const no = 'font-weight: 600; color: #5a6474';
+  const rows = [
+    ['Guide pratiche', true, true],
+    ['Gentilezza del personale', true, true],
+    ['Servizi e segreteria', true, true],
+    ['Teoria in aula', true, false],
+    ['Visita medica in sede', true, false]
+  ];
+  return {
+    cats: rows.map(([name, a, b]) => ({
+      name: name,
+      full: a ? 'Sì' : 'No', fullStyle: a ? yes : no,
+      guide: b ? 'Sì' : 'No, non l’hai fatta qui', guideStyle: b ? yes : no
+    }))
+  };
+}
+}
+</script>
+</body>
+</html>
