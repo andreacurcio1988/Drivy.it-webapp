@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Punti della patente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="LaMiaPatente.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">La tua patente</span>
+  </div>
+  <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">I tuoi punti</h1>
+        <span style="font-size: 15px; line-height: 22px; color: #5a6474">Facoltativo. Li vedi solo tu.</span>
+      </div>
+      <button type="button" role="switch" aria-checked="{{onAttr}}" aria-label="Tieni traccia dei punti" onClick="{{toggle}}" style="flex-shrink: 0; width: 52px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center"><span style="{{sw}}"><span style="{{knob}}"></span></span></button>
+    </div>
+
+    <sc-if value="{{off}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700">Vuoi tenere d'occhio i punti?</span>
+        <span style="font-size: 14px; line-height: 20px">Attiva l'interruttore: inserisci tu il saldo e ti ricordiamo bonus, controlli e corsi di recupero.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{on}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9aa6b8">Saldo inserito da te</span>
+            <span style="font-size: 14px; line-height: 20px">Controllato il 3 ottobre 2026</span>
+          </span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 48px; line-height: 44px; color: #c8f03c">17<span style="font-size: 28px; color: #9aa6b8">/20</span></span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px" role="img" aria-label="17 punti su 20">
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="20"><span style="{{d}}"></span></sc-for>
+        </div>
+        <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Il saldo ufficiale lo vedi sul Portale dell'Automobilista o con l'app iPatente. Noi non possiamo leggerlo.</span>
+        <a href="#aggiorna" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; border: 1px solid #9aa6b8; color: #f7f6f2; font-size: 14px; font-weight: 700; text-decoration: none">Aggiorna il saldo</a>
+      </div>
+
+      <div style="display: flex; gap: 8px; align-items: flex-start; padding: 16px; background: #eef9c8; border: 1px solid #16202e; border-radius: 14px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span style="font-size: 14px; line-height: 20px"><strong>Torni a 20 punti il 3 marzo 2028</strong> se in questi 2 anni non prendi multe che tolgono punti.</span>
+      </div>
+
+      <sc-if value="{{neo}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: #ffffff; border: 2px solid #c2410c; border-radius: 14px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+          <span style="font-size: 14px; line-height: 20px"><strong>Sei neopatentato:</strong> per i primi 3 anni ogni multa ti toglie il doppio dei punti. E l'alcol deve essere zero.</span>
+        </div>
+      </sc-if>
+
+      <a href="#multa" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; text-decoration: none; color: #16202e">
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 15px; line-height: 20px; font-weight: 700">Ho preso una multa</span>
+          <span style="font-size: 13px; line-height: 18px; color: #5a6474">Ti diciamo quanti punti rischi e cosa fare</span>
+        </span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700">Recupera 6 punti con un corso</span>
+        <span style="font-size: 14px; line-height: 20px">12 ore in autoscuola, massimo 2 ore al giorno, in due settimane. Si fa solo dopo che la multa è definitiva.</span>
+        <a href="Offerte.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 14px; font-weight: 700; text-decoration: none">Confronta i corsi vicino a te</a>
+      </div>
+      <span style="font-size: 13px; line-height: 18px; color: #5a6474">A zero punti la patente va revisionata: si rifà l'esame. Regole aggiornate al [DATA] · fonte: Codice della strada art. 126-bis, MIT.</span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"neopatentato":{"type":"boolean","default":false,"label":"Neopatentato"}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const on = st.on === undefined ? true : st.on;
+  const neo = !!(this.props && this.props.neopatentato);
+  const dots = Array.from({ length: 20 }, (_, i) => 'height: 8px; border-radius: 999px; background: ' + (i < 17 ? '#c8f03c' : '#2b3850'));
+  return {
+    on: on, off: !on, onAttr: on ? 'true' : 'false', neo: neo, dots: dots,
+    toggle: () => this.setState({ on: !on }),
+    sw: 'width: 52px; height: 32px; border-radius: 999px; padding: 3px; box-sizing: border-box; display: flex; align-items: center; flex-shrink: 0; ' + (on ? 'background: #16202e; border: 1px solid #16202e; justify-content: flex-end;' : 'background: #ffffff; border: 1px solid #5a6474; justify-content: flex-start;'),
+    knob: 'width: 24px; height: 24px; border-radius: 999px; display: block; background: ' + (on ? '#ffffff' : '#5a6474')
+  };
+}
+}
+</script>
+</body>
+</html>

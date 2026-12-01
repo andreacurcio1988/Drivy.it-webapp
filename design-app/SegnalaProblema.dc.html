@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Segnala un problema</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+textarea::placeholder{color:#5a6474}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="ValutazioneGuida.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+
+  <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+    <div style="flex-grow: 1; min-height: 0; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow-y: auto; scrollbar-width: none">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Segnala un problema</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">Arriva solo alla tua autoscuola, non è pubblica. Non cambia e non sostituisce la tua recensione.</p>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="display: flex; flex-direction: column; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 8px; background: #eef9c8; color: #16202e; flex-shrink: 0">
+          <span style="font-size: 11px; line-height: 14px; font-weight: 700; text-transform: uppercase">Gio</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 24px; line-height: 24px">8</span>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 700">Guida extraurbana con Luca</span><span style="font-size: 13px; line-height: 18px; color: #5a6474">17:00–18:00</span></span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px" role="radiogroup" aria-label="Che cosa è successo">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 700">Che cosa è successo?</span>
+        <sc-for list="{{kinds}}" as="k" hint-placeholder-count="5">
+          <button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="{{k.style}}">{{k.label}}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="sp-testo" style="font-size: 13px; line-height: 18px; font-weight: 700">Racconta in breve</label>
+        <textarea id="sp-testo" rows="3" placeholder="Es. siamo rimasti in coda quasi tutta l'ora" style="padding: 12px 16px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 400 16px/22px 'Figtree', sans-serif; color: #16202e; resize: none; box-sizing: border-box"></textarea>
+      </div>
+      <span style="font-size: 13px; line-height: 18px; color: #5a6474">La scuola vedrà anche il riepilogo del percorso di quella guida, se è stato registrato.</span>
+    </div>
+    <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2">
+      <button type="button" onClick="{{send}}" style="width: 100%; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Invia alla scuola</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 16px 24px" role="status">
+      <span style="width: 64px; height: 64px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </span>
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Segnalazione inviata</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px">La scuola di solito risponde entro 2 giorni. Ti scriverà qui e, se la guida non è stata effettiva, potrà restituirti il credito.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5a6474">Quando la chiudono ti chiederemo se si è risolto davvero.</p>
+      <a href="CalendarioGuide.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Torna alle guide</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const k = st.k || 'noneff';
+  const sent = !!st.sent;
+  const kinds = [['skip', 'La guida è saltata'], ['noneff', 'La guida non è stata effettiva'], ['late', 'Ritardo o guida accorciata'], ['beh', 'Comportamento dell’istruttore'], ['other', 'Altro']].map(([id, label]) => ({
+    label: label,
+    checked: id === k ? 'true' : 'false',
+    pick: () => this.setState({ k: id }),
+    style: 'display: flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 14px; cursor: pointer; font: 600 15px Figtree, sans-serif; color: #16202e; text-align: left; width: 100%; box-sizing: border-box; ' + (id === k ? 'background: #eef9c8; border: 2px solid #16202e;' : 'background: #ffffff; border: 1px solid #dcdad2;')
+  }));
+  return { kinds: kinds, sent: sent, notSent: !sent, send: () => this.setState({ sent: true }) };
+}
+}
+</script>
+</body>
+</html>

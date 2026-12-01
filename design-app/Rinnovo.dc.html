@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Rinnova la patente</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="LaMiaPatente.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Rinnovo patente B</span>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Rinnova la patente</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">Due strade, stesso risultato. Scegli tu.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px" role="radiogroup" aria-label="Come vuoi rinnovare">
+      <sc-for list="{{ways}}" as="w" hint-placeholder-count="2">
+        <button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="{{w.style}}">
+          <span style="font-size: 14px; line-height: 18px; font-weight: 700">{{w.label}}</span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 24px; line-height: 28px; white-space: nowrap">{{w.price}}</span>
+          <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{w.sub}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <sc-if value="{{self}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700">Da dove viene il prezzo</span>
+        <sc-for list="{{costs}}" as="c" hint-placeholder-count="3">
+          <span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px; line-height: 20px"><span>{{c.t}}</span><span style="font-weight: 700; font-variant-numeric: tabular-nums">{{c.v}}</span></span>
+        </sc-for>
+      </div>
+      <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+          <li style="display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+            <span style="width: 28px; height: 28px; flex-shrink: 0; border-radius: 999px; background: #0e1726; color: #c8f03c; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800">{{s.n}}</span>
+            <span style="display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 15px; line-height: 20px; font-weight: 700">{{s.t}}</span>
+              <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{s.d}}</span>
+            </span>
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+    <sc-if value="{{school}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700">Cosa fanno loro per te</span>
+        <span style="font-size: 14px; line-height: 20px">Pagano i bollettini, prenotano la visita con il loro medico e ti dicono cosa portare. Tu vai solo alla visita.</span>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">Conviene se hai poco tempo o se è la prima volta. Il prezzo lo decide ogni scuola.</span>
+      </div>
+      <a href="Offerte.dc.html" style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px; border: 1px solid #16202e; background: #ffffff; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Confronta le offerte vicino a te</a>
+    </sc-if>
+
+    <div style="display: flex; gap: 8px; align-items: flex-start; padding: 16px; background: #eef9c8; border: 1px solid #16202e; border-radius: 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <span style="font-size: 13px; line-height: 18px"><strong>Con l’account gratis:</strong> medici e uffici vicino a te con gli orari, la tua lista di cose da portare e l’avviso di scadenza.</span>
+    </div>
+    <span style="font-size: 13px; line-height: 18px; color: #5a6474">Importi aggiornati al [DATA] · fonte: Portale dell’Automobilista, tariffa N004. Il costo della visita varia da medico a medico.</span>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2">
+    <a href="PostiVicino.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Trova dove fare la visita</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const way = st.way || 'self';
+  const ways = [['self', 'Da solo', 'circa 65–135 €', 'tu fai i passi'], ['school', 'Con l’autoscuola', '[PREZZO] €', 'fanno tutto loro']].map(([id, label, price, sub]) => ({
+    label: label, price: price, sub: sub, checked: id === way ? 'true' : 'false',
+    pick: () => this.setState({ way: id }),
+    style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 14px; border-radius: 14px; cursor: pointer; font-family: Figtree, sans-serif; color: #16202e; text-align: left; box-sizing: border-box; min-width: 0; ' + (id === way ? 'background: #eef9c8; border: 2px solid #16202e;' : 'background: #ffffff; border: 1px solid #5a6474;')
+  }));
+  const costs = [
+    { t: 'Bollettino PagoPA N004 (diritti + bollo)', v: '26,20 €' },
+    { t: 'Visita dal medico abilitato', v: '30–100 €' },
+    { t: 'Spedizione a casa, pagata al postino', v: 'circa 6,80 €' }
+  ];
+  const steps = [
+    { t: 'Paga il bollettino', d: 'Tariffa N004 su PagoPA, anche dall’app della banca. Tieni la ricevuta.' },
+    { t: 'Prenota la visita', d: 'Da un medico abilitato: ASL, ACI, studi medici o autoscuole con medico in sede.' },
+    { t: 'Porta tutto', d: 'Patente, documento d’identità, foto tessera recente e ricevuta del pagamento.' },
+    { t: 'Il medico invia la pratica', d: 'Ti dà una ricevuta che vale come patente, solo in Italia, finché arriva quella nuova.' },
+    { t: 'Patente nuova a casa', d: 'Arriva per posta assicurata. Se non arriva entro 15 giorni, contatta Poste.' }
+  ];
+  return { ways: ways, self: way === 'self', school: way === 'school', costs: costs, steps: steps.map((st, i) => Object.assign({}, st, { n: i + 1 })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Titolare · Recensioni</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+textarea::placeholder{color:#5a6474}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Main.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Panoramica</a>
+      <a href="Allievi.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Allievi</a>
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda guide</a>
+      <a href="Main.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Istruttori</a>
+      <a href="Recensioni.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Recensioni</a>
+      <a href="Qualita.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Qualità del servizio</a>
+      <a href="Segnalazioni.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Segnalazioni e buoni</a>
+      <a href="Accessi.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Accessi e delegati</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">G</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Giorgio</span><span style="font-size: 12px; color: #9aa6b8">Titolare</span></span>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Recensioni</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">Solo da allievi che avete registrato come iscritti. Non si possono cancellare né modificare: puoi rispondere pubblicamente o segnalarle se violano le regole.</p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 20px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+        <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 72px; line-height: 64px; color: #c8f03c">4,8</span>
+        <span style="font-size: 15px; font-weight: 600">48 recensioni verificate</span>
+        <span style="font-size: 13px; color: #9aa6b8">Più 6 negli ultimi 30 giorni · 2° per voto nella tua zona</span>
+      </div>
+      <div style="flex: 2 1 420px; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <sc-for list="{{summary}}" as="c" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+            <span style="width: 190px; flex-shrink: 0; font-weight: 600">{{c.name}}</span>
+            <span style="flex-grow: 1; height: 8px; border-radius: 999px; background: #f7f6f2; border: 1px solid #dcdad2; box-sizing: border-box; display: block"><span style="{{c.bar}}"></span></span>
+            <span style="width: 92px; flex-shrink: 0; text-align: right"><strong>{{c.vote}}</strong> <span style="color: #5a6474">· {{c.n}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 6px" role="radiogroup" aria-label="Filtra per categoria">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+        <button type="button" role="radio" aria-checked="{{f.checked}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <sc-for list="{{reviews}}" as="r" hint-placeholder-count="4">
+        <article style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+            <span style="display: flex; align-items: center; gap: 10px">
+              <span style="display: flex; gap: 3px" role="img" aria-label="{{r.aria}}">
+                <sc-for list="{{r.pills}}" as="p" hint-placeholder-count="5"><span style="{{p}}"></span></sc-for>
+              </span>
+              <strong style="font-size: 15px">{{r.v}}/5</strong>
+              <span style="font-size: 13px; color: #5a6474">{{r.date}}</span>
+            </span>
+            <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: #5a6474">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+              {{r.who}}
+            </span>
+          </div>
+          <p style="margin: 0; font-size: 15px; line-height: 22px">{{r.text}}</p>
+          <span style="font-size: 13px; color: #5a6474">Valuta: {{r.tags}}</span>
+
+          <sc-if value="{{r.hasReply}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 8px; background: #f7f6f2">
+              <span style="font-size: 13px; font-weight: 700">Risposta dell'autoscuola</span>
+              <span style="font-size: 14px; line-height: 20px">{{r.replyText}}</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{r.isReplying}}" hint-placeholder-val="{{false}}">
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <label for="{{r.inputId}}" style="font-size: 13px; font-weight: 600">La tua risposta pubblica</label>
+              <textarea id="{{r.inputId}}" rows="2" onChange="{{r.typed}}" placeholder="Rispondi con cortesia: la leggeranno anche i futuri allievi" style="padding: 10px 12px; border-radius: 8px; border: 1px solid #5a6474; font: 400 14px/20px 'Figtree', sans-serif; color: #16202e; resize: vertical; box-sizing: border-box"></textarea>
+              <div style="display: flex; gap: 8px">
+                <button type="button" onClick="{{r.publish}}" style="height: 44px; padding: 0 16px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Pubblica risposta</button>
+                <button type="button" onClick="{{r.cancel}}" style="height: 44px; padding: 0 16px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Annulla</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{r.canReply}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; gap: 16px">
+              <button type="button" onClick="{{r.startReply}}" style="height: 44px; padding: 0 16px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Rispondi</button>
+              <a href="#segnala" style="display: flex; align-items: center; font-size: 14px; font-weight: 600; color: #5a6474">Segnala</a>
+            </div>
+          </sc-if>
+        </article>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const cat = st.cat || 'all';
+  const replying = st.replying ?? null;
+  const replied = st.replied || {};
+  const draft = st.draft || '';
+  const names = { guide: 'Guide pratiche', personale: 'Gentilezza del personale', servizi: 'Servizi e segreteria', teoria: 'Teoria in aula', medica: 'Visita medica in sede' };
+  const sum = [['guide', 4.9, 48], ['personale', 4.8, 48], ['servizi', 4.6, 48], ['teoria', 4.7, 21], ['medica', 4.5, 17]];
+  const summary = sum.map(([k, v, n]) => ({ name: names[k], vote: v.toFixed(1).replace('.', ','), n: n, bar: 'display: block; height: 6px; border-radius: 999px; background: #16202e; width: ' + Math.round(v / 5 * 100) + '%' }));
+  const data = [
+    { id: 1, v: 5, date: '06/10/2026', who: 'Allievo verificato · percorso completo', text: 'Teoria in aula chiara e istruttori pazienti. Con l’app ho visto subito dove sbagliavo.', cats: ['guide', 'teoria', 'personale'] },
+    { id: 2, v: 4, date: '02/10/2026', who: 'Allievo verificato · solo guide', text: 'Istruttori bravi, ma la segreteria al telefono risponde con calma. Meglio scrivere in app.', cats: ['guide', 'servizi'] },
+    { id: 3, v: 3, date: '24/09/2026', who: 'Allievo verificato · solo guide', text: 'Ho aspettato due settimane per la prima guida. Poi tutto bene.', cats: ['servizi', 'guide'], reply: 'Grazie del riscontro: da ottobre abbiamo un istruttore in più e i tempi d’attesa sono scesi.' },
+    { id: 4, v: 5, date: '19/09/2026', who: 'Allievo verificato · percorso completo', text: 'Visita medica fatta in sede il giorno stesso dell’iscrizione, comodissimo.', cats: ['medica', 'personale'] }
+  ];
+  const reviews = data.filter((r) => cat === 'all' || r.cats.indexOf(cat) >= 0).map((r) => {
+    const reply = r.reply || replied[r.id] || '';
+    return {
+      v: r.v, date: r.date, who: r.who, text: r.text,
+      aria: 'Voto ' + r.v + ' su 5',
+      tags: r.cats.map((c) => names[c]).join(', '),
+      pills: [1, 2, 3, 4, 5].map((n) => 'width: 18px; height: 6px; border-radius: 999px; background: ' + (n <= r.v ? '#16202e' : '#dcdad2')),
+      hasReply: !!reply, replyText: reply,
+      isReplying: replying === r.id,
+      canReply: !reply && replying !== r.id,
+      inputId: 'risposta-' + r.id,
+      startReply: () => this.setState({ replying: r.id, draft: '' }),
+      cancel: () => this.setState({ replying: null }),
+      typed: (e) => this.setState({ draft: e.target.value }),
+      publish: () => this.setState({ replying: null, replied: Object.assign({}, replied, { [r.id]: draft.trim() || 'Grazie per la recensione!' }) })
+    };
+  });
+  const filters = [['all', 'Tutte'], ['guide', 'Guide'], ['teoria', 'Teoria'], ['servizi', 'Servizi'], ['medica', 'Visita medica']].map(([id, label]) => ({
+    label: label,
+    checked: id === cat ? 'true' : 'false',
+    pick: () => this.setState({ cat: id }),
+    style: 'height: 44px; padding: 0 14px; border-radius: 999px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; cursor: pointer; font: 700 13px Figtree, sans-serif; ' + (id === cat ? 'background-color: #16202e; color: #f7f6f2; box-shadow: inset 0 0 0 1px #16202e;' : 'background-color: #ffffff; color: #16202e; box-shadow: inset 0 0 0 1px #5a6474;')
+  }));
+  return { summary: summary, reviews: reviews, filters: filters };
+}
+}
+</script>
+</body>
+</html>

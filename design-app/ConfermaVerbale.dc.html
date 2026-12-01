@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Conferma il verbale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+textarea::placeholder{color:#5a6474}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="background: #0e1726; color: #f7f6f2; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 8px">
+    <a href="CalendarioGuide.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f7f6f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9aa6b8">Verbale della guida di giovedì 8 · firmato da Luca</span>
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">È andata così?</h1>
+    <span style="font-size: 15px; line-height: 22px; color: #c8f03c; font-weight: 700">{{deadline}}</span>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 16px; overflow-y: auto; scrollbar-width: none">
+    <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 20px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <div><dt style="font-size: 13px; line-height: 18px; color: #5a6474">Orario</dt><dd style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">17:02 – 18:01</dd></div>
+      <div><dt style="font-size: 13px; line-height: 18px; color: #5a6474">Traffico</dt><dd style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Rallentato</dd></div>
+      <div><dt style="font-size: 13px; line-height: 18px; color: #5a6474">Guida effettiva</dt><dd style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">20 minuti</dd></div>
+      <div><dt style="font-size: 13px; line-height: 18px; color: #5a6474">Vale come ora</dt><dd style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Sì</dd></div>
+      <div style="grid-column: 1 / -1; padding-top: 16px; border-top: 1px solid #dcdad2"><dt style="font-size: 13px; line-height: 18px; color: #5a6474">Nota</dt><dd style="margin: 4px 0 0; font-size: 15px; line-height: 22px">Traffico intenso sulla statale, abbiamo lavorato su partenze e distanza di sicurezza.</dd></div>
+    </dl>
+
+    <sc-if value="{{isAsk}}" hint-placeholder-val="{{true}}">
+      <div style="display: flex; gap: 8px; align-items: flex-start; padding: 16px; background: #eef9c8; border: 1px solid #16202e; border-radius: 14px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span style="font-size: 14px; line-height: 20px">Se non rispondi entro 48 ore il verbale diventa definitivo così com'è.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isContest}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 13px; font-weight: 700">Cosa non torna?</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{issues}}" as="i" hint-placeholder-count="4">
+            <button type="button" role="checkbox" aria-checked="{{i.checked}}" onClick="{{i.toggle}}" style="{{i.style}}">{{i.label}}</button>
+          </sc-for>
+        </div>
+        <label for="cv-testo" style="font-size: 13px; font-weight: 700">Spiega cosa è successo</label>
+        <textarea id="cv-testo" rows="3" placeholder="Es. siamo stati fermi in coda quasi tutta l'ora" style="padding: 10px 12px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 400 14px/20px 'Figtree', sans-serif; color: #16202e; resize: none; box-sizing: border-box"></textarea>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">Decide il titolare della scuola, guardando anche il percorso registrato. Ti avvisiamo noi dell'esito.</span>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 10px; align-items: flex-start; padding: 16px; border-radius: 14px; background: #eef9c8; border: 1px solid #16202e" role="status">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <span style="font-size: 14px; line-height: 20px">{{doneText}}</span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2">
+    <sc-if value="{{isAsk}}" hint-placeholder-val="{{true}}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <button type="button" onClick="{{toContest}}" style="height: 52px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Non sono d'accordo</button>
+        <button type="button" onClick="{{confirm}}" style="height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Confermo</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{isContest}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 10px">
+        <button type="button" onClick="{{back}}" style="height: 52px; padding: 0 16px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Indietro</button>
+        <button type="button" onClick="{{sendContest}}" style="flex-grow: 1; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Invia la contestazione</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+      <a href="CalendarioGuide.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Torna alle guide</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const mode = st.mode || 'ask';
+  const iss = st.iss || { traffic: true, minutes: true };
+  const issues = [['traffic', 'Il traffico'], ['minutes', 'I minuti di guida'], ['time', 'L’orario'], ['note', 'La nota']].map(([id, label]) => {
+    const on = !!iss[id];
+    return {
+      label: label, checked: on ? 'true' : 'false',
+      toggle: () => this.setState({ iss: Object.assign({}, iss, { [id]: !on }) }),
+      style: 'min-height: 44px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; padding: 0 12px; border-radius: 999px; cursor: pointer; font: 700 13px Figtree, sans-serif; color: #16202e; ' + (on ? 'background-color: #eef9c8; box-shadow: inset 0 0 0 2px #16202e;' : 'background-color: #ffffff; box-shadow: inset 0 0 0 1px #5a6474;')
+    };
+  });
+  return {
+    isAsk: mode === 'ask', isContest: mode === 'contest', isDone: mode === 'confirmed' || mode === 'sent',
+    deadline: mode === 'ask' || mode === 'contest' ? 'Hai ancora 31 ore per rispondere' : 'Risposta inviata',
+    doneText: mode === 'confirmed' ? 'Verbale confermato: ora è definitivo.' : 'Contestazione inviata alla scuola. Il verbale resta com’è finché il titolare non decide.',
+    issues: issues,
+    toContest: () => this.setState({ mode: 'contest' }),
+    back: () => this.setState({ mode: 'ask' }),
+    confirm: () => this.setState({ mode: 'confirmed' }),
+    sendContest: () => this.setState({ mode: 'sent' })
+  };
+}
+}
+</script>
+</body>
+</html>

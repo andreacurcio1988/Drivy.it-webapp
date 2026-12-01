@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Segreteria · Scheda allievo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Allievi.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Allievi</a>
+      <a href="Scadenze.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Scadenze</a>
+      <a href="#esami" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Esami</a>
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda guide</a>
+      <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Codici di collegamento</a>
+      <a href="ReportFamiglie.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Report famiglie</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">E</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Elena</span><span style="font-size: 12px; color: #9aa6b8">Segreteria</span></span>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <a href="Allievi.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-size: 14px; line-height: 20px; font-weight: 700">← Tutti gli allievi</a>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Giulia Rossi</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <span style="font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #0e1726; color: #c8f03c; border: 1px solid #0e1726">Patente B</span>
+          <span style="font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; border: 1px solid #5a6474; color: #16202e">Minorenne</span>
+          <span style="font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; border: 1px solid #5a6474; color: #16202e">Fase: teoria</span>
+          <span style="font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; border: 1px solid #5a6474; color: #16202e">Collegata all'app</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="ReportFamiglie.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid #5a6474; font-size: 15px; font-weight: 700; text-decoration: none">Invia report ai referenti</a>
+        <a href="#esame" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Fissa esame di teoria</a>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; align-items: start">
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <section aria-labelledby="ana-h" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <h2 id="ana-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Anagrafica</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; font-size: 14px; line-height: 20px">
+            <div><dt style="font-size: 12px; color: #5a6474">Data di nascita</dt><dd style="margin: 0; font-weight: 600">[DATA DI NASCITA]</dd></div>
+            <div><dt style="font-size: 12px; color: #5a6474">Codice fiscale</dt><dd style="margin: 0; font-weight: 600">[CODICE FISCALE]</dd></div>
+            <div><dt style="font-size: 12px; color: #5a6474">Residenza</dt><dd style="margin: 0; font-weight: 600">[INDIRIZZO]</dd></div>
+            <div><dt style="font-size: 12px; color: #5a6474">Patenti già possedute</dt><dd style="margin: 0; font-weight: 600">AM</dd></div>
+            <div><dt style="font-size: 12px; color: #5a6474">Iscritta dal</dt><dd style="margin: 0; font-weight: 600">03/09/2026</dd></div>
+            <div><dt style="font-size: 12px; color: #5a6474">Tipo di iscrizione</dt><dd style="margin: 0; font-weight: 600">Percorso completo</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="ref-h" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+            <h2 id="ref-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Referenti autorizzati</h2>
+            <a href="#nuovo-ref" style="display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-size: 14px; font-weight: 700">Aggiungi</a>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background: #f7f6f2">
+            <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Laura Rossi</span><span style="font-size: 13px; color: #5a6474">Riceve i report · delega firmata il 03/09</span></span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background: #f7f6f2">
+            <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 700">Paolo Rossi</span><span style="font-size: 13px; color: #5a6474">Riceve i report · delega firmata il 03/09</span></span>
+          </div>
+          <span style="font-size: 12px; line-height: 16px; color: #5a6474">I referenti li inserisce solo la segreteria, con un documento a supporto. Al compimento dei 18 anni l'accesso passa all'allieva.</span>
+        </section>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 16px">
+        <section aria-labelledby="perc-h" style="display: flex; flex-direction: column; gap: 12px; padding: 18px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px">
+            <h2 id="perc-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Percorso nell'app</h2>
+            <span style="font-size: 12px; color: #9aa6b8">Aggiornato oggi</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px; color: #c8f03c">88</span><span style="font-size: 12px; color: #9aa6b8">preparazione</span></span>
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px">21<span style="color: #9aa6b8; font-size: 24px">/25</span></span><span style="font-size: 12px; color: #9aa6b8">capitoli</span></span>
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px">9<span style="color: #9aa6b8; font-size: 24px">/12</span></span><span style="font-size: 12px; color: #9aa6b8">simulazioni promosse</span></span>
+          </div>
+          <span style="font-size: 13px; line-height: 18px; color: #f7f6f2">Punti deboli: precedenze, distanza di sicurezza</span>
+        </section>
+
+        <section aria-labelledby="doc-h" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <h2 id="doc-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Scadenze e documenti</h2>
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Visita medica</span><span style="font-weight: 700; color: #1e7b45">Idonea · con lenti</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Foglio rosa</span><span style="font-weight: 700; color: #5a6474">Dopo l'esame di teoria</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Carta d'identità</span><span style="font-weight: 700">Valida fino al 2029</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px"><span>Codice fiscale, foto tessera</span><span style="font-weight: 700; color: #1e7b45">Caricati</span></div>
+        </section>
+
+        <section aria-labelledby="sto-h" style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <h2 id="sto-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Ultime attività</h2>
+          <sc-for list="{{log}}" as="l" hint-placeholder-count="4">
+            <div style="display: flex; gap: 12px; font-size: 14px; line-height: 20px">
+              <span style="width: 48px; flex-shrink: 0; color: #5a6474; font-weight: 600">{{l.d}}</span>
+              <span>{{l.t}}</span>
+            </div>
+          </sc-for>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  return {
+    log: [
+      { d: '10/10', t: 'Simulazione d’esame promossa con 2 errori' },
+      { d: '08/10', t: 'Report settimanale inviato a Laura Rossi' },
+      { d: '05/10', t: 'Completato il capitolo 21 · Livello oro' },
+      { d: '03/10', t: 'Esito visita medica registrato' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

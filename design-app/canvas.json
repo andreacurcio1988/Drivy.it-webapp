@@ -1,0 +1,523 @@
+{
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-10-10T10:55:00Z"
+  },
+  "title": "App studente – prime schermate",
+  "launch": {
+    "view": "canvas"
+  },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Home",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Percorso.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Percorso teoria",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Capitolo.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Capitolo",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Quiz.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Domanda quiz",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Risultato.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Risultato mini quiz",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "RipassoRapido.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Ripasso rapido",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Benvenuto.dc.html": {
+      "x": 0,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Benvenuto",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Registrazione.dc.html": {
+      "x": 940,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Registrazione",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "SceltaPatente.dc.html": {
+      "x": 1410,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Scelta patente",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Autoscuola.dc.html": {
+      "x": 1880,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Autoscuola sì o no",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "SceltaArgomenti.dc.html": {
+      "x": 0,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Quiz per argomento",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Simulazione.dc.html": {
+      "x": 470,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Simulazione d'esame",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "EsitoSimulazione.dc.html": {
+      "x": 940,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Esito simulazione",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "RipassoErrori.dc.html": {
+      "x": 1410,
+      "y": 2528,
+      "w": 390,
+      "h": 844,
+      "title": "Ripasso errori",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Profilo.dc.html": {
+      "x": 0,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Profilo",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Impostazioni.dc.html": {
+      "x": 470,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Impostazioni e privacy",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Abbonamento.dc.html": {
+      "x": 940,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Abbonamento",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Isee.dc.html": {
+      "x": 1410,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Accesso gratuito ISEE",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Statistiche.dc.html": {
+      "x": 1880,
+      "y": 3792,
+      "w": 390,
+      "h": 844,
+      "title": "Statistiche",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Bussola.dc.html": {
+      "x": 0,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Bussola del privatista",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "SceltaAutoscuola.dc.html": {
+      "x": 470,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Scegli l'autoscuola",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "SchedaAutoscuola.dc.html": {
+      "x": 940,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Scheda autoscuola",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "ScontoXp.dc.html": {
+      "x": 1410,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Sconto con gli XP",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Recensione.dc.html": {
+      "x": 1880,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Lascia una recensione",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "PassoBussola.dc.html": {
+      "x": 2350,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Bussola: guida al passo",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Collegamento.dc.html": {
+      "x": 0,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Collegati all'autoscuola",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "CalendarioGuide.dc.html": {
+      "x": 470,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Calendario guide",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "ValutazioneGuida.dc.html": {
+      "x": 940,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Com'è andata la guida",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Chat.dc.html": {
+      "x": 1410,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Chat istruttore",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Documenti.dc.html": {
+      "x": 1880,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Documenti e scadenze",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "SegnalaProblema.dc.html": {
+      "x": 2350,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Segnala un problema",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "ConfermaVerbale.dc.html": {
+      "x": 2820,
+      "y": 6320,
+      "w": 390,
+      "h": 844,
+      "title": "Conferma il verbale",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Accompagnatore.dc.html": {
+      "x": 2820,
+      "y": 5056,
+      "w": 390,
+      "h": 844,
+      "title": "Controlla l'accompagnatore",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "LaMiaPatente.dc.html": {
+      "x": 0,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "La tua patente",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Rinnovo.dc.html": {
+      "x": 470,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "Rinnovo: da solo o con l'autoscuola",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "PostiVicino.dc.html": {
+      "x": 940,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "Dove fare la visita",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Offerte.dc.html": {
+      "x": 1410,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "Confronta le offerte",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Prenota.dc.html": {
+      "x": 1880,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "Prenota con acconto",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Obiettivo.dc.html": {
+      "x": 470,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "La patente ce l'hai già?",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "DatiPatente.dc.html": {
+      "x": 2350,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Ce l'ho già: dati patente",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "RegistrazioneVeloce.dc.html": {
+      "x": 2820,
+      "y": 1264,
+      "w": 390,
+      "h": 844,
+      "title": "Ce l'ho già: avvisi",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Punti.dc.html": {
+      "x": 2350,
+      "y": 7584,
+      "w": 390,
+      "h": 844,
+      "title": "Punti (facoltativo)",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "Metodo.dc.html": {
+      "x": 0,
+      "y": 8848,
+      "w": 390,
+      "h": 844,
+      "title": "Il metodo in 4 tempi",
+      "is_interactive": true,
+      "radius": 32
+    },
+    "PianoStudio.dc.html": {
+      "x": 470,
+      "y": 8848,
+      "w": 390,
+      "h": 844,
+      "title": "Piano di studio",
+      "is_interactive": true,
+      "radius": 32
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Percorso.dc.html",
+    "Capitolo.dc.html",
+    "Quiz.dc.html",
+    "Risultato.dc.html",
+    "RipassoRapido.dc.html",
+    "Benvenuto.dc.html",
+    "Obiettivo.dc.html",
+    "Registrazione.dc.html",
+    "SceltaPatente.dc.html",
+    "Autoscuola.dc.html",
+    "DatiPatente.dc.html",
+    "RegistrazioneVeloce.dc.html",
+    "SceltaArgomenti.dc.html",
+    "Simulazione.dc.html",
+    "EsitoSimulazione.dc.html",
+    "RipassoErrori.dc.html",
+    "Profilo.dc.html",
+    "Impostazioni.dc.html",
+    "Abbonamento.dc.html",
+    "Isee.dc.html",
+    "Statistiche.dc.html",
+    "Bussola.dc.html",
+    "SceltaAutoscuola.dc.html",
+    "SchedaAutoscuola.dc.html",
+    "ScontoXp.dc.html",
+    "Recensione.dc.html",
+    "PassoBussola.dc.html",
+    "Accompagnatore.dc.html",
+    "Collegamento.dc.html",
+    "CalendarioGuide.dc.html",
+    "ValutazioneGuida.dc.html",
+    "Chat.dc.html",
+    "Documenti.dc.html",
+    "SegnalaProblema.dc.html",
+    "ConfermaVerbale.dc.html",
+    "LaMiaPatente.dc.html",
+    "Rinnovo.dc.html",
+    "PostiVicino.dc.html",
+    "Offerte.dc.html",
+    "Prenota.dc.html",
+    "Punti.dc.html",
+    "Metodo.dc.html",
+    "PianoStudio.dc.html"
+  ],
+  "notes": {
+    "titolo": {
+      "x": 0,
+      "y": -300,
+      "text": "App studente — teoria completa e ripasso rapido",
+      "kind": "title1",
+      "maxW": 2740
+    },
+    "primoaccesso": {
+      "x": 0,
+      "y": 964,
+      "text": "Primo accesso",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "allenamento": {
+      "x": 0,
+      "y": 2228,
+      "text": "Allenamento ed esame",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "profilo": {
+      "x": 0,
+      "y": 3492,
+      "text": "Profilo e abbonamento",
+      "kind": "title1",
+      "maxW": 2270
+    },
+    "privatista": {
+      "x": 0,
+      "y": 4756,
+      "text": "Privatista e scelta dell'autoscuola",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "conscuola": {
+      "x": 0,
+      "y": 6020,
+      "text": "Con la tua autoscuola",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "patentato": {
+      "x": 0,
+      "y": 7284,
+      "text": "Ho già la patente — scadenze e pratiche",
+      "kind": "title1",
+      "maxW": 2740
+    },
+    "metodo": {
+      "x": 0,
+      "y": 8548,
+      "text": "Metodo di studio — 4 tempi e piano giornaliero",
+      "kind": "title1",
+      "maxW": 860
+    }
+  },
+  "designSystems": [
+    {
+      "title": "Patente App",
+      "namespace": "patenteapp",
+      "artifact": "https://claude.ai/artifact/3D2zEiz7J22EbVGG9zHzne",
+      "version": "1791629344-bf92",
+      "copiedAt": "2026-10-10T10:55:00Z"
+    }
+  ]
+}

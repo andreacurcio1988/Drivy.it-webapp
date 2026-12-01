@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Simulazione d'esame</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Main.dc.html" aria-label="Esci dalla simulazione" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </a>
+      <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Simulazione · patente B</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px; color: #16202e" role="timer" aria-label="Tempo rimasto 14 minuti e 32 secondi">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9.5 3h5"/></svg>
+        14:32
+      </span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 8px 4px" role="img" aria-label="Domanda 12 di 30, 11 risposte date">
+      <sc-for list="{{cells}}" as="c" hint-placeholder-count="30">
+        <span style="{{c.style}}"></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px">
+    <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Domanda 12 di 30</span>
+    <div style="display: flex; justify-content: center; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <svg width="176" height="155" viewBox="0 0 120 106" role="img" aria-label="Segnale triangolare con bordo rosso e una curva verso destra">
+        <path d="M60 6L114 100H6z" fill="#c8102e" stroke="#c8102e" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M60 24L98 90H22z" fill="#ffffff"/>
+        <path d="M52 84V62c0-8 4-12 12-14" fill="none" stroke="#16202e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 41l9 6-9 6" fill="none" stroke="#16202e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <p style="margin: 0; font-size: 19px; line-height: 27px; font-weight: 600">Il segnale raffigurato preannuncia una curva pericolosa a destra.</p>
+    <span style="font-size: 13px; line-height: 18px; color: #5a6474">Come all'esame: vedrai le risposte giuste solo alla fine.</span>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px" role="radiogroup" aria-label="Risposta">
+      <button type="button" role="radio" aria-checked="{{veroChecked}}" aria-label="Vero" onClick="{{pickVero}}" style="{{veroStyle}}">V</button>
+      <button type="button" role="radio" aria-checked="{{falsoChecked}}" aria-label="Falso" onClick="{{pickFalso}}" style="{{falsoStyle}}">F</button>
+    </div>
+    <div style="display: flex; gap: 12px">
+      <a href="Simulazione.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Precedente</a>
+      <a href="Simulazione.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Successiva</a>
+      <a href="EsitoSimulazione.dc.html" style="flex: 1; display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Consegna</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const ans = (this.state && this.state.ans) || null;
+  const cells = [];
+  for (let i = 0; i < 30; i++) {
+    let s = 'height: 6px; border-radius: 999px; box-sizing: border-box; ';
+    if (i === 11) { s += 'background: #c8f03c; border: 1px solid #16202e;'; }
+    else if (i < 11) { s += 'background: #0e1726;'; }
+    else { s += 'background: #dcdad2;'; }
+    cells.push({ style: s });
+  }
+  const base = 'height: 56px; border-radius: 14px; cursor: pointer; font: 800 24px Figtree, sans-serif; color: #16202e; ';
+  const on = 'background: #eef9c8; border: 2px solid #16202e;';
+  const off = 'background: #ffffff; border: 1px solid #5a6474;';
+  return {
+    cells: cells,
+    veroStyle: base + (ans === 'v' ? on : off),
+    falsoStyle: base + (ans === 'f' ? on : off),
+    veroChecked: ans === 'v' ? 'true' : 'false',
+    falsoChecked: ans === 'f' ? 'true' : 'false',
+    pickVero: () => this.setState({ ans: 'v' }),
+    pickFalso: () => this.setState({ ans: 'f' })
+  };
+}
+}
+</script>
+</body>
+</html>

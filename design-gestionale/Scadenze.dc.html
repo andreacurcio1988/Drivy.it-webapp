@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Segreteria · Scadenze</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Allievi.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Allievi</a>
+      <a href="Scadenze.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Scadenze</a>
+      <a href="#esami" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Esami</a>
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda guide</a>
+      <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Nuovo allievo</a>
+      <a href="ReportFamiglie.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Report famiglie</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">E</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Elena</span><span style="font-size: 12px; color: #9aa6b8">Segreteria</span></span>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Scadenze</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">L'allievo riceve già un promemoria in app. Qui vedi quelle da seguire tu.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px" role="radiogroup" aria-label="Tipo di scadenza">
+        <sc-for list="{{types}}" as="t" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+      <section style="display: flex; flex-direction: column; gap: 8px">
+        <h2 style="{{g.headStyle}}">{{g.title}} · {{g.count}}</h2>
+        <sc-if value="{{g.empty}}" hint-placeholder-val="{{false}}">
+          <span style="padding: 14px 16px; border-radius: 14px; border: 1px dashed #9aa6b8; font-size: 14px; color: #5a6474">Niente da seguire qui.</span>
+        </sc-if>
+        <sc-for list="{{g.items}}" as="i" hint-placeholder-count="2">
+          <div style="{{i.rowStyle}}">
+            <span style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px">
+              <a href="SchedaAllievo.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-size: 15px; line-height: 20px; font-weight: 700; text-decoration: none">{{i.who}}</a>
+              <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{i.kind}}</span>
+            </span>
+            <span style="flex: 1 1 220px; font-size: 14px; line-height: 20px">{{i.detail}}</span>
+            <span style="display: flex; gap: 8px; flex-shrink: 0">
+              <button type="button" onClick="{{i.notify}}" style="{{i.notifyStyle}}">{{i.notifyLabel}}</button>
+              <button type="button" onClick="{{i.done}}" style="height: 44px; padding: 0 16px; border-radius: 14px; background: #ffffff; border: 1px solid #5a6474; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Gestita</button>
+            </span>
+          </div>
+        </sc-for>
+      </section>
+    </sc-for>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const type = st.type || 'all';
+  const done = st.done || {};
+  const sent = st.sent || {};
+  const all = [
+    { id: 1, b: 'late', t: 'med', who: 'Sofia Greco', kind: 'Visita medica', detail: 'Da fare: iscritta da 10 giorni, senza visita non può fare la domanda' },
+    { id: 2, b: 'late', t: 'med', who: 'Tommaso Ferri', kind: 'Visita medica', detail: 'Da fare: iscritto da 12 giorni' },
+    { id: 3, b: 'week', t: 'esame', who: 'Elisa Moretti', kind: 'Esame di teoria', detail: 'Prenotato per il 15/10: manca la ricevuta del pagamento' },
+    { id: 4, b: 'month', t: 'fog', who: 'Luca Conti', kind: 'Foglio rosa', detail: 'Scade il 20/10: esame di guida non ancora fissato' },
+    { id: 5, b: 'month', t: 'fog', who: 'Ahmed Karim', kind: 'Foglio rosa', detail: 'Scade il 02/11 · mancano 1 ora di guida obbligatoria' },
+    { id: 6, b: 'month', t: 'doc', who: 'Marco Bianchi', kind: 'Carta d’identità', detail: 'Scade il 31/10: serve valida il giorno dell’esame' }
+  ];
+  const defs = [['late', 'Scadute o in ritardo', '#c2410c'], ['week', 'Entro 7 giorni', '#16202e'], ['month', 'Entro 30 giorni', '#5a6474']];
+  const groups = defs.map(([b, title, color]) => {
+    const items = all.filter((i) => i.b === b && !done[i.id] && (type === 'all' || i.t === type)).map((i) => ({
+      who: i.who, kind: i.kind, detail: i.detail,
+      rowStyle: 'display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 14px 16px; background: #ffffff; border-radius: 14px; ' + (b === 'late' ? 'border: 2px solid #c2410c;' : 'border: 1px solid #dcdad2;'),
+      notifyLabel: sent[i.id] ? 'Avviso inviato' : 'Ricorda in app',
+      notifyStyle: 'height: 44px; padding: 0 16px; border-radius: 14px; font: 700 15px Figtree, sans-serif; cursor: pointer; ' + (sent[i.id] ? 'background: #f7f6f2; border: 1px solid #dcdad2; color: #5a6474;' : 'background: #ffffff; border: 1px solid #5a6474; color: #16202e;'),
+      notify: () => this.setState({ sent: Object.assign({}, sent, { [i.id]: true }) }),
+      done: () => this.setState({ done: Object.assign({}, done, { [i.id]: true }) })
+    }));
+    return { title: title, count: items.length, items: items, empty: items.length === 0, headStyle: 'margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; color: ' + color };
+  });
+  const types = [['all', 'Tutte'], ['med', 'Visite mediche'], ['fog', 'Fogli rosa'], ['esame', 'Esami'], ['doc', 'Documenti']].map(([id, label]) => ({
+    label: label,
+    checked: id === type ? 'true' : 'false',
+    pick: () => this.setState({ type: id }),
+    style: 'height: 44px; padding: 0 14px; border-radius: 999px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; cursor: pointer; font: 700 13px Figtree, sans-serif; ' + (id === type ? 'background-color: #16202e; color: #f7f6f2; box-shadow: inset 0 0 0 1px #16202e;' : 'background-color: #ffffff; color: #16202e; box-shadow: inset 0 0 0 1px #5a6474;')
+  }));
+  return { groups: groups, types: types };
+}
+}
+</script>
+</body>
+</html>

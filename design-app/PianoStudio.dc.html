@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Il tuo piano di studio</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="Metodo.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Il tuo piano di studio</span>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow-y: auto; scrollbar-width: none">
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Quando vuoi fare l'esame?</h1>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px" role="radiogroup" aria-label="Data dell'esame">
+      <sc-for list="{{whens}}" as="w" hint-placeholder-count="4">
+        <button type="button" role="radio" aria-checked="{{w.checked}}" onClick="{{w.pick}}" style="{{w.style}}">{{w.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 17px; line-height: 24px; font-weight: 700">Quanto tempo hai ogni giorno?</span>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px" role="radiogroup" aria-label="Minuti al giorno">
+        <sc-for list="{{mins}}" as="m" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <div role="status" style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+      <span style="{{verdictStyle}}">{{verdict}}</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #9aa6b8">Teoria finita in</span><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 34px; line-height: 34px; color: #c8f03c">{{theoryDays}} gg</span></span>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; line-height: 16px; color: #9aa6b8">Pronto per l'esame in</span><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 34px; line-height: 34px; color: #c8f03c">{{readyDays}} gg</span></span>
+      </div>
+      <span style="font-size: 14px; line-height: 20px">{{advice}}</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      <span style="font-size: 13px; line-height: 18px"><strong>Da privatista?</strong> Ti avvisiamo noi: al 60% della teoria per fare la domanda, a 3 simulazioni promosse di fila per prenotare l'esame, e prima dei 6 mesi dalla domanda.</span>
+    </div>
+    <span style="font-size: 13px; line-height: 18px; color: #5a6474">Stima su 25 capitoli (circa 35 minuti l'uno), 8 simulazioni e 5 minuti di ripasso al giorno. Il piano guarda quanto studi davvero: se fai di più la data si avvicina, se salti giorni si allontana.</span>
+  </div>
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Salva il piano · {{m}} min al giorno</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const when = st.when || 60;
+  const m = st.m || 30;
+  const chip = (on) => 'height: 44px; border-radius: 8px; cursor: pointer; font: 700 14px Figtree, sans-serif; color: #16202e; ' + (on ? 'background: #eef9c8; border: 2px solid #16202e;' : 'background: #ffffff; border: 1px solid #5a6474;');
+  const whens = [[30, 'Tra 1 mese'], [60, 'Tra 2 mesi'], [90, 'Tra 3 mesi'], [0, 'Non lo so ancora']].map(([v, label]) => ({ label: label, checked: v === when ? 'true' : 'false', pick: () => this.setState({ when: v }), style: chip(v === when) }));
+  const mins = [15, 30, 45, 60].map((v) => ({ label: v + ' min', checked: v === m ? 'true' : 'false', pick: () => this.setState({ m: v }), style: chip(v === m) }));
+  const theoryMin = 25 * 34;
+  const simMin = 8 * 20;
+  const theoryDays = Math.ceil(theoryMin / Math.max(1, m - 5));
+  const readyDays = theoryDays + Math.ceil(simMin / Math.max(1, m - 5));
+  let verdict, advice, ok;
+  if (!when) { ok = true; verdict = 'Nessuna fretta'; advice = 'Con ' + m + ' minuti al giorno sei pronto in circa ' + Math.round(readyDays / 7) + ' settimane. Quando prenoti l’esame, aggiorna la data.'; }
+  else if (readyDays <= when * 0.85) { ok = true; verdict = '✓ Ce la fai con calma'; advice = 'Ti restano circa ' + (when - readyDays) + ' giorni di margine per ripassare e fare altre simulazioni.'; }
+  else if (readyDays <= when) { ok = true; verdict = '✓ Ce la fai, ma senza saltare giorni'; advice = 'Il margine è stretto: se puoi, aggiungi 5 minuti al giorno.'; }
+  else { ok = false; const need = Math.ceil((theoryMin + simMin) / when) + 5; verdict = '! Così non arrivi in tempo'; advice = 'Ti servono almeno ' + need + ' minuti al giorno, oppure sposta l’esame più avanti.'; }
+  return {
+    whens: whens, mins: mins, m: m, theoryDays: theoryDays, readyDays: readyDays, verdict: verdict, advice: advice,
+    verdictStyle: 'font-size: 17px; line-height: 22px; font-weight: 800; color: ' + (ok ? '#c8f03c' : '#ffb38a')
+  };
+}
+}
+</script>
+</body>
+</html>

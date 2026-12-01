@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Ripasso rapido</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Main.dc.html" aria-label="Chiudi il ripasso" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </a>
+      <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Ripasso del giorno · obiettivo 5 min</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px; color: #16202e">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 3 4 5 4 9a4 4 0 0 1-8 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 0-8z"/></svg>
+        6
+      </span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px" role="img" aria-label="Domanda 5 di 8">
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #0e1726"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #0e1726"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #0e1726"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #0e1726"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #c8f03c; border: 1px solid #16202e"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #dcdad2"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #dcdad2"></span>
+        <span style="height: 6px; border-radius: 999px; box-sizing: border-box; background: #dcdad2"></span>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+      <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Sbagliata 3 giorni fa · riproviamo</span>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; background: #ffffff; border: 1px solid #dcdad2">
+        <span style="width: 10px; height: 10px; border-radius: 999px; background: #b08d57" aria-hidden="true"></span>
+        Segnali di pericolo · Bronzo
+      </span>
+    </div>
+
+    <div style="display: flex; justify-content: center; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <svg width="176" height="155" viewBox="0 0 120 106" role="img" aria-label="Segnale triangolare con bordo rosso e una curva verso destra">
+        <path d="M60 6L114 100H6z" fill="#c8102e" stroke="#c8102e" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M60 24L98 90H22z" fill="#ffffff"/>
+        <path d="M52 84V62c0-8 4-12 12-14" fill="none" stroke="#16202e" stroke-width="6" stroke-linecap="round"/>
+        <path d="M60 41l9 6-9 6" fill="none" stroke="#16202e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <p style="margin: 0; font-size: 19px; line-height: 27px; font-weight: 600">Il segnale raffigurato preannuncia una curva pericolosa a sinistra.</p>
+
+    <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+      <div style="{{boxStyle}}" role="status">
+        <span style="{{verdictStyle}}">{{verdict}}</span>
+        <p style="margin: 0; font-size: 15px; line-height: 22px">La curva è a destra: guarda sempre da che parte piega la freccia nel triangolo.</p>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+          {{nextTime}}
+        </span>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2">
+    <sc-if value="{{notAnswered}}" hint-placeholder-val="{{true}}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <button type="button" aria-label="Vero" onClick="{{pickVero}}" style="height: 56px; border-radius: 14px; border: 1px solid #5a6474; background: #ffffff; color: #16202e; font: 800 24px 'Figtree', sans-serif; cursor: pointer">V</button>
+        <button type="button" aria-label="Falso" onClick="{{pickFalso}}" style="height: 56px; border-radius: 14px; border: 1px solid #5a6474; background: #ffffff; color: #16202e; font: 800 24px 'Figtree', sans-serif; cursor: pointer">F</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+      <button type="button" onClick="{{reset}}" style="width: 100%; height: 52px; border-radius: 14px; border: 1px solid #16202e; background: #c8f03c; color: #16202e; font: 700 15px 'Figtree', sans-serif; cursor: pointer">Continua</button>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const a = (this.state && this.state.a) || null;
+  const answered = a !== null;
+  const right = a === 'f';
+  return {
+    answered: answered,
+    notAnswered: !answered,
+    verdict: right ? 'Corretta · +10 XP' : 'Sbagliata · la risposta è Falso',
+    verdictStyle: 'font-size: 15px; line-height: 20px; font-weight: 700; color: ' + (right ? '#1e7b45' : '#c2410c'),
+    boxStyle: 'display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: #ffffff; border: 2px solid ' + (right ? '#1e7b45' : '#c2410c'),
+    nextTime: right ? 'Te la riproponiamo tra 7 giorni' : 'Te la riproponiamo domani',
+    pickVero: () => this.setState({ a: 'v' }),
+    pickFalso: () => this.setState({ a: 'f' }),
+    reset: () => this.setState({ a: null })
+  };
+}
+}
+</script>
+</body>
+</html>

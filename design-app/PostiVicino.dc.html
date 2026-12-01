@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Dove fare la visita</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="Rinnovo.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Rinnovo patente B · passo 2</span>
+  </div>
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Dove fare la visita</h1>
+      <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: #5a6474">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Vicino a [TUA ZONA] · cambia
+      </span>
+    </div>
+    <div style="display: flex; flex-shrink: 0; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px; padding: 0 16px" role="radiogroup" aria-label="Tipo di struttura">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button type="button" role="radio" aria-checked="{{f.checked}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{places}}" as="p" hint-placeholder-count="4">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">{{p.kind}}</span>
+            <span style="font-size: 17px; line-height: 24px; font-weight: 700">{{p.name}}</span>
+          </span>
+          <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px; white-space: nowrap; flex-shrink: 0">{{p.km}}</span>
+        </span>
+        <span style="{{p.openStyle}}">{{p.open}}</span>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{p.hours}} · visita {{p.price}}</span>
+        <span style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+          <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{p.verified}}</span>
+          <a href="#segnala" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; line-height: 18px; font-weight: 700">Orario sbagliato?</a>
+        </span>
+      </div>
+    </sc-for>
+    </div>
+    <span style="font-size: 13px; line-height: 18px; color: #5a6474">Gli orari li aggiornano le strutture e gli utenti. Prima di andare, se puoi, chiama.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const f = st.f || 'all';
+  const filters = [['all', 'Tutti'], ['asl', 'ASL'], ['scuola', 'Autoscuole'], ['studio', 'Studi medici']].map(([id, label]) => ({
+    label: label, checked: id === f ? 'true' : 'false',
+    pick: () => this.setState({ f: id }),
+    style: 'height: 44px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; padding: 0 14px; flex-shrink: 0; border-radius: 999px; cursor: pointer; font: 700 14px Figtree, sans-serif; ' + (id === f ? 'background-color: #16202e; color: #f7f6f2; box-shadow: inset 0 0 0 1px #16202e;' : 'background-color: #ffffff; color: #16202e; box-shadow: inset 0 0 0 1px #5a6474;')
+  }));
+  const all = [
+    { k: 'scuola', kind: 'Autoscuola partner', name: 'Autoscuola Mezzeria', km: '0,8 km', open: true, hours: 'Medico in sede mar e gio 17–19', price: '[€]', verified: 'Aggiornato dalla scuola, 2 giorni fa' },
+    { k: 'asl', kind: 'ASL', name: 'Ufficio medicina legale [ASL]', km: '2,1 km', open: false, hours: 'Lun–ven 8:30–12, su prenotazione', price: '[€]', verified: 'Verificato da 3 utenti, 1 settimana fa' },
+    { k: 'studio', kind: 'Studio medico', name: 'Studio [NOME MEDICO]', km: '2,6 km', open: true, hours: 'Lun, mer, ven 15–18', price: '[€]', verified: 'Aggiornato dallo studio, ieri' },
+    { k: 'asl', kind: 'Punto ACI', name: 'Delegazione ACI [CITTÀ]', km: '3,4 km', open: true, hours: 'Lun–sab 9–12:30', price: '[€]', verified: 'Verificato da 1 utente, 3 settimane fa' }
+  ];
+  const places = all.filter((p) => f === 'all' || p.k === f).map((p) => Object.assign({}, p, {
+    open: p.open ? '● Aperto ora' : '○ Chiuso ora · apre domani 8:30',
+    openStyle: 'font-size: 13px; line-height: 18px; font-weight: 700; color: ' + (p.open ? '#1e7b45' : '#c2410c')
+  }));
+  return { filters: filters, places: places };
+}
+}
+</script>
+</body>
+</html>

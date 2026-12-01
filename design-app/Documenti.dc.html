@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Documenti e scadenze</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; align-items: center; gap: 8px; padding: 20px 16px 0">
+    <a href="Profilo.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px; overflow: hidden">
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Documenti e scadenze</h1>
+
+    <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #ffffff; border: 2px solid #c2410c">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; line-height: 20px; font-weight: 700; color: #c2410c">Carta d'identità in scadenza</span>
+        <span style="font-size: 13px; line-height: 18px">Scade tra 20 giorni. Serve valida il giorno dell'esame: rinnovala e carica quella nuova.</span>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Scadenze del percorso</h2>
+      <sc-for list="{{deadlines}}" as="d" hint-placeholder-count="3">
+        <div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; line-height: 20px; font-weight: 700">{{d.name}}</span>
+            <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{d.detail}}</span>
+          </span>
+          <span style="{{d.badgeStyle}}"><sc-if value="{{d.badgeOk}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{d.badgeKo}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/></svg></sc-if>{{d.badge}}</span>
+        </div>
+      </sc-for>
+      <span style="font-size: 13px; line-height: 18px; color: #5a6474">Del certificato medico vedi solo l'esito: nessun dettaglio sanitario è salvato nell'app.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">I tuoi documenti</h2>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{docs}}" as="f" hint-placeholder-count="3">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; align-items: flex-start">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>
+            <span style="font-size: 13px; line-height: 17px; font-weight: 700">{{f.name}}</span>
+            <span style="font-size: 12px; line-height: 16px; color: #1e7b45; font-weight: 600">Caricato</span>
+          </div>
+        </sc-for>
+      </div>
+      <button type="button" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 52px; border-radius: 14px; border: 2px dashed #5a6474; background: transparent; cursor: pointer; font: 700 15px 'Figtree', sans-serif; color: #16202e">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Carica un documento
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const ok = 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; background: #ffffff; color: #1e7b45; border: 1px solid #1e7b45;';
+  const todo = 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; background: #ffffff; color: #16202e; border: 1px solid #5a6474;';
+  return {
+    deadlines: [
+      { name: 'Foglio rosa', detail: 'Valido fino al 14/03/2027', badge: 'In regola', badgeStyle: ok, badgeOk: true },
+      { name: 'Certificato medico', detail: 'Esito: idoneo', badge: 'In regola', badgeStyle: ok, badgeOk: true },
+      { name: 'Esame di guida', detail: 'La segreteria ti avvisa quando è fissato', badge: 'Da fissare', badgeStyle: todo }
+    ],
+    docs: [{ name: 'Carta d’identità' }, { name: 'Codice fiscale' }, { name: 'Foto tessera' }]
+  };
+}
+}
+</script>
+</body>
+</html>

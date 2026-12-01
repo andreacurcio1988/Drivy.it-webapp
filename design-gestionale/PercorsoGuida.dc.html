@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Istruttore · Percorso della guida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda</a>
+      <a href="PercorsoGuida.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Percorsi delle guide</a>
+      <a href="#allievi" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">I miei allievi</a>
+      <a href="#chat" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Chat</a>
+      <a href="#formazione" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">La mia formazione</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">L</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Luca</span><span style="font-size: 12px; color: #9aa6b8">Istruttore</span></span>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <a href="AgendaIstruttore.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-size: 14px; line-height: 20px; font-weight: 700">← Torna all'agenda</a>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Giovedì 8 ottobre · 17:00–18:00</span>
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Guida extraurbana · Marco Bianchi</h1>
+    </div>
+
+    <div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 2px solid #c2410c">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+      <span style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700; color: #c2410c">Tempo in movimento sotto la soglia</span>
+        <span style="font-size: 14px; line-height: 20px">18 minuti di guida su 60: la soglia è [SOGLIA]%. Decidi tu se vale come guida; il titolare vede la scelta.</span>
+      </span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-label="Mappa del percorso" style="flex: 1.6 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <svg viewBox="0 0 720 420" style="width: 100%; height: auto; display: block; border-radius: 8px; background: #eceae3" role="img" aria-label="Mappa schematica: partenza in città, tratto extraurbano sulla statale con un lungo fermo in coda, rientro in città">
+          <g fill="none" stroke="#ffffff" stroke-linecap="round">
+            <path d="M0 330 H720" stroke-width="14"/>
+            <path d="M120 0 V420" stroke-width="10"/>
+            <path d="M0 120 C200 140 380 60 720 90" stroke-width="16"/>
+            <path d="M420 0 L560 420" stroke-width="10"/>
+            <path d="M0 230 H300" stroke-width="8"/>
+          </g>
+          <rect x="40" y="250" width="180" height="140" rx="10" fill="#dcdad2"/>
+          <text x="56" y="276" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#5a6474">Centro</text>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M90 360 L120 330 L120 230 L120 128" stroke="#0e1726" stroke-width="7"/>
+            <path d="M120 128 C200 140 300 100 380 92" stroke="#0e1726" stroke-width="7"/>
+            <path d="M380 92 C440 84 470 86 500 88" stroke="#c2410c" stroke-width="9"/>
+            <path d="M500 88 C560 92 600 96 640 96 L560 420" stroke="#0e1726" stroke-width="7" stroke-dasharray="0"/>
+            <path d="M120 128 C200 140 300 100 380 92" stroke="#c8f03c" stroke-width="2" stroke-dasharray="10 10"/>
+          </g>
+          <circle cx="90" cy="360" r="10" fill="#c8f03c" stroke="#0e1726" stroke-width="3"/>
+          <text x="108" y="384" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#16202e">Partenza e arrivo</text>
+          <rect x="378" y="38" width="196" height="34" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+          <text x="390" y="60" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#c2410c">Fermo in coda · 42 min</text>
+        </svg>
+        <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px">
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 22px; height: 6px; border-radius: 999px; background: #0e1726"></span>Percorso</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 22px; height: 6px; border-radius: 999px; background: #c2410c"></span>Fermo o quasi fermo</span>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: #5a6474">Mappa schematica: nel prodotto vero va una mappa reale. Il percorso si registra solo tra "Inizia guida" e "Fine guida" e si cancella dopo [N] mesi.</span>
+      </section>
+
+      <section aria-labelledby="rie-h" style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+          <h2 id="rie-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Riepilogo</h2>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 36px; line-height: 36px; color: #c8f03c">18 min</span><span style="font-size: 12px; color: #9aa6b8">in movimento</span></span>
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 36px; line-height: 36px">42 min</span><span style="font-size: 12px; color: #9aa6b8">fermo</span></span>
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 36px; line-height: 36px">11 km</span><span style="font-size: 12px; color: #9aa6b8">percorsi</span></span>
+            <span style="display: flex; flex-direction: column"><span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 36px; line-height: 36px">38</span><span style="font-size: 12px; color: #9aa6b8">km/h di media in moto</span></span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <span style="font-size: 15px; font-weight: 700">Tipi di strada</span>
+          <sc-for list="{{roads}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 14px">
+              <span style="width: 92px; flex-shrink: 0">{{r.name}}</span>
+              <span style="flex-grow: 1; height: 8px; border-radius: 999px; background: #f7f6f2; border: 1px solid #dcdad2; box-sizing: border-box; display: block"><span style="{{r.bar}}"></span></span>
+              <strong style="width: 48px; text-align: right">{{r.km}} km</strong>
+            </div>
+          </sc-for>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <span style="font-size: 15px; font-weight: 700">Come conti questa guida?</span>
+          <div style="display: flex; flex-direction: column; gap: 8px" role="radiogroup" aria-label="Esito della guida">
+            <sc-for list="{{choices}}" as="c" hint-placeholder-count="2">
+              <button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="{{c.style}}">
+                <span style="font-size: 15px; font-weight: 700">{{c.title}}</span>
+                <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{c.note}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const pick = (this.state && this.state.pick) || 'credit';
+  const roads = [['Città', 3], ['Extraurbana', 8], ['Autostrada', 0]].map(([name, km]) => ({
+    name: name, km: km,
+    bar: 'display: block; height: 6px; border-radius: 999px; background: #16202e; width: ' + Math.round(km / 11 * 100) + '%'
+  }));
+  const opts = [
+    { id: 'credit', title: 'Non effettiva: restituisci il credito', note: 'L’allievo riavrà la guida. Non conta per le ore obbligatorie.' },
+    { id: 'valid', title: 'Valida comunque', note: 'Conta come guida. Aggiungi una nota per l’allievo e il titolare.' }
+  ];
+  const choices = opts.map((o) => ({
+    title: o.title, note: o.note,
+    checked: o.id === pick ? 'true' : 'false',
+    pick: () => this.setState({ pick: o.id }),
+    style: 'display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; cursor: pointer; font-family: Figtree, sans-serif; color: #16202e; text-align: left; width: 100%; box-sizing: border-box; ' + (o.id === pick ? 'background: #eef9c8; border: 2px solid #16202e;' : 'background: #ffffff; border: 1px solid #dcdad2;')
+  }));
+  return { roads: roads, choices: choices };
+}
+}
+</script>
+</body>
+</html>

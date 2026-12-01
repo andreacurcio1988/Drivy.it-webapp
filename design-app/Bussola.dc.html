@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Bussola del privatista</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="background: #0e1726; color: #f7f6f2; padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 8px">
+    <a href="Profilo.dc.html" aria-label="Indietro" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f7f6f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9aa6b8">{{label}}</span>
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">La tua bussola</h1>
+      </div>
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px; color: #c8f03c">{{doneN}}<span style="color: #9aa6b8">/{{total}}</span></span>
+    </div>
+    <div style="display: flex; gap: 8px; margin-top: 8px" role="radiogroup" aria-label="Quale patente">
+      <sc-for list="{{kinds}}" as="k" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="{{k.style}}">{{k.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 15px; line-height: 22px; color: #9aa6b8">{{intro}}</span>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px; padding: 16px; overflow-y: auto; scrollbar-width: none">
+    <sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+      <div style="display: flex; gap: 12px">
+        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0; width: 32px">
+          <span style="{{s.dotStyle}}">
+            <sc-if value="{{s.done}}" hint-placeholder-val="{{false}}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </sc-if>
+            <sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}">{{s.n}}</sc-if>
+          </span>
+          <span style="{{s.lineStyle}}"></span>
+        </div>
+        <button type="button" onClick="{{s.open}}" aria-expanded="{{s.expanded}}" style="{{s.cardStyle}}">
+          <span style="display: flex; flex-direction: column; gap: 2px; text-align: left">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">{{s.status}}</span>
+            <span style="font-size: 15px; line-height: 20px; font-weight: 700">{{s.title}}</span>
+          </span>
+          <sc-if value="{{s.isOpen}}" hint-placeholder-val="{{false}}">
+            <span style="display: flex; flex-direction: column; gap: 10px; text-align: left; padding-top: 4px">
+              <span style="font-size: 14px; line-height: 20px">{{s.body}}</span>
+              <sc-if value="{{s.hasLink}}" hint-placeholder-val="{{false}}">
+                <a href="{{s.href}}" style="display: inline-flex; align-self: flex-start; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 14px; font-weight: 700; text-decoration: none">{{s.linkLabel}}</a>
+              </sc-if>
+              <a href="PassoBussola.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; font-size: 14px; line-height: 20px; font-weight: 700">Guida passo passo: cosa fare, cosa portare</a>
+            </span>
+          </sc-if>
+        </button>
+      </div>
+    </sc-for>
+    <span style="font-size: 13px; line-height: 18px; color: #5a6474; padding: 4px 0 0 44px">Regole aggiornate al [DATA] · fonti: Codice della strada, DM MIT 294/2025, circolari della Motorizzazione</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const kind = st.kind || 'B';
+  const sets = {
+    B: {
+      label: 'Patente B da privatista', intro: 'Dal 2026 servono 8 ore di guida in autoscuola prima di esercitarti con un familiare.', now: 3,
+      data: [
+        { title: 'Certificato medico', body: 'Visita da un medico abilitato: vista, udito e salute generale. Vale 3 mesi: fai la domanda entro quel tempo.', link: 'PassoBussola.dc.html', label: 'Cosa portare' },
+        { title: 'Domanda alla Motorizzazione', body: 'Modulo TT2112, marca da bollo e versamenti con PagoPA, foto e documenti. Da qui hai 6 mesi e 2 tentativi per la teoria.' },
+        { title: 'Esame di teoria', body: '30 domande vero/falso in 20 minuti, massimo 3 errori. Arrivaci con 5 simulazioni promosse di fila.', link: 'Simulazione.dc.html', label: 'Fai una simulazione' },
+        { title: 'Foglio rosa', body: 'Arriva dopo la teoria e vale 12 mesi. Dentro questo tempo hai 3 tentativi per l’esame di guida.' },
+        { title: '8 ore di guida in autoscuola', body: 'Obbligatorie anche da privatista, in 4 moduli: veicolo ed emergenze 2 ore, città 3 ore, extraurbana e autostrada 2 ore, notte 1 ora. Massimo 2 ore al giorno.', link: 'SceltaAutoscuola.dc.html', label: 'Scegli un’autoscuola' },
+        { title: 'Certificato delle 8 ore', body: 'L’autoscuola registra le ore fatte. Vale 18 mesi. Solo da qui puoi guidare con un accompagnatore.' },
+        { title: 'Esercitati con un accompagnatore', body: 'Patente B da almeno 10 anni, massimo 65 anni, nessuna sospensione negli ultimi 5 anni. Cartello “P” davanti e dietro.', link: 'Accompagnatore.dc.html', label: 'Controlla chi ti accompagna' },
+        { title: 'Esame di guida', body: 'Non prima di 30 giorni dal foglio rosa. Ti serve un’auto adatta all’esame: molte autoscuole partner la noleggiano.', link: 'SceltaAutoscuola.dc.html', label: 'Auto per l’esame' }
+      ]
+    },
+    AM: {
+      label: 'Patente AM da privatista', intro: 'Il cinquantino e le minicar, da 14 anni. Niente guide obbligatorie.', now: 2,
+      data: [
+        { title: 'Certificato medico', body: 'Visita da un medico abilitato. Vale 3 mesi. Se hai meno di 18 anni serve la firma di un genitore sulla domanda.', link: 'PassoBussola.dc.html', label: 'Cosa portare' },
+        { title: 'Domanda alla Motorizzazione', body: 'Modulo TT2112, marca da bollo e versamenti con PagoPA, foto e documenti.' },
+        { title: 'Esame di teoria', body: 'Quiz sulle regole della strada. Allenati con le simulazioni AM.', link: 'Simulazione.dc.html', label: 'Fai una simulazione' },
+        { title: 'Foglio rosa ed esercitazioni', body: 'Cinquantino: da solo, senza passeggero e solo in zone con poco traffico. Minicar: con un accompagnatore abilitato.' },
+        { title: 'Esame di guida', body: 'Manovre in area chiusa, poi un tratto nel traffico. Casco omologato e ciclomotore in regola con assicurazione e revisione.' }
+      ]
+    },
+    Moto: {
+      label: 'Patente moto da privatista', intro: 'A1, A2 o A: cambia l’età e la moto. Niente guide obbligatorie.', now: 2,
+      data: [
+        { title: 'Scegli la patente giusta', body: 'A1: da 16 anni, fino a 125 cc. A2: da 18 anni, fino a 35 kW. A: da 24 anni, oppure da 20 se hai l’A2 da 2 anni.' },
+        { title: 'Certificato medico', body: 'Visita da un medico abilitato. Vale 3 mesi.', link: 'PassoBussola.dc.html', label: 'Cosa portare' },
+        { title: 'Domanda alla Motorizzazione', body: 'Modulo TT2112, marca da bollo e versamenti con PagoPA. Se hai già la B, il foglio rosa arriva subito.' },
+        { title: 'Esame di teoria', body: 'Solo se non hai già un’altra patente: con la B si salta.', link: 'Simulazione.dc.html', label: 'Fai una simulazione' },
+        { title: 'Foglio rosa ed esercitazioni', body: 'Vale 12 mesi. Ti eserciti da solo, senza passeggero.' },
+        { title: 'Prepara moto, abbigliamento e auto', body: 'Moto adatta alla categoria, in regola. Casco integrale, guanti, giacca con protezioni, paraschiena, protezioni alle ginocchia, scarpe chiuse. E un’auto con conducente per l’esaminatore.', link: 'SceltaAutoscuola.dc.html', label: 'Pacchetto esame dalle autoscuole' },
+        { title: 'Esame di guida', body: 'In 3 fasi: domande sulla moto, due percorsi tra i coni (slalom, frenata, ostacolo), poi circa 25 minuti nel traffico.' }
+      ]
+    }
+  };
+  const cur = sets[kind];
+  const openId = st.open === undefined ? cur.now : st.open;
+  const data = cur.data;
+  const steps = data.map((s, i) => {
+    const n = i + 1;
+    const done = n < cur.now;
+    const now = n === cur.now;
+    const isOpen = n === openId;
+    return {
+      n: n, title: s.title, body: s.body, done: done, notDone: !done, isOpen: isOpen,
+      expanded: isOpen ? 'true' : 'false',
+      hasLink: !!s.link, href: s.link || '', linkLabel: s.label || '',
+      status: done ? 'Fatto' : (now ? 'Ora tocca a te' : 'Prossimo'),
+      open: () => this.setState({ open: isOpen ? 0 : n }),
+      dotStyle: 'width: 32px; height: 32px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; box-sizing: border-box; ' + (done ? 'background: #c8f03c; border: 2px solid #16202e;' : (now ? 'background: #16202e; color: #c8f03c;' : 'background: #ffffff; border: 2px solid #9aa6b8; color: #5a6474;')),
+      lineStyle: i < data.length - 1 ? 'flex-grow: 1; width: 3px; min-height: 12px; margin: 4px 0; background-image: repeating-linear-gradient(to bottom, #16202e 0 6px, transparent 6px 12px)' : 'display: none',
+      cardStyle: 'flex-grow: 1; display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 14px; cursor: pointer; font-family: Figtree, sans-serif; color: #16202e; box-sizing: border-box; margin-bottom: 4px; ' + (now ? 'background: #eef9c8; border: 1px solid #16202e;' : 'background: #ffffff; border: 1px solid #dcdad2;')
+    };
+  });
+  const kinds = [['B', 'Auto B'], ['AM', 'Motorino AM'], ['Moto', 'Moto A1·A2·A']].map(([id, label]) => ({
+    label: label, checked: id === kind ? 'true' : 'false',
+    pick: () => this.setState({ kind: id, open: undefined }),
+    style: 'height: 44px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; padding: 0 14px; border-radius: 999px; cursor: pointer; font: 700 14px Figtree, sans-serif; ' + (id === kind ? 'background-color: #c8f03c; color: #16202e; box-shadow: inset 0 0 0 1px #c8f03c;' : 'background-color: transparent; color: #f7f6f2; box-shadow: inset 0 0 0 1px #9aa6b8;')
+  }));
+  return { steps: steps, kinds: kinds, label: cur.label, intro: cur.intro, doneN: cur.now - 1, total: data.length };
+}
+}
+</script>
+</body>
+</html>

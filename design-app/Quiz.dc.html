@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Domanda quiz</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 12px">
+    <div style="display: flex; align-items: center; gap: 8px">
+      <a href="Capitolo.dc.html" aria-label="Esci dal quiz" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px; margin-left: -10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </a>
+      <span style="flex-grow: 1; font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Mini quiz · Segnali di precedenza</span>
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px; color: #16202e">4<span style="color: #5a6474">/10</span></span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px" role="img" aria-label="Domanda 4 di 10">
+      <sc-for list="{{segments}}" as="s" hint-placeholder-count="10">
+        <span style="{{s.style}}"></span>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 8px 16px 16px">
+    <div style="display: flex; justify-content: center; padding: 24px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <svg width="176" height="176" viewBox="0 0 72 72" role="img" aria-label="Segnale ottagonale rosso con la scritta STOP">
+        <path d="M23 3h26l20 20v26L49 69H23L3 49V23z" fill="#c8102e"/>
+        <path d="M24.5 7h23L65 24.5v23L47.5 65h-23L7 47.5v-23z" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+        <text x="36" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="18" fill="#ffffff">STOP</text>
+      </svg>
+    </div>
+
+    <p style="margin: 0; font-size: 19px; line-height: 27px; font-weight: 600">Il segnale raffigurato obbliga a fermarsi solo se dagli incroci arrivano altri veicoli.</p>
+
+    <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+      <div style="{{feedbackStyle}}" role="status">
+        <sc-if value="{{isRight}}" hint-placeholder-val="{{true}}">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #1e7b45">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Corretta · +10 XP
+          </span>
+        </sc-if>
+        <sc-if value="{{isWrong}}" hint-placeholder-val="{{false}}">
+          <span style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #c2410c">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            Sbagliata · la risposta è Falso
+          </span>
+        </sc-if>
+        <p style="margin: 0; font-size: 15px; line-height: 22px">Allo STOP ci si ferma sempre alla linea d'arresto, anche quando la strada è libera.</p>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; flex-direction: column; gap: 12px">
+    <sc-if value="{{notAnswered}}" hint-placeholder-val="{{true}}">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <button type="button" aria-label="Vero" onClick="{{pickVero}}" style="height: 56px; border-radius: 14px; border: 1px solid #5a6474; background: #ffffff; color: #16202e; font: 800 24px 'Figtree', sans-serif; cursor: pointer">V</button>
+        <button type="button" aria-label="Falso" onClick="{{pickFalso}}" style="height: 56px; border-radius: 14px; border: 1px solid #5a6474; background: #ffffff; color: #16202e; font: 800 24px 'Figtree', sans-serif; cursor: pointer">F</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{answered}}" hint-placeholder-val="{{false}}">
+      <div style="display: flex; gap: 12px">
+        <button type="button" onClick="{{reset}}" style="height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #5a6474; background: #ffffff; color: #16202e; font: 700 15px 'Figtree', sans-serif; cursor: pointer">Rifai</button>
+        <a href="Risultato.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Avanti</a>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const answer = (this.state && this.state.answer) || null;
+  const answered = answer !== null;
+  const isRight = answer === 'falso';
+  const segments = [];
+  for (let i = 0; i < 10; i++) {
+    const color = i < 3 ? '#0e1726' : (i === 3 ? '#c8f03c' : '#dcdad2');
+    segments.push({ style: 'height: 6px; border-radius: 999px; box-sizing: border-box; background: ' + color + (i === 3 ? '; border: 1px solid #16202e' : '') });
+  }
+  const box = 'display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 14px; background: #ffffff; border: 2px solid ' + (isRight ? '#1e7b45' : '#c2410c');
+  return {
+    segments: segments,
+    answered: answered,
+    notAnswered: !answered,
+    isRight: answered && isRight,
+    isWrong: answered && !isRight,
+    feedbackStyle: box,
+    pickVero: () => this.setState({ answer: 'vero' }),
+    pickFalso: () => this.setState({ answer: 'falso' }),
+    reset: () => this.setState({ answer: null })
+  };
+}
+}
+</script>
+</body>
+</html>

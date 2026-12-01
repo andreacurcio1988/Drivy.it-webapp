@@ -1,0 +1,35 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-10-10T13:22:00Z" },
+  "title": "Gestionale autoscuole",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1000, "title": "Titolare · Panoramica", "expand": "fill", "is_interactive": true },
+    "Allievi.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 1000, "title": "Segreteria · Elenco allievi", "expand": "fill", "is_interactive": true },
+    "SchedaAllievo.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 1000, "title": "Segreteria · Scheda allievo", "expand": "fill", "is_interactive": true },
+    "AgendaIstruttore.dc.html": { "x": 4560, "y": 0, "w": 1440, "h": 1000, "title": "Istruttore · Agenda e allievo", "expand": "fill", "is_interactive": true },
+    "Recensioni.dc.html": { "x": 0, "y": 1420, "w": 1440, "h": 1000, "title": "Titolare · Recensioni", "expand": "fill", "is_interactive": true },
+    "Accessi.dc.html": { "x": 1520, "y": 1420, "w": 1440, "h": 1000, "title": "Titolare · Accessi e delegati", "expand": "fill", "is_interactive": true },
+    "Scadenze.dc.html": { "x": 3040, "y": 1420, "w": 1440, "h": 1000, "title": "Segreteria · Scadenze", "expand": "fill", "is_interactive": true },
+    "ReportFamiglie.dc.html": { "x": 4560, "y": 1420, "w": 1440, "h": 1000, "title": "Segreteria · Report famiglie", "expand": "fill", "is_interactive": true },
+    "Accesso.dc.html": { "x": 0, "y": 2840, "w": 1440, "h": 1000, "title": "Accesso del personale", "expand": "fill", "is_interactive": true },
+    "NuovoAllievo.dc.html": { "x": 1520, "y": 2840, "w": 1440, "h": 1000, "title": "Segreteria · Nuovo allievo", "expand": "fill", "is_interactive": true },
+    "Qualita.dc.html": { "x": 0, "y": 4260, "w": 1440, "h": 1000, "title": "Titolare · Qualità del servizio", "expand": "fill", "is_interactive": true },
+    "Segnalazioni.dc.html": { "x": 1520, "y": 4260, "w": 1440, "h": 1000, "title": "Titolare · Segnalazioni e buoni", "expand": "fill", "is_interactive": true },
+    "PercorsoGuida.dc.html": { "x": 3040, "y": 4260, "w": 1440, "h": 1000, "title": "Istruttore · Percorso della guida", "expand": "fill", "is_interactive": true },
+    "FineGuida.dc.html": { "x": 0, "y": 5680, "w": 390, "h": 844, "title": "Istruttore · Verbale di fine guida (telefono)", "is_interactive": true, "radius": 32 },
+    "Verbale.dc.html": { "x": 470, "y": 5680, "w": 1440, "h": 1000, "title": "Titolare · Verbale, contestazione e modifiche", "expand": "fill", "is_interactive": true }
+  },
+  "order": ["Main.dc.html", "Allievi.dc.html", "SchedaAllievo.dc.html", "AgendaIstruttore.dc.html", "Recensioni.dc.html", "Accessi.dc.html", "Scadenze.dc.html", "ReportFamiglie.dc.html", "Accesso.dc.html", "NuovoAllievo.dc.html", "Qualita.dc.html", "Segnalazioni.dc.html", "PercorsoGuida.dc.html", "FineGuida.dc.html", "Verbale.dc.html"],
+  "notes": {
+    "titolo": { "x": 0, "y": -300, "text": "Gestionale autoscuole — titolare, segreteria, istruttore", "kind": "title1", "maxW": 6000 },
+    "riga2": { "x": 0, "y": 1120, "text": "Recensioni, accessi, scadenze e report alle famiglie", "kind": "title1", "maxW": 6000 },
+    "riga3": { "x": 0, "y": 2540, "text": "Accesso del personale e iscrizione di un nuovo allievo", "kind": "title1", "maxW": 2960 },
+    "riga4": { "x": 0, "y": 3960, "text": "Qualità del servizio, segnalazioni e percorsi delle guide", "kind": "title1", "maxW": 4480 },
+    "riga5": { "x": 0, "y": 5380, "text": "Verbale di guida e contestazioni", "kind": "title1", "maxW": 1910 }
+  },
+  "designSystems": [
+    { "title": "Patente App", "namespace": "patenteapp", "artifact": "https://claude.ai/artifact/3D2zEiz7J22EbVGG9zHzne", "version": "1791629344-bf92", "copiedAt": "2026-10-10T13:22:00Z" }
+  ]
+}

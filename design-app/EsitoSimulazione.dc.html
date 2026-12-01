@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Esito simulazione</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="background: #0e1726; color: #f7f6f2; padding: 20px 16px 20px; display: flex; flex-direction: column; gap: 12px">
+    <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #9aa6b8; letter-spacing: .04em; text-transform: uppercase">Simulazione d'esame · patente B</span>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="{{badgeStyle}}" aria-hidden="true">
+        <sc-if value="{{passed}}" hint-placeholder-val="{{true}}">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </sc-if>
+        <sc-if value="{{failed}}" hint-placeholder-val="{{false}}">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f7f6f2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </sc-if>
+      </span>
+      <h1 style="{{titleStyle}}">{{title}}</h1>
+    </div>
+    <p style="margin: 0; font-size: 17px; line-height: 24px">{{errors}} errori su 30 · massimo consentito 3</p>
+    <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Tempo usato 16 min su 20</span>
+    <div aria-hidden="true" style="display: flex; gap: 24px; overflow: hidden; margin-top: 8px">
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+      <span style="width: 40px; height: 8px; flex-shrink: 0; border-radius: 999px; background: #c8f03c"></span>
+    </div>
+  </div>
+
+  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 24px; padding: 16px; overflow-y: auto; scrollbar-width: none">
+    <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+        <span style="font-size: 17px; line-height: 24px; font-weight: 700">Sei pronto per l'esame?</span>
+        <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; flex-shrink: 0; background: #ffffff; color: #16202e; border: 1px solid #5a6474;">{{readyLabel}}</span>
+      </div>
+      <div style="display: flex; gap: 8px" role="img" aria-label="{{readyAria}}">
+        <sc-for list="{{history}}" as="h" hint-placeholder-count="5">
+          <span style="{{h.style}}">{{h.label}}</span>
+        </sc-for>
+      </div>
+      <span style="font-size: 13px; line-height: 18px; color: #5a6474">Ultime 5 simulazioni. Con 5 promozioni di fila ti consideriamo pronto.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700">Le domande sbagliate</h2>
+      <sc-for list="{{wrong}}" as="w" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+          <span style="font-size: 15px; line-height: 21px; font-weight: 600">{{w.q}}</span>
+          <span style="font-size: 13px; line-height: 18px; color: #5a6474">Hai risposto <strong style="color: #c2410c">{{w.yours}}</strong> · giusta <strong style="color: #1e7b45">{{w.right}}</strong></span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; gap: 12px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid #5a6474; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Home</a>
+    <a href="RipassoErrori.dc.html" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Ripassa gli errori</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"esito":{"editor":"enum","options":["promosso","bocciato"],"default":"promosso"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const passed = (this.props.esito ?? 'promosso') === 'promosso';
+  const allWrong = [
+    { q: 'Il segnale di STOP obbliga a fermarsi solo se arrivano altri veicoli.', yours: 'Vero', right: 'Falso' },
+    { q: 'In autostrada la distanza di sicurezza si può ridurre con il traffico intenso.', yours: 'Vero', right: 'Falso' },
+    { q: 'Il pannello integrativo indica la lunghezza del tratto pericoloso.', yours: 'Falso', right: 'Vero' },
+    { q: 'Con la nebbia fitta si devono accendere gli abbaglianti.', yours: 'Vero', right: 'Falso' },
+    { q: 'La striscia gialla a zig-zag indica una fermata dei mezzi pubblici.', yours: 'Falso', right: 'Vero' }
+  ];
+  const errors = passed ? 2 : 5;
+  const runs = passed ? ['P', 'B', 'P', 'P', 'P'] : ['P', 'B', 'P', 'P', 'B'];
+  const promos = runs.filter((r) => r === 'P').length;
+  const history = runs.map((r) => ({
+    label: r === 'P' ? 'Promosso' : 'Bocciato',
+    style: 'flex: 1; min-width: 0; height: 28px; border-radius: 8px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: #ffffff; ' + (r === 'P' ? 'color: #1e7b45; border: 1px solid #1e7b45;' : 'color: #c2410c; border: 1px solid #c2410c;')
+  }));
+  return {
+    passed: passed,
+    failed: !passed,
+    title: passed ? 'Promosso' : 'Bocciato',
+    errors: errors,
+    titleStyle: 'margin: 0; font-family: Big Shoulders Display, Arial Narrow, sans-serif; font-weight: 800; font-size: 64px; line-height: 58px; text-transform: uppercase; color: ' + (passed ? '#c8f03c' : '#f7f6f2'),
+    badgeStyle: 'width: 52px; height: 52px; border-radius: 999px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: ' + (passed ? '#c8f03c' : '#c2410c'),
+    readyLabel: passed ? 'Quasi pronto' : 'Ancora un po’',
+    readyAria: promos + ' promozioni nelle ultime 5 simulazioni',
+    history: history,
+    wrong: allWrong.slice(0, passed ? 2 : 3)
+  };
+}
+}
+</script>
+</body>
+</html>
