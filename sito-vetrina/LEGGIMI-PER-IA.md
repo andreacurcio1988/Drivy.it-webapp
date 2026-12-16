@@ -12,14 +12,7 @@ La cartella è stata caricata il 28/11/2026 sul ramo `feature/sito-vetrina`, sep
 
 ## Le schermate di app e gestionale
 
-Dall'1/12/2026 nello stesso ramo, accanto a `sito-vetrina/`, ci sono anche le schermate di design degli altri due prodotti:
-
-- `design-app/`: le 44 schermate dell'app per gli studenti, a misura di telefono (390 × 844).
-- `design-gestionale/`: le 15 schermate del gestionale per le autoscuole, a misura di computer (1440 px). `FineGuida` è l'unica da telefono: la usa l'istruttore in macchina.
-
-Sono fatte come le pagine del sito, quindi vale tutto quello che c'è scritto sotto sui `.dc.html` (anche il `support.js` che manca).
-
-Occhio allo stile: app e gestionale hanno ancora i titoli in Big Shoulders maiuscolo, mentre il sito è già passato a Inter Tight. Lo stile comune lo deve ancora decidere Andrea. Fino ad allora da queste schermate prendi la struttura e i testi, non i caratteri dei titoli.
+Dal 16/12/2026 le schermate di app e gestionale non stanno più qui: sono nel ramo `feature/design-app`, nelle cartelle `design-app/` e `design-gestionale/`, con un loro `LEGGIMI-PER-IA.md`. In questo ramo resta solo il sito.
 
 ## Le pagine (`pagine/`)
 
