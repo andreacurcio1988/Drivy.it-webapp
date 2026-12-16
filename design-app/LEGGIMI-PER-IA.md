@@ -8,6 +8,20 @@ Questo file è per chi lavora sulle schermate dell'app e del gestionale, e per l
 
 Il ramo parte da `main`, quindi dentro trovi anche il codice della webapp (`src/`, `public/`). Quello non l'abbiamo toccato. Non unire questo ramo a `main` senza averne parlato con Andrea: ogni push su `main` fa partire la pubblicazione su Firebase.
 
+## Come lavoriamo in due (regola di Andrea e Pietro)
+
+Su `feature/design-app` entra solo quello che hanno visto e approvato tutti e due. Per questo nessuno carica direttamente sul ramo, nemmeno per una modifica piccola.
+
+1. Chi fa una modifica la mette in un ramo a parte, che parte da `feature/design-app` e ha un nome tipo `proposta/esito-simulazione`.
+2. Apre una richiesta di unione (pull request) verso `feature/design-app` e scrive in due righe cosa cambia.
+3. La modifica resta in attesa finché l'altro non la guarda. Se non riesce a vederla in giornata, aspetta: non passa da sola.
+4. L'altro la approva, oppure lascia un commento su cosa non va.
+5. Solo dopo l'approvazione si unisce, e da lì la modifica è definitiva. A unire è una persona, mai l'IA.
+
+Se una modifica cambia una regola del design (colori, caratteri, bottoni, regole del capitolo), va scritta chiaramente nella richiesta e va aggiornato anche `design-system/README.md`, nella stessa richiesta.
+
+Prima di cominciare una modifica nuova, scarica l'ultima versione di `feature/design-app`, così parti da quello che è già stato approvato.
+
 ## Le cartelle
 
 - `design-app/`: 50 schermate dell'app per gli studenti, a misura di telefono (390 × 844).
