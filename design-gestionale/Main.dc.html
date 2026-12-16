@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Titolare · Panoramica</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+.g-main{container-type:inline-size}
+.g-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@container (max-width: 640px){.g-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width: 400px){.g-kpi{grid-template-columns:1fr}}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Panoramica</a>
+      <a href="Allievi.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Allievi</a>
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda guide</a>
+      <a href="#istruttori" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Istruttori</a>
+      <a href="Recensioni.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Recensioni</a>
+      <a href="Qualita.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Qualità del servizio</a>
+      <a href="Segnalazioni.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Segnalazioni e buoni</a>
+      <a href="Accessi.dc.html" style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Accessi e delegati</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">G</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Giorgio</span><span style="font-size: 12px; color: #9aa6b8">Titolare</span></span>
+    </div>
+  </nav>
+
+  <main class="g-main" style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474">Sabato 10 ottobre</span>
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Buongiorno, Giorgio</h1>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="#report" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid #5a6474; font-size: 15px; font-weight: 700; text-decoration: none">Esporta report</a>
+        <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Invita un allievo</a>
+      </div>
+    </div>
+
+    <div class="g-kpi">
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #0e1726; color: #f7f6f2; border-radius: 14px">
+        <span style="font-size: 13px; line-height: 18px; color: #9aa6b8; font-weight: 600">Allievi attivi</span>
+        <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 48px; line-height: 46px; color: #c8f03c">86</span>
+        <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">+9 questo mese</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474; font-weight: 600">Guide questa settimana</span>
+        <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 48px; line-height: 46px">54<span style="color: #5a6474; font-size: 28px">/70</span></span>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">16 posti ancora liberi</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474; font-weight: 600">Teoria superata al primo tentativo</span>
+        <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 48px; line-height: 46px">82%</span>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">31 esami negli ultimi 90 giorni</span>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474; font-weight: 600">Voto medio recensioni</span>
+        <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 48px; line-height: 46px">4,8</span>
+        <span style="font-size: 13px; line-height: 18px; color: #5a6474">48 recensioni verificate</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+      <section aria-labelledby="todo-h" style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <h2 id="todo-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Da gestire</h2>
+        <sc-for list="{{todos}}" as="t" hint-placeholder-count="4">
+          <a href="{{t.href}}" style="display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 8px; background: #f7f6f2; text-decoration: none; color: #16202e">
+            <span style="{{t.dot}}" aria-hidden="true"></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 15px; line-height: 20px; font-weight: 700">{{t.title}}</span>
+              <span style="font-size: 13px; line-height: 18px; color: #5a6474">{{t.note}}</span>
+            </span>
+            <span style="font-size: 13px; font-weight: 700; flex-shrink: 0">{{t.action}}</span>
+          </a>
+        </sc-for>
+      </section>
+
+      <section id="istruttori" aria-labelledby="ist-h" style="flex: 1.4 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+        <h2 id="ist-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Istruttori</h2>
+        <div style="overflow-x: auto">
+          <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px; line-height: 20px">
+            <thead>
+              <tr style="text-align: left; color: #5a6474; font-size: 13px">
+                <th scope="col" style="padding: 12px 8px 12px 0; font-weight: 600">Istruttore</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Allievi</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Guide settimana</th>
+                <th scope="col" style="padding: 12px 8px; font-weight: 600">Promossi pratica</th>
+                <th scope="col" style="padding: 12px 0 12px 8px; font-weight: 600">Formazione periodica</th>
+              </tr>
+            </thead>
+            <tbody>
+              <sc-for list="{{instructors}}" as="i" hint-placeholder-count="3">
+                <tr style="border-top: 1px solid #dcdad2">
+                  <th scope="row" style="padding: 12px 8px 12px 0; text-align: left; font-weight: 700">{{i.name}}</th>
+                  <td style="padding: 12px 8px">{{i.students}}</td>
+                  <td style="padding: 12px 8px">{{i.lessons}}</td>
+                  <td style="padding: 12px 8px">{{i.pass}}</td>
+                  <td style="padding: 12px 0 12px 8px"><span style="{{i.trainStyle}}"><sc-if value="{{i.trainOk}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{i.trainKo}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/></svg></sc-if>{{i.train}}</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <span style="font-size: 12px; line-height: 16px; color: #5a6474">Puoi leggere anche le note degli istruttori, solo per controllare la qualità del lavoro. Gli istruttori lo sanno.</span>
+      </section>
+    </div>
+
+    <section aria-labelledby="prep-h" style="display: flex; flex-direction: column; gap: 12px; padding: 20px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+        <h2 id="prep-h" style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Preparazione teoria degli allievi</h2>
+        <span style="font-size: 13px; color: #5a6474">Dall'indice di preparazione nell'app</span>
+      </div>
+      <div style="display: flex; height: 28px; border-radius: 8px; overflow: hidden; border: 1px solid #16202e" role="img" aria-label="18 pronti, 27 quasi pronti, 41 da seguire">
+        <span style="flex: 18; background: #c8f03c"></span>
+        <span style="flex: 27; background: #eef9c8; border-left: 1px solid #16202e"></span>
+        <span style="flex: 41; background: #ffffff; border-left: 1px solid #16202e"></span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px">
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #c8f03c; border: 1px solid #16202e"></span><strong>18</strong> pronti per l'esame</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #eef9c8; border: 1px solid #16202e"></span><strong>27</strong> quasi pronti</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #ffffff; border: 1px solid #16202e"></span><strong>41</strong> da seguire</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const dot = (c) => 'width: 10px; height: 10px; border-radius: 999px; flex-shrink: 0; background: ' + c;
+  const ok = 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; background: #ffffff; color: #1e7b45; border: 1px solid #1e7b45;';
+  const warn = 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; background: #ffffff; color: #c2410c; border: 1px solid #c2410c;';
+  return {
+    todos: [
+      { title: '5 allievi pronti per l’esame di teoria', note: 'Indice di preparazione sopra 85', action: 'Fissa esami', href: 'Allievi.dc.html', dot: dot('#1e7b45') },
+      { title: '3 fogli rosa in scadenza', note: 'Entro i prossimi 30 giorni', action: 'Vedi', href: 'Allievi.dc.html', dot: dot('#c2410c') },
+      { title: '2 visite mediche da fissare', note: 'Allievi iscritti da più di 7 giorni', action: 'Vedi', href: 'Allievi.dc.html', dot: dot('#c2410c') },
+      { title: '1 richiesta di report da una famiglia', note: 'Segreteria assente: assegnata al delegato', action: 'Apri', href: 'SchedaAllievo.dc.html', dot: dot('#16202e') }
+    ],
+    instructors: [
+      { name: 'Luca', students: 24, lessons: 18, pass: '86%', train: 'In regola', trainStyle: ok, trainOk: true },
+      { name: 'Sara', students: 31, lessons: 22, pass: '91%', train: 'Scade a dicembre', trainStyle: warn, trainKo: true },
+      { name: 'Davide', students: 19, lessons: 14, pass: '79%', train: 'In regola', trainStyle: ok, trainOk: true }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Istruttore · Verbale di fine guida</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+textarea::placeholder{color:#5a6474}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="background: #0e1726; color: #f7f6f2; padding: 20px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 13px; font-weight: 600; color: #9aa6b8">Verbale di fine guida · Marco Bianchi</span>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 32px; line-height: 32px">17:02 – 18:01</span>
+      <span style="font-size: 13px; color: #c8f03c; font-weight: 700">Orari registrati</span>
+    </div>
+  </div>
+
+  <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; padding: 14px 16px; overflow: hidden">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 700">Traffico durante la guida</span>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px" role="radiogroup" aria-label="Traffico">
+          <sc-for list="{{traffic}}" as="t" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{t.checked}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+          </sc-for>
+        </div>
+        <sc-if value="{{isQueue}}" hint-placeholder-val="{{true}}">
+          <span style="font-size: 12px; line-height: 16px; color: #c2410c; font-weight: 600">Con "coda forte" indica sotto quanti minuti di guida effettiva ci sono stati.</span>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="fg-min" style="font-size: 13px; font-weight: 700">Minuti di guida effettiva</label>
+        <input id="fg-min" type="text" inputmode="numeric" value="20" style="height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 700 17px 'Figtree', sans-serif; color: #16202e; box-sizing: border-box">
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 700">Strade percorse</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{roads}}" as="r" hint-placeholder-count="4">
+            <button type="button" role="checkbox" aria-checked="{{r.checked}}" onClick="{{r.toggle}}" style="{{r.style}}">{{r.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 13px; font-weight: 700">Vale come ora di guida?</span>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px" role="radiogroup" aria-label="Guida valida">
+          <button type="button" role="radio" aria-checked="{{validYes}}" onClick="{{setValid}}" style="{{validStyle}}">Sì</button>
+          <button type="button" role="radio" aria-checked="{{validNo}}" onClick="{{setInvalid}}" style="{{invalidStyle}}">No, restituisci credito</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="fg-note" style="font-size: 13px; font-weight: 700">Note</label>
+        <textarea id="fg-note" rows="2" placeholder="Cosa è successo, su cosa lavorare" style="padding: 10px 12px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 400 14px/20px 'Figtree', sans-serif; color: #16202e; resize: none; box-sizing: border-box"></textarea>
+      </div>
+      <span style="font-size: 12px; line-height: 16px; color: #5a6474">Le competenze esercitate le valuti nella scheda dell'allievo. Meteo e guida notturna li registra l'app.</span>
+    </div>
+    <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; flex-direction: column; gap: 8px">
+      <button type="button" onClick="{{send}}" style="height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font: 700 15px 'Figtree', sans-serif; color: #16202e; cursor: pointer">Firma e invia all'allievo</button>
+      <span style="text-align: center; font-size: 12px; line-height: 16px; color: #5a6474">Dopo l'invio non è più modificabile da te.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 16px 24px" role="status">
+      <span style="width: 60px; height: 60px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      </span>
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Verbale firmato e bloccato</h1>
+      <p style="margin: 0; font-size: 15px; line-height: 22px">Inviato a Marco. Ha 48 ore per confermarlo o contestarlo; poi diventa definitivo.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: #5a6474">Copia anche ai referenti, solo se l'allievo è minorenne.</p>
+      <a href="Verbale.dc.html" style="font-size: 14px; font-weight: 700">Vedi il verbale</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+  const st = this.state || {};
+  const tr = st.tr || 'queue';
+  const valid = st.valid ?? false;
+  const rd = st.rd || { ext: true };
+  const sent = !!st.sent;
+  const chip = (on) => 'min-height: 44px; padding: 0 10px; border-radius: 14px; cursor: pointer; font: 700 13px Figtree, sans-serif; color: #16202e; ' + (on ? 'background: #eef9c8; border: 2px solid #16202e;' : 'background: #ffffff; border: 1px solid #5a6474;');
+  const traffic = [['norm', 'Normale'], ['slow', 'Rallentato'], ['queue', 'Coda forte']].map(([id, label]) => ({ label: label, checked: id === tr ? 'true' : 'false', pick: () => this.setState({ tr: id }), style: chip(id === tr) }));
+  const roads = [['city', 'Città'], ['ext', 'Extraurbana'], ['hw', 'Autostrada'], ['park', 'Manovre']].map(([id, label]) => {
+    const on = !!rd[id];
+    return { label: label, checked: on ? 'true' : 'false', toggle: () => this.setState({ rd: Object.assign({}, rd, { [id]: !on }) }), style: chip(on) };
+  });
+  return {
+    traffic: traffic, roads: roads, isQueue: tr === 'queue',
+    validYes: valid ? 'true' : 'false', validNo: valid ? 'false' : 'true',
+    validStyle: chip(valid), invalidStyle: chip(!valid),
+    setValid: () => this.setState({ valid: true }),
+    setInvalid: () => this.setState({ valid: false }),
+    sent: sent, notSent: !sent,
+    send: () => this.setState({ sent: true })
+  };
+}
+}
+</script>
+</body>
+</html>

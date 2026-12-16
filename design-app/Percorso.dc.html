@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Percorso teoria</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#16202e}a:hover{color:#0e1726}
+.slot{position:relative;display:inline-block;width:.8em;height:.8em;vertical-align:-.08em;margin-left:.2em;perspective:400px}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+@media (prefers-reduced-motion: reduce){.slot span{transition:none!important}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@media (prefers-reduced-motion: no-preference){.now-sign svg{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 90%}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <h1 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.03em">Teoria<span class="slot" aria-hidden="true"><sc-for list="{{slotA}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span></h1>
+      <button type="button" role="switch" aria-checked="false" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; font: 600 13px 'Figtree', sans-serif; color: #5a6474">
+        Modalità libera
+        <span style="width: 52px; height: 32px; border-radius: 999px; background: #ffffff; border: 1px solid #5a6474; display: flex; align-items: center; justify-content: flex-start; padding: 3px; box-sizing: border-box; flex-shrink: 0">
+          <span style="width: 24px; height: 24px; border-radius: 999px; background: #5a6474; display: block"></span>
+        </span>
+      </button>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 16px; background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; padding: 16px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 40px; line-height: 40px">4<span style="color: #5a6474">/24</span></span>
+      <div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+        <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitoli completati · patente B · 340 XP</span>
+        <div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px" role="img" aria-label="4 capitoli completati su 24">
+          <span style="height: 6px; border-radius: 999px; background: #0e1726"></span>
+          <span style="height: 6px; border-radius: 999px; background: linear-gradient(to right, #0e1726 0 67%, #dcdad2 67% 100%)"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+          <span style="height: 6px; border-radius: 999px; background: #dcdad2"></span>
+        </div>
+      </div>
+    </div>
+    <a href="IntroTeoria.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 12px 6px 6px; border-radius: 14px; background: #0e1726; color: #f7f6f2; text-decoration: none">
+      <svg width="48" height="40" viewBox="0 0 122 92" aria-hidden="true" style="flex-shrink: 0"><path d="M12 74 V60 Q12 49 25 48 L38 28 Q42 22 50 22 H72 Q80 22 84 28 L97 48 Q110 49 110 60 V74 Z" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M42 47 L50 32 H72 L80 47 Z" fill="#ffffff" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><circle class="eye" cx="55" cy="40" r="3.6" fill="#16202e"/><circle class="eye" cx="67" cy="40" r="3.6" fill="#16202e"/><path d="M50 60 Q61 68 72 60" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round"/><circle cx="25" cy="59" r="5" fill="#ffffff" stroke="#16202e" stroke-width="3"/><circle cx="97" cy="59" r="5" fill="#ffffff" stroke="#16202e" stroke-width="3"/><circle cx="33" cy="76" r="11" fill="#ffffff" stroke="#16202e" stroke-width="4"/><circle cx="89" cy="76" r="11" fill="#ffffff" stroke="#16202e" stroke-width="4"/></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 14px; line-height: 20px; font-weight: 700">Come funziona lo studio</span><span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Freccia te lo spiega in un minuto</span></span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#c8f03c" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </a>
+  </div>
+
+  <div style="position: relative; flex-grow: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 4px 16px 24px">
+    <div style="position: relative">
+    <div aria-hidden="true" style="position: absolute; left: 26px; top: 24px; bottom: 24px; width: 4px; border-radius: 999px; background: #dcdad2"></div>
+    <ol aria-label="Capitoli della teoria" style="position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px">
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Completato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1f4fa8"/><path d="M36 90 L45 16 H55 L64 90 Z" fill="#ffffff"/><path d="M50 24v10M50 44v12M50 66v14" stroke="#1f4fa8" stroke-width="3"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 1 · Oro · lo sai alla perfezione</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600">La strada, i veicoli e chi la usa</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Completato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 2 · Argento · ripassa per l'oro</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600">Segnali di pericolo</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Completato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 3 · Oro · lo sai alla perfezione</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600">Segnali di divieto</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Completato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #c8f03c; border: 2px solid #16202e; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 4 · Bronzo · ripassa per l'argento</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600">Segnali di obbligo</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span class="now-sign" style="position: relative; width: 56px; height: 56px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #ffffff; box-shadow: 0 0 0 3px #c8f03c, 0 0 0 5px #16202e"><svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></span>
+        <a href="Capitolo.dc.html" style="flex-grow: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px; background: #eef9c8; border: 1px solid #16202e; border-radius: 14px; text-decoration: none; color: #16202e">
+          <span style="display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 13px; line-height: 18px; font-weight: 600">Capitolo 5 · tocca a te</span>
+            <span style="font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 18px; line-height: 24px; font-weight: 700; letter-spacing: -.02em">Le precedenze</span>
+          </span>
+          <span style="display: flex; align-items: center; justify-content: center; height: 48px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font-size: 15px; font-weight: 700">Inizia il capitolo</span>
+        </a>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="30" y="4" width="40" height="92" rx="12" fill="#16202e"/><circle cx="50" cy="24" r="10" fill="#c1121f"/><circle cx="50" cy="50" r="10" fill="#f2b705"/><circle cx="50" cy="76" r="10" fill="#1e9e4a"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 6 · si sblocca con l'80% al capitolo 5</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Semafori e agenti</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="6" y="6" width="88" height="88" rx="12" fill="#3a4556"/><g fill="#ffffff"><rect x="18" y="20" width="64" height="9" rx="2"/><rect x="18" y="37" width="64" height="9" rx="2"/><rect x="18" y="54" width="64" height="9" rx="2"/><rect x="18" y="71" width="64" height="9" rx="2"/></g></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 7</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Strisce e segni sulla strada</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="4" y="22" width="92" height="56" rx="8" fill="#1f4fa8"/><path d="M20 50h50M58 36l14 14-14 14" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 8</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Segnali di indicazione</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="4" y="28" width="92" height="44" rx="6" fill="#ffffff" stroke="#16202e" stroke-width="5"/><text x="50" y="60" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="26" fill="#16202e">150 m</text></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 9</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Pannelli integrativi</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><polygon points="50,8 95,88 5,88" fill="#f2b705" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 10</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Cantieri e segnali complementari</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 11</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Velocità</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><rect x="16" y="40" width="22" height="22" rx="5" fill="#c8f03c" stroke="#16202e" stroke-width="4"/><rect x="62" y="40" width="22" height="22" rx="5" fill="#ffffff" stroke="#16202e" stroke-width="4"/><path d="M42 51h16" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 7"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 12</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Distanza di sicurezza</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M38 80 V52 Q38 40 50 40 H60" stroke="#ffffff" stroke-width="10" fill="none"/><path d="M58 24 L78 40 L58 56 Z" fill="#ffffff"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 13</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Dove stare in strada, svolte e corsie</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><rect x="27" y="34" width="19" height="32" rx="6" fill="#c1121f"/><rect x="54" y="34" width="19" height="32" rx="6" fill="#16202e"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 14</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Il sorpasso</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="44" fill="#1f4fa8" stroke="#c1121f" stroke-width="11"/><path d="M22 22 L78 78" stroke="#c1121f" stroke-width="11"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 15</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Fermata, sosta e partenza</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1e7b45"/><path d="M24 84 L42 40 M76 84 L58 40" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><path d="M16 32 H84" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 16</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Autostrada, carico e traino</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><path d="M28 34 Q16 50 28 66 H46 Q56 50 46 34 Z" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M60 38h20M60 50h20M60 62h20" stroke="#16202e" stroke-width="4" stroke-linecap="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 17</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Luci, clacson e spie</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><circle cx="50" cy="30" r="10" fill="#ffffff" stroke="#16202e" stroke-width="4"/><path d="M28 80 V60 Q28 46 50 46 Q72 46 72 60 V80" fill="none" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M36 48 L66 80" stroke="#c8f03c" stroke-width="8"/><path d="M36 48 L66 80" stroke="#16202e" stroke-width="2"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 18</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Cinture, seggiolini e casco</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><path d="M14 62 V54 Q14 47 21 47 H29 L37 35 H63 L71 47 H79 Q86 47 86 54 V62 Z" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><circle cx="31" cy="64" r="8" fill="#ffffff" stroke="#16202e" stroke-width="4"/><circle cx="69" cy="64" r="8" fill="#ffffff" stroke="#16202e" stroke-width="4"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 19</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Com'è fatta l'auto e come tenerla in ordine</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px; opacity: .6">
+        <span role="img" aria-label="Non serve per la patente B" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><path d="M24 58 Q26 46 42 46 H56 V58 Z" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M56 58 L64 30 H72" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="66" r="9" fill="#ffffff" stroke="#16202e" stroke-width="4"/><circle cx="70" cy="66" r="9" fill="#ffffff" stroke="#16202e" stroke-width="4"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 20 · solo per la patente AM, a te non serve</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Il motorino</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><rect x="18" y="30" width="64" height="42" rx="6" fill="#f2c4cc" stroke="#16202e" stroke-width="4"/><circle cx="36" cy="50" r="7" fill="#ffffff" stroke="#16202e" stroke-width="4"/><path d="M50 44h22M50 56h16" stroke="#16202e" stroke-width="4" stroke-linecap="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 21</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Patente, documenti e punti</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><path d="M50 20 L74 30 V50 Q74 70 50 82 Q26 70 26 50 V30 Z" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M40 50 L47 57 L61 43" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 22</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Assicurazione e responsabilità</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><rect x="24" y="24" width="52" height="52" rx="10" fill="#ffffff" stroke="#16202e" stroke-width="4"/><path d="M50 36v28M36 50h28" stroke="#c1121f" stroke-width="9" stroke-linecap="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 23</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Alcol, droghe, stanchezza e primo soccorso</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><polygon points="50,22 80,74 20,74" fill="none" stroke="#c1121f" stroke-width="8" stroke-linejoin="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 24</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Incidenti: come evitarli e cosa fare</span>
+        </span>
+      </li>
+      <li style="display: flex; align-items: center; gap: 12px">
+        <span role="img" aria-label="Bloccato" style="position: relative; width: 56px; flex-shrink: 0; display: flex; justify-content: center"><span style="position: relative; display: block; filter: grayscale(1); opacity: .55"><svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true" style="display: block"><circle cx="50" cy="50" r="47" fill="#ffffff" stroke="#dcdad2" stroke-width="3"/><path d="M28 72 Q26 34 72 28 Q76 70 34 70" fill="#c8f03c" stroke="#16202e" stroke-width="4" stroke-linejoin="round"/><path d="M30 70 L58 42" stroke="#16202e" stroke-width="4" stroke-linecap="round"/></svg></span><span style="position: absolute; right: -4px; bottom: -4px; width: 20px; height: 20px; border-radius: 999px; background: #f7f6f2; border: 2px solid #5a6474; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; padding: 6px 0">
+          <span style="font-size: 13px; line-height: 18px; font-weight: 500; color: #5a6474">Capitolo 25</span>
+          <span style="font-size: 16px; line-height: 22px; font-weight: 600; color: #5a6474">Ambiente e consumi</span>
+        </span>
+      </li>
+    </ol>
+    </div>
+  </div>
+
+  <nav aria-label="Navigazione principale" style="flex-shrink: 0; display: flex; justify-content: space-around; align-items: center; height: 76px; padding: 0 8px 8px; background: #ffffff; border-top: 1px solid #dcdad2; position: relative">
+    <a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
+      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
+      </span>
+      Home
+    </a>
+    <a href="Percorso.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #16202e; font-size: 13px; font-weight: 700">
+      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; border-radius: 999px; background: #c8f03c">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h10"/></svg>
+      </span>
+      Teoria
+    </a>
+    <a href="SceltaArgomenti.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
+      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      </span>
+      Quiz
+    </a>
+    <a href="Profilo.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
+      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </span>
+      Profilo
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"movimento":{"editor":"boolean","default":true,"label":"Animazioni attive"}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const off = () => reduce || this.props.movimento === false || (this.state && this.state.paused);
+  this._tSigns = setInterval(() => { if (!off()) this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }); }, 2600);
+}
+componentWillUnmount() {
+  clearInterval(this._tSigns);
+}
+renderVals() {
+  const st = this.state || {};
+  const tick = st.tick || 0;
+  const order = [['prec', 'peric', 'stop', 'avanti', 'limite']];
+  const kinds = ['stop', 'peric', 'prec', 'vietato', 'avanti', 'limite'];
+  const slots = order.map((seq, si) => seq.map((k, i) => {
+    const on = ((tick + si) % seq.length) === i;
+    const g = { style: 'position:absolute;inset:0;display:block;transition:opacity .35s ease,transform .45s ease;' + (on ? 'opacity:1;transform:rotateY(0deg)' : 'opacity:0;transform:rotateY(90deg)') };
+    kinds.forEach((kk) => { g[kk] = kk === k; });
+    return g;
+  }));
+  return {
+    slotA: slots[0]
+  };
+}
+}
+</script>
+</body>
+</html>

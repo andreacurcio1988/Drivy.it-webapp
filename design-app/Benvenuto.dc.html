@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Benvenuto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#c8f03c}a:hover{color:#f7f6f2}
+.slot{position:relative;display:inline-block;width:.78em;height:.78em;vertical-align:-.05em;margin-left:.12em;perspective:400px}
+.slot svg{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden}
+.vbtn:focus-visible,.bv a:focus-visible{outline:3px solid #c8f03c;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.slot span{transition:none!important}}
+</style>
+</helmet>
+<div class="bv" style="width: 390px; height: 844px; box-sizing: border-box; background: #0e1726; color: #f7f6f2; font-family: 'Figtree', system-ui, sans-serif; position: relative; overflow: hidden">
+
+  <!-- Video a tutto schermo: è lui il protagonista -->
+  <div role="img" aria-label="Video in loop: ragazzi in motorino su una strada al tramonto, amici che caricano l'auto per partire" style="position: absolute; inset: 0; background: #2b3850">
+    <span style="position: absolute; left: 16px; right: 16px; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 13px; line-height: 18px; color: #9aa6b8">
+      <strong style="font-size: 15px; line-height: 20px; color: #f7f6f2">[VIDEO A TUTTO SCHERMO · 10–15 s, in loop, senza audio]</strong>
+      Ragazzi in motorino al tramonto, amici che caricano l'auto per il primo viaggio. Verticale 9:16. Con "riduci movimento" attivo resta un fotogramma fermo.
+    </span>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(14,23,38,.6) 0, rgba(14,23,38,0) 18%, rgba(14,23,38,0) 46%, rgba(14,23,38,.88) 70%, #0e1726 100%)"></div>
+
+  <!-- In alto: nome e pausa del video -->
+  <div style="position: absolute; left: 16px; right: 16px; top: 20px; display: flex; align-items: center; justify-content: space-between">
+    <span style="font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 800; font-size: 22px; line-height: 28px; letter-spacing: -.02em; color: #f7f6f2">Patente App</span>
+    <button type="button" class="vbtn" onClick="{{togglePause}}" aria-label="{{pauseLabel}}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid rgba(247,246,242,.5); background: rgba(14,23,38,.4); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+      <sc-if value="{{playing}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f7f6f2" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></sc-if>
+      <sc-if value="{{paused}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#f7f6f2" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></sc-if>
+    </button>
+  </div>
+
+  <!-- In basso: titolo con i cartelli che cambiano, sottotitolo, azioni -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: 16px; padding: 0 16px 20px">
+    <h1 style="margin: 0; text-align: center; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 700; font-size: 60px; line-height: 58px; letter-spacing: -.035em">La strada<span class="slot" aria-hidden="true"><sc-for list="{{slotA}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span><br>è tua<span class="slot" aria-hidden="true"><sc-for list="{{slotB}}" as="g" hint-placeholder-count="3"><span style="{{g.style}}"><sc-if value="{{g.stop}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="30,4 70,4 96,30 96,70 70,96 30,96 4,70 4,30" fill="#c1121f" stroke="#ffffff" stroke-width="5"/><text x="50" y="61" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="29" fill="#ffffff">STOP</text></svg></sc-if><sc-if value="{{g.peric}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="50,8 95,88 5,88" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="3" fill="#16202e"/><circle cx="50" cy="74" r="5.5" fill="#16202e"/></svg></sc-if><sc-if value="{{g.prec}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><polygon points="5,12 95,12 50,92" fill="#ffffff" stroke="#c1121f" stroke-width="9" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{g.vietato}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c1121f"/><rect x="18" y="41" width="64" height="18" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.avanti}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#1f4fa8" stroke="#ffffff" stroke-width="3"/><path d="M50 18 L72 44 H58 V80 H42 V44 H28 Z" fill="#ffffff"/></svg></sc-if><sc-if value="{{g.limite}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#ffffff" stroke="#c1121f" stroke-width="11"/><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="40" fill="#16202e">50</text></svg></sc-if></span></sc-for></span></h1>
+    <p style="margin: 0 auto; max-width: 320px; text-align: center; font-size: 15px; line-height: 22px; color: #dfe3ea">Dalla teoria all'esame, anche senza autoscuola. E dopo, quando c'è da rinnovarla.</p>
+    <div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px">
+      <a href="Obiettivo.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Registrati</a>
+      <a href="Quiz.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; border: 1px solid #f7f6f2; background: rgba(14,23,38,.35); color: #f7f6f2; font-size: 15px; font-weight: 700; text-decoration: none">Prova un quiz, senza account</a>
+    </div>
+    <span style="text-align: center; font-size: 13px; line-height: 18px; color: #9aa6b8">Hai già un account? <a href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; font-weight: 700">Accedi</a></span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844},"movimento":{"editor":"boolean","default":true,"label":"Animazioni attive"}}'>
+class Component extends DCLogic {
+componentDidMount() {
+  const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const off = () => reduce || this.props.movimento === false || (this.state && this.state.paused);
+  this._tSigns = setInterval(() => { if (!off()) this.setState({ tick: ((this.state && this.state.tick) || 0) + 1 }); }, 2600);
+}
+componentWillUnmount() {
+  clearInterval(this._tSigns);
+}
+renderVals() {
+  const st = this.state || {};
+  const tick = st.tick || 0;
+  const order = [['peric', 'stop', 'prec', 'limite'], ['avanti', 'vietato', 'peric', 'stop']];
+  const kinds = ['stop', 'peric', 'prec', 'vietato', 'avanti', 'limite'];
+  const slots = order.map((seq, si) => seq.map((k, i) => {
+    const on = ((tick + si) % seq.length) === i;
+    const g = { style: 'position:absolute;inset:0;display:block;transition:opacity .35s ease,transform .45s ease;' + (on ? 'opacity:1;transform:rotateY(0deg)' : 'opacity:0;transform:rotateY(90deg)') };
+    kinds.forEach((kk) => { g[kk] = kk === k; });
+    return g;
+  }));
+  const paused = !!st.paused;
+  return {
+    slotA: slots[0], slotB: slots[1],
+    paused: paused, playing: !paused,
+    pauseLabel: paused ? 'Fai ripartire il video' : 'Metti in pausa il video',
+    togglePause: () => this.setState({ paused: !paused })
+  };
+}
+}
+</script>
+</body>
+</html>

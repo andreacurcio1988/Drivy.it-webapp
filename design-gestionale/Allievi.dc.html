@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Segreteria · Elenco allievi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f7f6f2}
+a{color:#16202e}a:hover{color:#0e1726}
+input::placeholder{color:#5a6474}
+</style>
+</helmet>
+<div style="min-height: 1000px; display: flex; flex-wrap: wrap; background: #f7f6f2; color: #16202e; font-family: 'Figtree', system-ui, sans-serif">
+
+  <nav aria-label="Menu gestionale" style="flex: 1 1 240px; max-width: 100%; box-sizing: border-box; background: #0e1726; color: #f7f6f2; padding: 24px 16px; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 2px; padding: 0 8px">
+      <span style="font-family: 'Big Shoulders Display', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; line-height: 28px">Patente App</span>
+      <span style="font-size: 13px; line-height: 18px; color: #9aa6b8">Gestionale · Autoscuola Mezzeria</span>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <a href="Allievi.dc.html" aria-current="page" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; background: #c8f03c; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Allievi</a>
+      <a href="Scadenze.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Scadenze</a>
+      <a href="#esami" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Esami</a>
+      <a href="AgendaIstruttore.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Agenda guide</a>
+      <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Codici di collegamento</a>
+      <a href="ReportFamiglie.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 12px; border-radius: 8px; color: #f7f6f2; font-size: 15px; font-weight: 600; text-decoration: none">Report famiglie</a>
+    </div>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 8px; border: 1px solid #2b3850">
+      <span style="width: 36px; height: 36px; border-radius: 999px; background: #c8f03c; color: #16202e; display: flex; align-items: center; justify-content: center; font-weight: 800" aria-hidden="true">E</span>
+      <span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700">Elena</span><span style="font-size: 12px; color: #9aa6b8">Segreteria</span></span>
+    </div>
+  </nav>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: clamp(16px, 3vw, 32px); display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+      <div style="display: flex; align-items: baseline; gap: 12px">
+        <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 800">Allievi</h1>
+        <span style="font-size: 15px; color: #5a6474">86 attivi</span>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid #5a6474; font-size: 15px; font-weight: 700; text-decoration: none">Genera codice</a>
+        <a href="NuovoAllievo.dc.html" style="display: flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Nuovo allievo</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <label for="cerca" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cerca allievo</label>
+      <input id="cerca" type="search" placeholder="Cerca per nome o codice fiscale" style="flex: 1 1 280px; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid #5a6474; background: #ffffff; font: 400 15px 'Figtree', sans-serif; color: #16202e; box-sizing: border-box">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px" role="radiogroup" aria-label="Filtro">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+          <button type="button" role="radio" aria-checked="{{f.checked}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="background: #ffffff; border: 1px solid #dcdad2; border-radius: 14px; overflow-x: auto">
+      <table style="width: 100%; min-width: 680px; border-collapse: collapse; font-size: 14px; line-height: 20px">
+        <thead>
+          <tr style="text-align: left; color: #5a6474; font-size: 13px; background: #f7f6f2">
+            <th scope="col" style="padding: 12px 16px; font-weight: 600">Allievo</th>
+            <th scope="col" style="padding: 12px 8px; font-weight: 600">Patente</th>
+            <th scope="col" style="padding: 12px 8px; font-weight: 600">Fase</th>
+            <th scope="col" style="padding: 12px 8px; font-weight: 600">Preparazione teoria</th>
+            <th scope="col" style="padding: 12px 8px; font-weight: 600">Foglio rosa</th>
+            <th scope="col" style="padding: 12px 8px; font-weight: 600">Visita medica</th>
+            <th scope="col" style="padding: 12px 16px 12px 8px; font-weight: 600">Istruttore</th>
+          </tr>
+        </thead>
+        <tbody>
+          <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+            <tr style="border-top: 1px solid #dcdad2">
+              <th scope="row" style="padding: 12px 16px; text-align: left; font-weight: 700">
+                <a href="SchedaAllievo.dc.html" style="text-decoration: none">{{r.name}}</a>
+                <sc-if value="{{r.minor}}" hint-placeholder-val="{{false}}"><span style="display: block; width: fit-content; margin-top: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 2px 8px; border-radius: 8px; border: 1px solid #5a6474; color: #16202e; white-space: nowrap">Minorenne</span></sc-if>
+              </th>
+              <td style="padding: 12px 8px"><span style="display: flex; align-items: center; gap: 6px; font-weight: 700"><sc-if value="{{r.i_motorino}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M33 31 Q37 21 33.5 12 H37 Q41.5 21 38.5 31 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 31 Q5 21.5 14 21 H24 Q27.5 21 27.5 25 V31 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18 H23" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round"/><path d="M27 31 H34" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 12 V8.5 M31 8.5 H39.5" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37.5" cy="35" r="5.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{r.i_moto}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M11 33 L19 27" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 15 L37 33" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M29 10.5 H35 M32 10.5 V15" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 22 H19 L23 15 H30 Q33.5 15 33 19 L31 25 H18 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="25" width="11" height="6.5" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="33" r="7" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="33" r="1.8" fill="#16202e"/><circle cx="37" cy="33" r="1.8" fill="#16202e"/></svg></sc-if><sc-if value="{{r.i_auto}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><path d="M4 32 V26 Q4 22 8 22 H14 L19 14 H31 L37 22 H40 Q44 22 44 26 V32 Z" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.5 22 L21.5 17 H29 L32.5 22 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="35" cy="33" r="5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{r.i_camion}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="24" height="21" rx="2" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 17 H36 L43 25 V32 H28 Z" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 20 H35 L39 25 H31 Z" fill="#16202e" stroke="none"/><circle cx="11" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{r.i_bus}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><rect x="4" y="11" width="40" height="21" rx="4" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="15" width="7" height="7" rx="1.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 15 V28" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="34" r="4.5" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if><sc-if value="{{r.i_volante}}" hint-placeholder-val="{{false}}"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true" style="flex-shrink: 0; display: block"><circle cx="24" cy="24" r="17" fill="#ffffff" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="24" r="5" fill="#c8f03c" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 21 Q24 14 40.5 21 M24 29 V41" fill="none" stroke="#16202e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sc-if>{{r.lic}}</span></td>
+              <td style="padding: 12px 8px">{{r.phase}}</td>
+              <td style="padding: 12px 8px">
+                <span style="display: flex; align-items: center; gap: 8px">
+                  <span style="width: 64px; height: 8px; border-radius: 999px; background: #f7f6f2; border: 1px solid #dcdad2; box-sizing: border-box; display: block"><span style="{{r.bar}}"></span></span>
+                  <strong>{{r.ready}}</strong>
+                </span>
+              </td>
+              <td style="padding: 12px 8px"><span style="{{r.fogStyle}}"><sc-if value="{{r.fogOk}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{r.fogKo}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/></svg></sc-if>{{r.fog}}</span></td>
+              <td style="padding: 12px 8px"><span style="{{r.medStyle}}"><sc-if value="{{r.medOk}}" hint-placeholder-val="{{true}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e7b45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></sc-if><sc-if value="{{r.medKo}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4"/></svg></sc-if>{{r.med}}</span></td>
+              <td style="padding: 12px 16px 12px 8px">{{r.instr}}</td>
+            </tr>
+          </sc-for>
+        </tbody>
+      </table>
+    </div>
+    <span style="font-size: 12px; line-height: 16px; color: #5a6474">Della visita medica la segreteria vede solo l'esito. Gli istruttori non vedono questa colonna.</span>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() {
+  const f = (this.state && this.state.f) || 'all';
+  const tag = (kind) => (kind === 'ok' ? 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; background: #ffffff; color: #1e7b45; border: 1px solid #1e7b45;' : (kind === 'warn' ? 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; background: #ffffff; color: #c2410c; border: 1px solid #c2410c;' : 'display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; flex-shrink: 0; background: #ffffff; color: #16202e; border: 1px solid #5a6474;'));
+  const all = [
+    { name: 'Marco Bianchi', lic: 'B', phase: 'Guide', ready: 92, fog: 'Fino al 14/03/2027', fk: 'ok', med: 'Idoneo', mk: 'ok', instr: 'Luca', tags: ['ready'] },
+    { name: 'Giulia Rossi', lic: 'B', phase: 'Teoria', ready: 88, fog: 'Non ancora', fk: 'na', med: 'Idoneo', mk: 'ok', instr: '—', tags: ['ready'], minor: true },
+    { name: 'Ahmed Karim', lic: 'B', phase: 'Guide', ready: 95, fog: 'Scade il 02/11', fk: 'warn', med: 'Idoneo', mk: 'ok', instr: 'Sara', tags: ['ready', 'due'] },
+    { name: 'Sofia Greco', lic: 'AM', phase: 'Teoria', ready: 41, fog: 'Non ancora', fk: 'na', med: 'Da fare', mk: 'warn', instr: '—', tags: ['nomed'], minor: true },
+    { name: 'Luca Conti', lic: 'A2', phase: 'Esame pratico', ready: 97, fog: 'Scade il 20/10', fk: 'warn', med: 'Idoneo', mk: 'ok', instr: 'Davide', tags: ['due'] },
+    { name: 'Elisa Moretti', lic: 'B', phase: 'Teoria', ready: 63, fog: 'Non ancora', fk: 'na', med: 'Idoneo', mk: 'ok', instr: '—', tags: [] },
+    { name: 'Tommaso Ferri', lic: 'C', phase: 'Teoria', ready: 55, fog: 'Non ancora', fk: 'na', med: 'Da fare', mk: 'warn', instr: '—', tags: ['nomed'] },
+    { name: 'Chiara Lombardi', lic: 'B', phase: 'Guide', ready: 90, fog: 'Fino al 30/05/2027', fk: 'ok', med: 'Idoneo', mk: 'ok', instr: 'Luca', tags: [] }
+  ];
+  const icOf = { AM: 'motorino', A1: 'moto', A2: 'moto', A: 'moto', B: 'auto', C: 'camion', D: 'bus', CQC: 'volante' };
+  const rows = all.filter((r) => f === 'all' || r.tags.indexOf(f) >= 0).map((r) => ({
+    i_motorino: icOf[r.lic] === 'motorino', i_moto: icOf[r.lic] === 'moto', i_auto: icOf[r.lic] === 'auto', i_camion: icOf[r.lic] === 'camion', i_bus: icOf[r.lic] === 'bus', i_volante: icOf[r.lic] === 'volante',
+    name: r.name, lic: r.lic, phase: r.phase, ready: r.ready, instr: r.instr, minor: !!r.minor,
+    fog: r.fog, fogStyle: tag(r.fk), fogOk: r.fk === 'ok', fogKo: r.fk === 'warn', med: r.med, medStyle: tag(r.mk), medOk: r.mk === 'ok', medKo: r.mk === 'warn',
+    bar: 'display: block; height: 6px; border-radius: 999px; width: ' + r.ready + '%; background: ' + (r.ready >= 85 ? '#16202e' : '#9aa6b8')
+  }));
+  const filters = [['all', 'Tutti'], ['ready', 'Pronti per l’esame'], ['due', 'Scadenze vicine'], ['nomed', 'Senza visita medica']].map(([id, label]) => ({
+    label: label,
+    checked: id === f ? 'true' : 'false',
+    pick: () => this.setState({ f: id }),
+    style: 'height: 44px; padding: 0 14px; border-radius: 999px; border-style: solid; border-color: transparent; border-width: 4px 0; background-clip: padding-box; box-sizing: border-box; cursor: pointer; font: 700 13px Figtree, sans-serif; ' + (id === f ? 'background-color: #16202e; color: #f7f6f2; box-shadow: inset 0 0 0 1px #16202e;' : 'background-color: #ffffff; color: #16202e; box-shadow: inset 0 0 0 1px #5a6474;')
+  }));
+  return { rows: rows, filters: filters };
+}
+}
+</script>
+</body>
+</html>
