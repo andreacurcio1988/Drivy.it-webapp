@@ -27,6 +27,8 @@ Titoli in Inter Tight, testo in Figtree, numeri grandi in Big Shoulders Display.
 
 Il gestionale ha ancora i titoli in Big Shoulders maiuscolo: è da aggiornare, ma lo decide Andrea.
 
+Tutte le regole stanno in `design-system/`, alla radice del ramo. `README.md` spiega colori, caratteri, componenti di app, gestionale e sito, e nella parte "Il capitolo della teoria" come sono fatte le schermate del capitolo. `tokens.json` ha i valori. Questa copia è più nuova di quella in `sito-vetrina/design-system/` sull'altro ramo: per l'app vale questa.
+
 ## Il capitolo della teoria
 
 Le schermate rifatte a dicembre 2026 seguono questo giro:
