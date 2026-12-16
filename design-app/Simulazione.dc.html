@@ -49,7 +49,7 @@ a{color:#16202e}a:hover{color:#0e1726}
     <span style="font-size: 13px; line-height: 18px; color: #5a6474">Come all'esame: vedrai le risposte giuste solo alla fine.</span>
   </div>
 
-  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; flex-direction: column; gap: 12px">
+  <div style="padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px">
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px" role="radiogroup" aria-label="Risposta">
       <button type="button" role="radio" aria-checked="{{veroChecked}}" aria-label="Vero" onClick="{{pickVero}}" style="{{veroStyle}}">V</button>
       <button type="button" role="radio" aria-checked="{{falsoChecked}}" aria-label="Falso" onClick="{{pickFalso}}" style="{{falsoStyle}}">F</button>

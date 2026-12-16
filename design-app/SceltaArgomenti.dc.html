@@ -23,9 +23,21 @@ a{color:#16202e}a:hover{color:#0e1726}
     </a>
   </div>
 
-  <div style="display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 24px">
+  <div style="display: flex; flex-direction: column; gap: 8px; padding: 8px 16px 16px">
     <h1 style="margin: 0; font-family: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.03em">Quiz per argomento</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">Scegli uno o più capitoli. Correzione subito dopo ogni domanda.</p>
+    <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5a6474">Scegli quante domande e su quali capitoli. Correzione subito dopo ogni domanda.</p>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 16px 12px">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 16px; border-radius: 14px; background: #ffffff; border: 1px solid #dcdad2">
+      <span style="font-size: 15px; line-height: 20px; font-weight: 700">Quante domande?</span>
+      <div style="display: flex; gap: 6px" role="radiogroup" aria-label="Numero di domande">
+        <sc-for list="{{counts}}" as="c" hint-placeholder-count="3">
+          <button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.n}}</button>
+        </sc-for>
+      </div>
+    </div>
+    <span style="font-size: 13px; line-height: 18px; font-weight: 600; color: #5a6474; margin-top: 8px">Argomenti</span>
   </div>
 
   <div style="flex-grow: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 12px; padding: 0 16px 16px">
@@ -50,15 +62,7 @@ a{color:#16202e}a:hover{color:#0e1726}
     </sc-for>
   </div>
 
-  <div style="padding: 12px 16px 20px; background: #ffffff; border-top: 1px solid #dcdad2; display: flex; flex-direction: column; gap: 12px">
-    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
-      <span style="font-size: 13px; line-height: 18px; font-weight: 600">Quante domande?</span>
-      <div style="display: flex; gap: 6px" role="radiogroup" aria-label="Numero di domande">
-        <sc-for list="{{counts}}" as="c" hint-placeholder-count="3">
-          <button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.n}}</button>
-        </sc-for>
-      </div>
-    </div>
+  <div style="padding: 12px 16px 20px; display: flex; flex-direction: column; gap: 12px">
     <a href="Quiz.dc.html" style="display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; background: #c8f03c; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Inizia · {{count}} domande da {{selectedCount}} capitoli</a>
   </div>
 </div>
