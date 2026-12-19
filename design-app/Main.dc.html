@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
+.faccia{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@media (prefers-reduced-motion: no-preference){.faccia{transition:transform .7s cubic-bezier(.4,0,.2,1)}}
 body{margin:0}
 a{color:#16202e}a:hover{color:#0e1726}
 </style>
@@ -113,38 +115,82 @@ a{color:#16202e}a:hover{color:#0e1726}
     </div>
   </div>
 
-  <nav aria-label="Navigazione principale" style="flex-shrink: 0; display: flex; justify-content: space-around; align-items: center; height: 76px; padding: 0 8px 8px; background: #ffffff; border-top: 1px solid #dcdad2">
-    <a href="Main.dc.html" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #16202e; font-size: 13px; font-weight: 700">
-      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px; border-radius: 999px; background: #c8f03c">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
-      </span>
-      Home
-    </a>
-    <a href="Percorso.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
-      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h10"/></svg>
-      </span>
-      Teoria
-    </a>
-    <a href="SceltaArgomenti.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
-      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-      </span>
-      Quiz
-    </a>
-    <a href="Profilo.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 64px; padding: 6px 0; text-decoration: none; color: #5a6474; font-size: 13px; font-weight: 600">
-      <span style="display: flex; align-items: center; justify-content: center; width: 56px; height: 30px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6474" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
-      </span>
-      Profilo
-    </a>
+  <nav aria-label="Navigazione principale" style="position: relative; flex-shrink: 0; padding: 28px 16px 20px">
+    <sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+      <div role="dialog" aria-label="Messaggio dell'assistente" style="position: absolute; left: 16px; right: 16px; bottom: 112px; display: flex; flex-direction: column; gap: 12px; padding: 16px; background: #ffffff; border: 1px solid #16202e; border-radius: 14px; box-shadow: 0 10px 28px rgba(14,23,38,.18)">
+        <div style="display: flex; align-items: flex-start; gap: 12px">
+          <span aria-hidden="true" style="width: 40px; height: 40px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #eef9c8; border: 1px solid #16202e"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 15.5a8.5 8.5 0 0 1 17 0V18a1.5 1.5 0 0 1-1.5 1.5H9.5L3.5 17.5z"/><path d="M12 11.5h8.3"/><path d="M12 11.5v4h8.5"/></svg></span>
+          <p style="margin: 0; flex-grow: 1; font-size: 15px; line-height: 22px">Sono tre giorni che non ripassi i segnali di pericolo. Bastano cinque minuti, ti va?</p>
+          <button type="button" aria-label="Chiudi" onClick="{{close}}" style="width: 44px; height: 44px; margin: -10px -10px 0 0; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <a href="RipassoRapido.dc.html" style="display: flex; align-items: center; justify-content: center; height: 44px; border-radius: 14px; background: #ffffff; border: 1px solid #16202e; color: #16202e; font-size: 15px; font-weight: 700; text-decoration: none">Ripassa adesso</a>
+      </div>
+    </sc-if>
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 8px; border-radius: 999px; background: #16202e; box-shadow: 0 8px 24px rgba(14,23,38,.18)">
+      <a href="Percorso.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; text-decoration: none; color: #9aa6b8; font-size: 12px; line-height: 14px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa6b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M5 16a4 4 0 0 1 4-4h10"/></svg>
+        Teoria
+      </a>
+      <a href="SceltaArgomenti.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; text-decoration: none; color: #9aa6b8; font-size: 12px; line-height: 14px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa6b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        Quiz
+      </a>
+      <button type="button" aria-label="{{homeLabel}}" aria-current="page" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerLeave="{{cancel}}" onClick="{{click}}" onContextMenu="{{noMenu}}" style="position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; flex-shrink: 0; margin-top: -36px; border-radius: 999px; box-shadow: 0 0 0 5px #f7f6f2, 0 6px 16px rgba(14,23,38,.22); background: #c8f03c; border: 1px solid #16202e; box-sizing: border-box; padding: 0; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none">
+        <svg class="anello" width="78" height="78" viewBox="0 0 78 78" aria-hidden="true" style="position: absolute; left: -8px; top: -8px; pointer-events: none; transform: rotate(-90deg)"><circle cx="39" cy="39" r="36" fill="none" stroke="#16202e" stroke-width="4" stroke-linecap="round" stroke-dasharray="226.2" style="{{ringStyle}}"/></svg>
+        <span class="giro" style="position: relative; width: 32px; height: 32px; display: block; perspective: 200px">
+          <span class="faccia" style="{{faceHome}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span>
+          <span class="faccia" style="{{faceCasco}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#16202e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 15.5a8.5 8.5 0 0 1 17 0V18a1.5 1.5 0 0 1-1.5 1.5H9.5L3.5 17.5z"/><path d="M12 11.5h8.3"/><path d="M12 11.5v4h8.5"/></svg></span>
+        </span>
+        <sc-if value="{{dot}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: absolute; top: 2px; right: 2px; width: 12px; height: 12px; border-radius: 999px; background: #c2410c; border: 2px solid #f7f6f2"></span></sc-if>
+      </button>
+      <a href="Simulazione.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; text-decoration: none; color: #9aa6b8; font-size: 12px; line-height: 14px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa6b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 13V9.5M10 3h4"/></svg>
+        Esame
+      </a>
+      <a href="Profilo.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 56px; height: 56px; text-decoration: none; color: #9aa6b8; font-size: 12px; line-height: 14px; font-weight: 600">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9aa6b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        Profilo
+      </a>
+    </div>
   </nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
+componentDidMount() {
+  this._t = setTimeout(() => this.setState({ casco: true }), 2500);
+}
+componentWillUnmount() {
+  clearTimeout(this._t);
+  clearTimeout(this._hold);
+}
 renderVals() {
-return {};
+  const st = this.state || {};
+  const casco = !!st.casco;
+  const pressing = !!st.pressing;
+  const stopHold = () => { clearTimeout(this._hold); if (this.state && this.state.pressing) this.setState({ pressing: false }); };
+  return {
+    homeLabel: casco ? "Assistente: c'è un messaggio per te" : "Home. Tieni premuto per aprire l'assistente",
+    faceHome: 'transform: rotateY(' + (casco ? '180' : '0') + 'deg)',
+    faceCasco: 'transform: rotateY(' + (casco ? '0' : '-180') + 'deg)',
+    ringStyle: pressing ? 'stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear' : 'stroke-dashoffset: 226.2; transition: none',
+    dot: casco && !st.open,
+    open: !!st.open,
+    down: () => {
+      this._long = false;
+      clearTimeout(this._hold);
+      this.setState({ pressing: true });
+      this._hold = setTimeout(() => { this._long = true; this.setState({ pressing: false, open: true }); }, 1000);
+    },
+    up: stopHold,
+    cancel: stopHold,
+    click: () => {
+      if (this._long) { this._long = false; return; }
+      if (this.state && this.state.casco) this.setState({ open: true });
+    },
+    noMenu: (e) => { if (e && e.preventDefault) e.preventDefault(); },
+    close: () => this.setState({ open: false, casco: false })
+  };
 }
 }
 </script>
